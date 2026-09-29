@@ -8,7 +8,14 @@
           "id": "scn.conformanceharness.35b792e6c94a.integration",
           "level": "integration",
           "rationale": "The risk is the real pinned Stele and its shipped cases; only running it proves the wiring.",
-          "placement": "conformance/tests/harness.test.ts"
+          "placement": "conformance/tests/harness.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:5bd3605c4350d8f7cde148ed49af7ed771ce6bc843ec2b172b158fa3c136d9cb",
+            "via": "agent-confirmed",
+            "revision": "205d3329fa5e529c2e37dbdae8af33384dd4bad2"
+          }
         }
       ]
     },
@@ -18,7 +25,14 @@
           "id": "scn.conformanceharness.54d6b66a5afa.unit",
           "level": "unit",
           "rationale": "Pin reading is pure; a table covers every field.",
-          "placement": "conformance/tests/pin.test.ts"
+          "placement": "conformance/tests/pin.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:3281be86426d0a9220fe27ed741804aa5f338d09fdeeaed242f088f2035b015d",
+            "via": "agent-confirmed",
+            "revision": "205d3329fa5e529c2e37dbdae8af33384dd4bad2"
+          }
         }
       ]
     },
@@ -28,7 +42,14 @@
           "id": "scn.conformanceharness.5f4393a02859.unit",
           "level": "unit",
           "rationale": "The decision is pure over the computed digest.",
-          "placement": "conformance/tests/pin.test.ts"
+          "placement": "conformance/tests/pin.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:a6cc92c1862dcf217cec8ad6a76f5f12295031bbc74e93d0faf58e5f4bdb1c9b",
+            "via": "agent-confirmed",
+            "revision": "205d3329fa5e529c2e37dbdae8af33384dd4bad2"
+          }
         }
       ]
     },
@@ -38,7 +59,14 @@
           "id": "scn.conformanceharness.779914490680.unit",
           "level": "unit",
           "rationale": "Pure over the installed version and receipt.",
-          "placement": "conformance/tests/pin.test.ts"
+          "placement": "conformance/tests/pin.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:870c89a6bb000b67b65e5f935c29a4ab0c8dbfd8c33f31e49c207efdceed9837",
+            "via": "agent-confirmed",
+            "revision": "205d3329fa5e529c2e37dbdae8af33384dd4bad2"
+          }
         }
       ]
     },
@@ -48,7 +76,14 @@
           "id": "scn.conformanceharness.9578073da653.unit",
           "level": "unit",
           "rationale": "Manifest reading is pure.",
-          "placement": "conformance/tests/harness.test.ts"
+          "placement": "conformance/tests/harness.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:7227e65cf89473d7c53f9a3a1e641f9720bc5c1d54154d7401ed20bdf18971b7",
+            "via": "agent-confirmed",
+            "revision": "205d3329fa5e529c2e37dbdae8af33384dd4bad2"
+          }
         }
       ]
     },
@@ -58,7 +93,14 @@
           "id": "scn.conformanceharness.a54d70c19934.unit",
           "level": "unit",
           "rationale": "The environment Git receives is computed by one function every Git call uses.",
-          "placement": "conformance/tests/pin.test.ts"
+          "placement": "conformance/tests/pin.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:e957d19aed7bf0e77dea6f38165b991fd8207e6c434fab006a4090cfbdc445d5",
+            "via": "agent-confirmed",
+            "revision": "205d3329fa5e529c2e37dbdae8af33384dd4bad2"
+          }
         }
       ]
     },
@@ -68,7 +110,14 @@
           "id": "scn.conformanceharness.c9c09946c014.unit",
           "level": "unit",
           "rationale": "The decision is pure over the commit and status that Git reports; creating repositories in tests is what jensvansteen/stele#53 warns against.",
-          "placement": "conformance/tests/pin.test.ts"
+          "placement": "conformance/tests/pin.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:416a748f2f7618ab5a4671653d04f0ddb1b0a468e5a4f61f668b687982a83b2b",
+            "via": "agent-confirmed",
+            "revision": "205d3329fa5e529c2e37dbdae8af33384dd4bad2"
+          }
         }
       ]
     }
