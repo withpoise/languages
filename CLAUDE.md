@@ -1,3 +1,3 @@
 # stele-languages
 
-Follow [AGENTS.md](AGENTS.md). Run `pnpm test` and `pnpm conformance` before review.
+Follow [AGENTS.md](AGENTS.md). Run `pnpm verify` before review; the pre-push hook runs it.
