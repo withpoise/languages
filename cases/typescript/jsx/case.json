@@ -1,0 +1,11 @@
+{
+  "description": "Markup text is never a comment, a comment in markup is, and a default-exported arrow function component is a declaration",
+  "language": "typescript",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": ["implements"],
+    "files": [{ "path": "src/view.tsx" }, { "path": "src/page.tsx" }]
+  },
+  "expect": { "exitCode": 0 }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@stele/language-typescript",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stele language adapter for TypeScript and JavaScript, built on the TypeScript parser",
+  "license": "MIT",
+  "author": "Jens Van Steen <jensvansteen@icloud.com>",
+  "type": "module",
+  "bin": {
+    "stele-language-typescript": "dist/stele-language-typescript.cjs"
+  },
+  "files": ["dist/"],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mts",
+    "test": "node --test --test-reporter=spec \"tests/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.6",
+    "esbuild": "0.28.2"
+  }
+}

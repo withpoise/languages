@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "changeId": "typescript-adapter",
+  "scenarios": {
+    "scn.typescriptadapter.0b67bd91b334": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.0b67bd91b334.unit",
+          "level": "unit",
+          "rationale": "The binding rule is pure over lines and comments.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.0b825e2b0eb0": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.0b825e2b0eb0.unit",
+          "level": "unit",
+          "rationale": "Parser logic in process.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.31dee6160609": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.31dee6160609.unit",
+          "level": "unit",
+          "rationale": "The derailing forms of #65 are text; the parser decides in process.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.58ad7e27d946": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.58ad7e27d946.unit",
+          "level": "unit",
+          "rationale": "Parser logic in process.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.5ff642440adb": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.5ff642440adb.unit",
+          "level": "unit",
+          "rationale": "Pure over file names and contents given in the request.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.6821e1eada31": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.6821e1eada31.unit",
+          "level": "unit",
+          "rationale": "Parser logic in process, with the binding.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.8bed2dee8f17": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.8bed2dee8f17.unit",
+          "level": "unit",
+          "rationale": "Parser logic in process; no Playwright is needed to read a test file.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.9ccd3bfffbcb": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.9ccd3bfffbcb.unit",
+          "level": "unit",
+          "rationale": "Resolution over a temporary project on disk.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.c4585c7f2a79": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.c4585c7f2a79.unit",
+          "level": "unit",
+          "rationale": "The parser runs in process; no outside tool is involved.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.c64a0f506c59": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.c64a0f506c59.unit",
+          "level": "unit",
+          "rationale": "Pure over the request.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.d0fd2209d9fd": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.d0fd2209d9fd.unit",
+          "level": "unit",
+          "rationale": "Parser diagnostics in process.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.dcca5ed78b40": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.dcca5ed78b40.unit",
+          "level": "unit",
+          "rationale": "Resolution and inputs over a temporary project on disk.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.e7466785914e": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.e7466785914e.integration",
+          "level": "integration",
+          "rationale": "The risk is the contract with the real pinned Stele: its cases, its strict validation, and the determinism run over the built bundle.",
+          "placement": "languages/typescript/tests/conformance.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.f292926acba4": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.f292926acba4.unit",
+          "level": "unit",
+          "rationale": "Parser logic in process.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.f8100ab8ba57": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.f8100ab8ba57.unit",
+          "level": "unit",
+          "rationale": "Parser logic in process.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    }
+  }
+}
