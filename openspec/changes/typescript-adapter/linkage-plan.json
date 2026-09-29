@@ -8,7 +8,14 @@
           "id": "scn.typescriptadapter.0b67bd91b334.unit",
           "level": "unit",
           "rationale": "The binding rule is pure over lines and comments.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:9a50bc2271105e0294d2b72950d9ebf533109845f9bd74c1685d07eae578674c",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -18,7 +25,14 @@
           "id": "scn.typescriptadapter.0b825e2b0eb0.unit",
           "level": "unit",
           "rationale": "Parser logic in process.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:37a9fa9c81df3e28f6dc0b85c34324e025724b2483789a3f880425aec6a6af8b",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -28,7 +42,14 @@
           "id": "scn.typescriptadapter.31dee6160609.unit",
           "level": "unit",
           "rationale": "The derailing forms of #65 are text; the parser decides in process.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:ad01044de18ea64489a91a58ab9a5c9d7fc0805d54a826d03ad3acf1ec98114e",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -38,7 +59,14 @@
           "id": "scn.typescriptadapter.58ad7e27d946.unit",
           "level": "unit",
           "rationale": "Parser logic in process.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:b6095f7022b08eb24686c75fea07294c49ab7f6b437752d80ac22b610b2e48a7",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -48,7 +76,14 @@
           "id": "scn.typescriptadapter.5ff642440adb.unit",
           "level": "unit",
           "rationale": "Pure over file names and contents given in the request.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:03fece35b05306aa1a32d8686f8033a4ca722f6c092bf00a0d0861e05da1671b",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -58,7 +93,14 @@
           "id": "scn.typescriptadapter.6821e1eada31.unit",
           "level": "unit",
           "rationale": "Parser logic in process, with the binding.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:4617cf4ab08f1ec8f1f13a37bd72105d66ca8b7e85f8de23f64c11c74e603ef0",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -68,7 +110,14 @@
           "id": "scn.typescriptadapter.8bed2dee8f17.unit",
           "level": "unit",
           "rationale": "Parser logic in process; no Playwright is needed to read a test file.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:6801b949a9b07ec005e10669cc3b7548a13c9906a30934fd68ff594581592c69",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -78,7 +127,14 @@
           "id": "scn.typescriptadapter.9ccd3bfffbcb.unit",
           "level": "unit",
           "rationale": "Resolution over a temporary project on disk.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:a26ad19a7d5941f5a660aa63e917f0726c6d5d95358e50787b7f9e3392db7fc7",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -88,7 +144,14 @@
           "id": "scn.typescriptadapter.c4585c7f2a79.unit",
           "level": "unit",
           "rationale": "The parser runs in process; no outside tool is involved.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:e3fec32b11c2f4805886e3a856250a2934333fc28415cbdac3083405727d4bae",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -98,7 +161,14 @@
           "id": "scn.typescriptadapter.c64a0f506c59.unit",
           "level": "unit",
           "rationale": "Pure over the request.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:d24be3111a02f61329d230f4837e60df10a95f1e6cda8f03f4815ff189a58621",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -108,7 +178,14 @@
           "id": "scn.typescriptadapter.d0fd2209d9fd.unit",
           "level": "unit",
           "rationale": "Parser diagnostics in process.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:1bff163aae9c426b064f1bb4cf301ec6a1b5f8d91f38edc1bb2259fe71f17e34",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -118,7 +195,14 @@
           "id": "scn.typescriptadapter.dcca5ed78b40.unit",
           "level": "unit",
           "rationale": "Resolution and inputs over a temporary project on disk.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:dd65600d4c78703d0528243468417f6a7915458c96e485012910efea2ff30e0c",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -128,7 +212,14 @@
           "id": "scn.typescriptadapter.e7466785914e.integration",
           "level": "integration",
           "rationale": "The risk is the contract with the real pinned Stele: its cases, its strict validation, and the determinism run over the built bundle.",
-          "placement": "languages/typescript/tests/conformance.test.ts"
+          "placement": "languages/typescript/tests/conformance.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:8d1fc41bef1261e3a64788123667774bf2a2eb4a83a4d19f3770cc3eb86a6cc6",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -138,7 +229,14 @@
           "id": "scn.typescriptadapter.f292926acba4.unit",
           "level": "unit",
           "rationale": "Parser logic in process.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:00bf7629714fedcb290c57c9083200af6547da4e7264a3a81ad99a2893e1bfa6",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     },
@@ -148,7 +246,14 @@
           "id": "scn.typescriptadapter.f8100ab8ba57.unit",
           "level": "unit",
           "rationale": "Parser logic in process.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-29",
+            "digest": "sha256:69fce4bed939a70c52cbfc700d94322b53104e254321d3b4713b94a025d7502b",
+            "via": "agent-confirmed",
+            "revision": "9ede334d0aa327cbda80c9df81a59cba86462603"
+          }
         }
       ]
     }
