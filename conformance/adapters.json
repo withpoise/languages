@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "language": "typescript",
+    "build": ["pnpm", "--filter", "@stele/language-typescript", "build"],
+    "command": ["node", "languages/typescript/dist/stele-language-typescript.cjs"]
+  }
+]

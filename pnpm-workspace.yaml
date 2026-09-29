@@ -1,2 +1,5 @@
 packages:
+  - languages/typescript
   - conformance
+allowBuilds:
+  esbuild: true
