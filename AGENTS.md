@@ -1,0 +1,29 @@
+# stele-languages
+
+Stele's language adapters: how code is understood. Each adapter is an executable that speaks the language-adapter protocol that Stele core defines (`docs/reference/language-adapters.md` in core, shipped as `fixtures/language-adapter/v1/` in the `stele-spec` package).
+
+## Layout
+
+| Path | Owns |
+|---|---|
+| `languages/<name>/` | One adapter per language, in its own toolchain, producing one executable |
+| `conformance/` | The pinned-Stele installer, the harness that runs every adapter against core's cases, and `adapters.json` |
+| `cases/<language>/` | Each adapter's own conformance cases, in core's case format, outside every scan root |
+| `stele-artifact.json` | The Stele release or commit this repository proves its adapters against |
+| `openspec/`, `stele.config.json` | Plans and self-verification |
+
+## Boundaries
+
+- **Contracts, not code, cross the boundary.** Never import or copy Stele core sources. The protocol, its canonical cases, and `stele language conformance` come from the artifact `stele-artifact.json` pins, installed into `.stele/` with `pnpm stele:install`.
+- **Adapters report facts; core decides.** An adapter reports declarations, tests, annotations, and dependencies exactly as the protocol defines them. It never parses Verification-IDs, decides statuses, or builds runner selectors.
+- **Every adapter passes the canonical cases** of its languages, byte-deterministically, and adds its own cases for what the canonical ones do not cover. Never edit a canonical case here; propose it in core.
+- **Keep fixture projects out of scan roots.** Adapter cases live under `cases/`, never under `languages/`, so their example anchors never reach Stele's own verification.
+
+## Working here
+
+- Node 24 and pnpm; each language adds its toolchain (Go, Ruby 3.3+ with Prism, Swift 6).
+- `pnpm stele:install -- --checkout <stele checkout>` during core development, `-- --source` in CI until a release carries the protocol, and `-- --release` afterwards.
+- `pnpm test` runs every package's tests; `pnpm conformance` builds every adapter and runs it against the pinned Stele.
+- `pnpm verify` runs what CI runs (the pinned Stele, typecheck, tests, conformance, and `stele check --all`); the pre-push hook runs it, so check locally before pushing: CI runs on the maintainer's Mac, and draft pull requests run nothing.
+- Plan each change with OpenSpec under `openspec/changes/<change>` and check it with the pinned Stele (`pnpm stele verify --stage proposal --change <change>`, then `pnpm stele check --change <change>`). Plan approvals (`stele approve`) are the maintainer's; an agent never records one.
+- Git commands in scripts and tests run without inherited `GIT_` variables (jensvansteen/stele#53).
