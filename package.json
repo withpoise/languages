@@ -12,6 +12,8 @@
     "stele:install": "node conformance/install-stele.ts",
     "stele:check": "node conformance/install-stele.ts --check",
     "stele": ".stele/node_modules/.bin/stele",
+    "prepare": "git config --local core.hooksPath .githooks",
+    "verify": "pnpm stele:check && pnpm typecheck && pnpm test && pnpm conformance:self-test && pnpm conformance && pnpm stele check --all",
     "conformance": "node conformance/run.ts",
     "conformance:self-test": "node conformance/run.ts --self-test",
     "test": "pnpm -r --if-present test",

@@ -24,5 +24,6 @@ Stele's language adapters: how code is understood. Each adapter is an executable
 - Node 24 and pnpm; each language adds its toolchain (Go, Ruby 3.3+ with Prism, Swift 6).
 - `pnpm stele:install -- --checkout <stele checkout>` during core development, `-- --source` in CI until a release carries the protocol, and `-- --release` afterwards.
 - `pnpm test` runs every package's tests; `pnpm conformance` builds every adapter and runs it against the pinned Stele.
+- `pnpm verify` runs what CI runs (the pinned Stele, typecheck, tests, conformance, and `stele check --all`); the pre-push hook runs it, so check locally before pushing: CI runs on the maintainer's Mac, and draft pull requests run nothing.
 - Plan each change with OpenSpec under `openspec/changes/<change>` and check it with the pinned Stele (`pnpm stele verify --stage proposal --change <change>`, then `pnpm stele check --change <change>`). Plan approvals (`stele approve`) are the maintainer's; an agent never records one.
 - Git commands in scripts and tests run without inherited `GIT_` variables (jensvansteen/stele#53).
