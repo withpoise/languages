@@ -5,13 +5,13 @@
 
 ## 2. Asset
 
-- [ ] 2.1 Write the deterministic ustar and gzip archive in `release/archive.ts`; verify with the archive unit test.
-- [ ] 2.2 Assemble the manifest from describe answers and digests in `release/manifest.ts`; verify with the manifest unit test.
-- [ ] 2.3 Build the TypeScript bundle and the four Go executables, describe them, and write the asset and its `.sha256` in `release/build.ts`; verify with the reproducibility and manifest integration tests.
+- [x] 2.1 Write the deterministic ustar and gzip archive in `release/archive.ts`; verify with the archive unit test.
+- [x] 2.2 Assemble the manifest from describe answers and digests in `release/manifest.ts`; verify with the manifest unit test.
+- [x] 2.3 Build the TypeScript bundle and the four Go executables, describe them, and write the asset and its `.sha256` in `release/build.ts`; verify with the reproducibility and manifest integration tests.
 
 ## 3. Proof and publishing
 
-- [ ] 3.1 Add `--asset` to `conformance/run.ts`; verify with the conformance-from-asset integration test and a manual `pnpm release:build` plus `node conformance/run.ts --asset`.
+- [x] 3.1 Add `--asset` to `conformance/run.ts`; verify with the conformance-from-asset integration test and a manual `pnpm release:build` plus `node conformance/run.ts --asset`.
 - [ ] 3.2 Add `.github/workflows/release.yml`; verify with the workflow unit test.
 - [ ] 3.3 Document how to cut a release in README.md and AGENTS.md.
 
