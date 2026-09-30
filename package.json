@@ -1,6 +1,7 @@
 {
   "name": "stele-languages",
   "private": true,
+  "version": "0.1.0-rc.1",
   "description": "Stele's language adapters: how code is understood, through the language-adapter protocol",
   "license": "MIT",
   "author": "Jens Van Steen <jensvansteen@icloud.com>",
@@ -15,6 +16,7 @@
     "prepare": "git config --local core.hooksPath .githooks",
     "verify": "pnpm stele:check && pnpm typecheck && pnpm test && pnpm conformance:self-test && pnpm conformance && pnpm stele check --all",
     "conformance": "node conformance/run.ts",
+    "release:build": "node release/build.ts",
     "conformance:self-test": "node conformance/run.ts --self-test",
     "test": "pnpm -r --if-present test",
     "typecheck": "pnpm -r --if-present typecheck"

@@ -2,5 +2,6 @@ packages:
   - languages/go
   - languages/typescript
   - conformance
+  - release
 allowBuilds:
   esbuild: true

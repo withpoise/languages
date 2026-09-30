@@ -2,6 +2,6 @@
   "schemaVersion": 1,
   "adapter": "openspec",
   "runners": [
-    { "runner": "node", "match": ["languages/**/*.test.ts", "conformance/**/*.test.ts"] }
+    { "runner": "node", "match": ["languages/**/*.test.ts", "conformance/**/*.test.ts", "release/**/*.test.ts"] }
   ]
 }

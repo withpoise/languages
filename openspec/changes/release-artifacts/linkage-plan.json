@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "changeId": "release-artifacts",
+  "scenarios": {
+    "scn.releaseartifacts.0a339c08d744": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.0a339c08d744.unit",
+          "level": "unit",
+          "rationale": "The archive writer is pure over file contents; the test reads its headers directly.",
+          "placement": "release/tests/archive.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:d5b9990227f3652091f21e89228722e2e28035d24fa098b513b3a989b9feaa33",
+            "via": "agent-confirmed",
+            "revision": "208c92d3d8721a80e53dad36f240e6fb29996da9"
+          }
+        }
+      ]
+    },
+    "scn.releaseartifacts.305c8a1780ac": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.305c8a1780ac.unit",
+          "level": "unit",
+          "rationale": "A run is only observable by pushing a tag, which only the maintainer does; the test pins the workflow's trigger, runner, permissions, caches, and step order statically.",
+          "placement": "release/tests/workflow.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:ea5f717c8276f8344e49b45f16846bfc184f068abe059042748647f5207c73d2",
+            "via": "agent-confirmed",
+            "revision": "208c92d3d8721a80e53dad36f240e6fb29996da9"
+          }
+        }
+      ]
+    },
+    "scn.releaseartifacts.5568c7f7a7c6": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.5568c7f7a7c6.integration",
+          "level": "integration",
+          "rationale": "The risk is the pinned Stele running the published bytes; only running it proves that.",
+          "placement": "release/tests/build.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:6f3208244586e89c3ad0dc2591358519792df1975376f7903fb9a75ff1581443",
+            "via": "agent-confirmed",
+            "revision": "208c92d3d8721a80e53dad36f240e6fb29996da9"
+          }
+        }
+      ]
+    },
+    "scn.releaseartifacts.613462d6be41": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.613462d6be41.integration",
+          "level": "integration",
+          "rationale": "The risk is the real toolchains, esbuild and Go cross-compilation, which only a real build exercises.",
+          "placement": "release/tests/build.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:b911a2953fa0001785a0fc234ecfb8f094998843fa51f9a48805be1158691f1d",
+            "via": "agent-confirmed",
+            "revision": "208c92d3d8721a80e53dad36f240e6fb29996da9"
+          }
+        }
+      ]
+    },
+    "scn.releaseartifacts.66e05dbf96a7": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.66e05dbf96a7.unit",
+          "level": "unit",
+          "rationale": "The decision is pure over the tag and the version.",
+          "placement": "release/tests/tag.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:5cc5bde909034b9d69f08e218b29581a3ee45800c250e998c6bfe0fc685ef2ff",
+            "via": "agent-confirmed",
+            "revision": "208c92d3d8721a80e53dad36f240e6fb29996da9"
+          }
+        }
+      ]
+    },
+    "scn.releaseartifacts.800fa6934f10": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.800fa6934f10.unit",
+          "level": "unit",
+          "rationale": "Pure over the facts Git reports; creating repositories in tests is what jensvansteen/stele#53 warns against.",
+          "placement": "release/tests/tag.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:c6fbd6904b46832bc52afa5cfcc93887c4334d8b29502fdec9ef6bb6f517663a",
+            "via": "agent-confirmed",
+            "revision": "208c92d3d8721a80e53dad36f240e6fb29996da9"
+          }
+        }
+      ]
+    },
+    "scn.releaseartifacts.922392da7c6f": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.922392da7c6f.unit",
+          "level": "unit",
+          "rationale": "Manifest assembly is pure over describe answers and digests.",
+          "placement": "release/tests/manifest.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:73cdaef6622a3bf6922e1dc0e2435725a5e1bcb2428cab7583d013c3a13c072c",
+            "via": "agent-confirmed",
+            "revision": "208c92d3d8721a80e53dad36f240e6fb29996da9"
+          }
+        }
+      ]
+    },
+    "scn.releaseartifacts.cadbd3cd2863": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.cadbd3cd2863.integration",
+          "level": "integration",
+          "rationale": "Needs the built adapters to answer `describe` and the real archive to unpack.",
+          "placement": "release/tests/build.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:da5a610180831cdcdcdf0091b8e4d2b986ca34f8f4a8dc281c81a60418b84a97",
+            "via": "agent-confirmed",
+            "revision": "ef0a3b846cf58fa0732621494703c9a992051166"
+          }
+        }
+      ]
+    },
+    "scn.releaseartifacts.cbe132cb5f43": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.cbe132cb5f43.unit",
+          "level": "unit",
+          "rationale": "Pure over the same facts.",
+          "placement": "release/tests/tag.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:28227bf53145294e6e56276459d935049294b3c1c168782e8bcbd3fffdd06d2c",
+            "via": "agent-confirmed",
+            "revision": "208c92d3d8721a80e53dad36f240e6fb29996da9"
+          }
+        }
+      ]
+    }
+  }
+}
