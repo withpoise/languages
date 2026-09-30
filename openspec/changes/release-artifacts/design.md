@@ -97,7 +97,7 @@ Every file entry has its `platform`, `darwin-amd64`, `darwin-arm64`, `linux-amd6
 
 ## Verification plan
 
-Approved by jensvansteen on 2026-09-30, confirmed in chat. The scenario "Name each adapter by its describe answer and list its files' platforms and digests" was reworded afterwards for the manifest fields core selects by, and awaits approval again.
+Approved by jensvansteen on 2026-09-30, confirmed in chat, including the reworded scenario "Name each adapter by its describe answer and list its files' platforms and digests".
 
 | Scenario | Level | Evidence ID | Placement | Rationale |
 |---|---|---|---|---|

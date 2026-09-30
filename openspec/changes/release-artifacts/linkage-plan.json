@@ -131,9 +131,9 @@
           "approval": {
             "approver": "jensvansteen",
             "date": "2026-09-30",
-            "digest": "sha256:0c11257a9dce3899871951849699cb20096e2abb525bd854208a3648cb10be5b",
+            "digest": "sha256:da5a610180831cdcdcdf0091b8e4d2b986ca34f8f4a8dc281c81a60418b84a97",
             "via": "agent-confirmed",
-            "revision": "208c92d3d8721a80e53dad36f240e6fb29996da9"
+            "revision": "ef0a3b846cf58fa0732621494703c9a992051166"
           }
         }
       ]
