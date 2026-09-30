@@ -12,8 +12,8 @@
 ## 3. Proof and publishing
 
 - [x] 3.1 Add `--asset` to `conformance/run.ts`; verify with the conformance-from-asset integration test and a manual `pnpm release:build` plus `node conformance/run.ts --asset`.
-- [ ] 3.2 Add `.github/workflows/release.yml`; verify with the workflow unit test.
-- [ ] 3.3 Document how to cut a release in README.md and AGENTS.md.
+- [x] 3.2 Add `.github/workflows/release.yml`; verify with the workflow unit test.
+- [x] 3.3 Document how to cut a release in README.md and AGENTS.md.
 
 ## 4. Traceability
 
