@@ -48,13 +48,13 @@ Verification-ID: scn.releaseartifacts.613462d6be41
 ### Requirement: Describe every bundled adapter from its own answers
 Verification-ID: req.releaseartifacts.24d0e4baaa42
 
-The asset SHALL hold `package/manifest.json` with `schemaVersion` `1`, `package` `@stele/languages`, the `version`, the 40-hex `buildRevision` of the built commit, the `protocolVersions` every bundled adapter supports, and one entry per adapter, sorted by name, with its `name`, `version`, sorted `languages`, and sorted `extensions`, all taken from the adapter's `describe` answer, and its `files`, each with its path below `package/` and its SHA-256. The TypeScript adapter SHALL be `typescript/stele-language-typescript.cjs`, and the Go adapter `go/stele-language-go-<goos>-<goarch>` for `darwin` and `linux` on `amd64` and `arm64`, built without cgo. The build SHALL refuse adapters that share no protocol version.
+The asset SHALL hold `package/manifest.json` with `schemaVersion` `1`, `package` `@stele/languages`, the `version`, the 40-hex `buildRevision` of the built commit, `conformedTo`, the version of the pinned `stele-spec` whose conformance cases the release runs, the `protocolVersions` every bundled adapter supports, and one entry per adapter, sorted by name. An entry SHALL have the `name`, `version`, and `languages` (each language's `id` and its own `extensions`) exactly as the adapter's `describe` answer reports them; a `runtime` when the adapter needs one, `{"node": <range>}` from the Node engine its package declares for the TypeScript adapter and none for the Go adapter; and its `files`, each with its path below `package/`, its `platform` (`darwin-amd64`, `darwin-arm64`, `linux-amd64`, or `linux-arm64` for a platform-specific executable, `any` for a platform-independent file), whether it is an `executable` entry point, and its SHA-256. The TypeScript adapter SHALL be the executable `typescript/stele-language-typescript.cjs` for any platform, and the Go adapter the executables `go/stele-language-go-<goos>-<goarch>` for `darwin` and `linux` on `amd64` and `arm64`, built without cgo; license notices SHALL be non-executable files for any platform. The build SHALL refuse adapters that share no protocol version.
 
-#### Scenario: Name each adapter by its describe answer and list its files' digests
+#### Scenario: Name each adapter by its describe answer and list its files' platforms and digests
 Verification-ID: scn.releaseartifacts.cadbd3cd2863
 
 - **WHEN** the built asset is unpacked
-- **THEN** its manifest names `stele-go` and `stele-typescript` with the names, versions, languages, and extensions their unpacked executables describe, and every listed file exists with the listed SHA-256, and no other file but the manifest and the license exists
+- **THEN** its manifest conformed to the pinned `stele-spec` version and names `stele-go` and `stele-typescript` with the names, versions, and per-language extensions their unpacked executables describe, the TypeScript adapter with the Node runtime its package declares, each Go executable with its own platform and the bundle and notices for any platform, every listed file exists with the listed SHA-256, and no other file but the manifest and the license exists
 
 #### Scenario: Refuse adapters that share no protocol version
 Verification-ID: scn.releaseartifacts.922392da7c6f
@@ -65,7 +65,7 @@ Verification-ID: scn.releaseartifacts.922392da7c6f
 ### Requirement: Prove the adapters of the asset
 Verification-ID: req.releaseartifacts.42205354a05f
 
-The conformance runner SHALL run every adapter of an unpacked asset, the Go adapter from the executable for the host platform, against the pinned Stele's canonical cases and the adapter's own cases, and fail when any case fails or an adapter of the repository is missing from the asset.
+The conformance runner SHALL run every adapter of an unpacked asset, the Go adapter from the executable for the host platform, against the pinned Stele's canonical cases and the adapter's own cases, choosing each adapter's executable by the manifest's `platform`, `executable`, and `runtime` fields, never by file names, and fail when any case fails, an adapter of the repository is missing from the asset, or the asset's `conformedTo` is not the installed Stele's version.
 
 #### Scenario: Pass conformance from the unpacked asset
 Verification-ID: scn.releaseartifacts.5568c7f7a7c6

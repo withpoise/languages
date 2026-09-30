@@ -30,7 +30,7 @@ The root `package.json` gains `"version": "0.1.0-rc.1"`. It is the one place a m
 
 ### 5. Identities from `describe`, not constants
 
-After building, the script runs each adapter's `describe`: the bundle with `node`, and the Go executable for the host platform. The manifest's `name`, `version`, `languages` (the language ids), and `extensions` (every extension of those languages) come from those answers; the build knows only where each adapter's files are. `protocolVersions` is the set every adapter lists, and the build refuses adapters that share none. A host that is not one of the four Go platforms cannot describe the Go adapter, and the build says so.
+After building, the script runs each adapter's `describe`: the bundle with `node`, and the Go executable for the host platform. The manifest's `name`, `version`, and `languages` (each language's `id` with its own `extensions`, exactly as `describe` reports them, never flattened) come from those answers; the build knows only where each adapter's files are, which platform each is for, and which is the entry point. The TypeScript adapter's `runtime` is `{"node": <range>}` from the `engines.node` of `languages/typescript/package.json`, so the range is declared once; the Go adapter needs no runtime and has none. `protocolVersions` is the set every adapter lists, and the build refuses adapters that share none. `conformedTo` is the `version` that `stele-artifact.json` pins, the `stele-spec` whose cases the release workflow runs over the asset. A host that is not one of the four Go platforms cannot describe the Go adapter, and the build says so.
 
 ### 6. Asset layout
 
@@ -48,18 +48,28 @@ package/typescript/stele-language-typescript.cjs.LEGAL.txt  TypeScript's Apache-
 
 The license notices are part of each adapter's `files`, so they are pinned like the executables: the Go binaries link the standard library, whose BSD license asks binary distributions to reproduce its notice, and the bundle carries TypeScript, whose notice esbuild already extracts. The manifest is `JSON.stringify(manifest, null, 2)` with a trailing newline:
 
+Every file entry has its `platform`, `darwin-amd64`, `darwin-arm64`, `linux-amd64`, or `linux-arm64` for a platform-specific executable and `any` for a platform-independent file, and `executable`, true for an entry point (each Go executable and the TypeScript bundle) and false for a notice. Core selects the file to run by these fields and the adapter's `runtime`, never by parsing names:
+
 ```json
 {
   "schemaVersion": 1,
   "package": "@stele/languages",
   "version": "0.1.0-rc.1",
   "buildRevision": "<40-hex commit>",
+  "conformedTo": "0.1.0-rc.13",
   "protocolVersions": [1],
   "adapters": [
-    { "name": "stele-go", "version": "0.1.0", "languages": ["go"], "extensions": [".go"],
-      "files": [{ "path": "go/LICENSE.golang", "sha256": "…" }, { "path": "go/stele-language-go-darwin-amd64", "sha256": "…" }, …] },
-    { "name": "stele-typescript", "version": "0.1.0", "languages": ["javascript", "typescript"],
-      "extensions": [".cjs", ".cts", ".js", ".jsx", ".mjs", ".mts", ".ts", ".tsx"], "files": […] }
+    { "name": "stele-go", "version": "0.1.0",
+      "languages": [{ "id": "go", "extensions": [".go"] }],
+      "files": [
+        { "path": "go/LICENSE.golang", "platform": "any", "executable": false, "sha256": "…" },
+        { "path": "go/stele-language-go-darwin-amd64", "platform": "darwin-amd64", "executable": true, "sha256": "…" }, …] },
+    { "name": "stele-typescript", "version": "0.1.0", "runtime": { "node": ">=24.0.0" },
+      "languages": [{ "id": "javascript", "extensions": [".cjs", ".js", ".jsx", ".mjs"] },
+                    { "id": "typescript", "extensions": [".cts", ".mts", ".ts", ".tsx"] }],
+      "files": [
+        { "path": "typescript/stele-language-typescript.cjs", "platform": "any", "executable": true, "sha256": "…" },
+        { "path": "typescript/stele-language-typescript.cjs.LEGAL.txt", "platform": "any", "executable": false, "sha256": "…" }] }
   ]
 }
 ```
@@ -68,7 +78,7 @@ The license notices are part of each adapter's `files`, so they are pinned like 
 
 ### 7. Conformance over the asset
 
-`node conformance/run.ts --asset <tgz>` unpacks the asset into a temporary directory, checks every file against the manifest, and, for each entry of `conformance/adapters.json`, finds the manifest adapter whose languages include the entry's language (missing is a failure), and runs the pinned Stele's conformance command with the entry's cases: the Go executable for the host's `GOOS` and `GOARCH`, and `node` for a `.cjs` file. The adapters are then proven from the bytes that will be published, not from the working tree.
+`node conformance/run.ts --asset <tgz>` unpacks the asset into a temporary directory, checks every file against the manifest, and, for each entry of `conformance/adapters.json`, finds the manifest adapter with a language whose `id` is the entry's language (missing is a failure), and runs the pinned Stele's conformance command with the entry's cases. It starts the executable file whose `platform` is the host's, or else the executable file for `any` platform with `node` when the adapter's `runtime` names Node, the same selection core makes. It refuses an asset whose `conformedTo` is not the installed `stele-spec` version, so the field states what was actually run. The adapters are then proven from the bytes that will be published, not from the working tree.
 
 ### 8. The workflow
 
@@ -87,7 +97,7 @@ The license notices are part of each adapter's `files`, so they are pinned like 
 
 ## Verification plan
 
-Approved by jensvansteen on 2026-09-30, confirmed in chat.
+Approved by jensvansteen on 2026-09-30, confirmed in chat. The scenario "Name each adapter by its describe answer and list its files' platforms and digests" was reworded afterwards for the manifest fields core selects by, and awaits approval again.
 
 | Scenario | Level | Evidence ID | Placement | Rationale |
 |---|---|---|---|---|
@@ -96,7 +106,7 @@ Approved by jensvansteen on 2026-09-30, confirmed in chat.
 | Accept an annotated tag on main and mark prereleases | unit | `scn.releaseartifacts.cbe132cb5f43.unit` | `release/tests/tag.test.ts` | Pure over the same facts. |
 | Write regular files in a fixed order with fixed metadata | unit | `scn.releaseartifacts.0a339c08d744.unit` | `release/tests/archive.test.ts` | The archive writer is pure over file contents; the test reads its headers directly. |
 | Build the asset twice with identical bytes | integration | `scn.releaseartifacts.613462d6be41.integration` | `release/tests/build.test.ts` | The risk is the real toolchains, esbuild and Go cross-compilation, which only a real build exercises. |
-| Name each adapter by its describe answer and list its files' digests | integration | `scn.releaseartifacts.cadbd3cd2863.integration` | `release/tests/build.test.ts` | Needs the built adapters to answer `describe` and the real archive to unpack. |
+| Name each adapter by its describe answer and list its files' platforms and digests | integration | `scn.releaseartifacts.cadbd3cd2863.integration` | `release/tests/build.test.ts` | Needs the built adapters to answer `describe` and the real archive to unpack. |
 | Refuse adapters that share no protocol version | unit | `scn.releaseartifacts.922392da7c6f.unit` | `release/tests/manifest.test.ts` | Manifest assembly is pure over describe answers and digests. |
 | Pass conformance from the unpacked asset | integration | `scn.releaseartifacts.5568c7f7a7c6.integration` | `release/tests/build.test.ts` | The risk is the pinned Stele running the published bytes; only running it proves that. |
 | Check, build, and prove before publishing | unit | `scn.releaseartifacts.305c8a1780ac.unit` | `release/tests/workflow.test.ts` | A run is only observable by pushing a tag, which only the maintainer does; the test pins the workflow's trigger, runner, permissions, caches, and step order statically. |

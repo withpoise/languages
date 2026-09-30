@@ -29,12 +29,12 @@ A release is one private GitHub release asset, `stele-languages-<version>.tgz`, 
 
 | File | What it is |
 |---|---|
-| `manifest.json` | `schemaVersion` 1, `package` `@stele/languages`, the `version`, the `buildRevision` commit, the `protocolVersions` every adapter supports, and per adapter its `name`, `version`, `languages`, and `extensions` from its own `describe` answer and its `files` with their SHA-256 |
-| `typescript/stele-language-typescript.cjs` | The TypeScript adapter, run with Node 24, and its bundled license notices in `.LEGAL.txt` |
+| `manifest.json` | `schemaVersion` 1, `package` `@stele/languages`, the `version`, the `buildRevision` commit, `conformedTo` (the pinned `stele-spec` version whose cases the release ran), the `protocolVersions` every adapter supports, and per adapter its `name`, `version`, and `languages` (each `id` with its `extensions`) exactly as its own `describe` answers, its `runtime` if it needs one (`{"node": …}` from the TypeScript package's `engines`), and its `files`, each with its `path`, `platform` (`darwin-arm64`, `darwin-amd64`, `linux-arm64`, `linux-amd64`, or `any`), whether it is the `executable` entry point, and its `sha256` |
+| `typescript/stele-language-typescript.cjs` | The TypeScript adapter for any platform, run with Node 24, and its bundled license notices in `.LEGAL.txt` |
 | `go/stele-language-go-<goos>-<goarch>` | The Go adapter for `darwin` and `linux` on `amd64` and `arm64`, without cgo, and Go's license in `go/LICENSE.golang` |
 | `LICENSE` | This repository's license |
 
-The build is reproducible: the same commit, Node, lockfile, and Go produce the same bytes. `pnpm release:build --out <directory>` writes the asset and its `.sha256` file, and `node conformance/run.ts --asset <tgz>` runs every adapter of an asset against the pinned Stele.
+The build is reproducible: the same commit, Node, lockfile, and Go produce the same bytes. A consumer picks the file to run by `platform`, `executable`, and `runtime`, never by its name. `pnpm release:build --out <directory>` writes the asset and its `.sha256` file, and `node conformance/run.ts --asset <tgz>` runs every adapter of an asset against the pinned Stele.
 
 To cut a release:
 
