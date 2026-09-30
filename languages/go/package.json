@@ -1,0 +1,13 @@
+{
+  "name": "@stele/language-go",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stele language adapter for Go, built on the standard library's go/parser",
+  "license": "MIT",
+  "author": "Jens Van Steen <jensvansteen@icloud.com>",
+  "scripts": {
+    "build": "go build -trimpath -o dist/stele-language-go ./cmd/stele-language-go",
+    "test": "go test ./...",
+    "typecheck": "go vet ./..."
+  }
+}

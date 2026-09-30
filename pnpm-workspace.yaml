@@ -1,4 +1,5 @@
 packages:
+  - languages/go
   - languages/typescript
   - conformance
 allowBuilds:
