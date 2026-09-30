@@ -40,6 +40,14 @@ jobs:
           node-version: 24
           # The Mac keeps its pnpm store between runs; only GitHub's runner needs a cache.
           cache: ${{ matrix.runner == 'linux' && 'pnpm' || '' }}
+      # pnpm typecheck and pnpm test run go vet and go test in languages/go.
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.24"
+          # The Mac already holds its modules; restoring a cache would write into its home.
+          cache: ${{ matrix.runner == 'linux' }}
+          # The module has no requirements, so no go.sum to key the cache on.
+          cache-dependency-path: languages/go/go.mod
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
@@ -73,6 +81,8 @@ jobs:
           go-version: "1.24"
           # The Mac already holds its modules; restoring a cache would write into its home.
           cache: ${{ matrix.runner == 'linux' }}
+          # The module has no requirements, so no go.sum to key the cache on.
+          cache-dependency-path: languages/go/go.mod
       - run: pnpm install --frozen-lockfile
       - name: Install the pinned Stele
         env:
