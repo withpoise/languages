@@ -15,9 +15,9 @@
 
 - [x] 3.1 List the adapter in `conformance/adapters.json` with its build and command, add `cases/go/` (aliased and dot-imported `testing`, comment lines beyond six, quoted module path), and verify `pnpm conformance` passes every protocol, Go, and local case.
 - [x] 3.2 Add the conformance integration test that builds the executable and runs the pinned Stele with `--cases cases/go`; verify it passes under `go test ./...`.
-- [ ] 3.3 Install Go 1.24 in the CI packages job, with the cache only on Linux and keyed on `languages/go/go.mod` in both Go jobs; verify the workflow with `pnpm verify` locally and the pull request's checks.
-- [ ] 3.4 Update the README table and the AGENTS.md toolchain notes.
+- [x] 3.3 Install Go 1.24 in the CI packages job, with the cache only on Linux and keyed on `languages/go/go.mod` in both Go jobs; verify the workflow with `pnpm verify` locally and the pull request's checks.
+- [x] 3.4 Update the README table and the AGENTS.md toolchain notes.
 
 ## 4. Traceability
 
-- [ ] 4.1 Anchor every requirement with `@implements` and every planned evidence entry with `@verifies`; check with `pnpm stele verify --stage proposal --change go-adapter` and `pnpm stele check --change go-adapter`, which report the unapproved plan until the maintainer approves it.
+- [x] 4.1 Anchor every requirement with `@implements` and every planned evidence entry with `@verifies`; check with `pnpm stele verify --stage proposal --change go-adapter` and `pnpm stele check --change go-adapter`, which report the unapproved plan until the maintainer approves it.
