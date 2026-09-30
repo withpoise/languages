@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "changeId": "go-adapter",
+  "scenarios": {
+    "scn.goadapter.06166cc5d4bc": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.06166cc5d4bc.unit",
+          "level": "unit",
+          "rationale": "Parser logic in process.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.069fcd030485": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.069fcd030485.integration",
+          "level": "integration",
+          "rationale": "The risk is the contract with the real pinned Stele: its cases, its strict validation, and its determinism run over the executable `go build` produces.",
+          "placement": "languages/go/cmd/stele-language-go/conformance_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.08648fbadd04": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.08648fbadd04.unit",
+          "level": "unit",
+          "rationale": "Resolution and inputs over a temporary project on disk.",
+          "placement": "languages/go/adapter/dependencies_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.13f8f7484b85": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.13f8f7484b85.unit",
+          "level": "unit",
+          "rationale": "Pure over the file's imports; pins where the adapter departs from core's scanner.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.2077fd6dcb9b": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.2077fd6dcb9b.unit",
+          "level": "unit",
+          "rationale": "A temporary root with one file on disk and content in the request.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.466934497f1f": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.466934497f1f.unit",
+          "level": "unit",
+          "rationale": "Pure over the request.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.4dc634708a47": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.4dc634708a47.unit",
+          "level": "unit",
+          "rationale": "`Answer` is pure over the request bytes; the conformance run covers the executable.",
+          "placement": "languages/go/adapter/protocol_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.4fad5ab84840": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.4fad5ab84840.unit",
+          "level": "unit",
+          "rationale": "Request reading is pure; the risk is the order of checks, which a direct call shows.",
+          "placement": "languages/go/adapter/protocol_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.7a2bb6d9666a": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.7a2bb6d9666a.unit",
+          "level": "unit",
+          "rationale": "The rule is pure over the parse tree; no `go test` run is needed to read a test file.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.a742b5785afb": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.a742b5785afb.unit",
+          "level": "unit",
+          "rationale": "A temporary root with a file beside it proves nothing outside is read.",
+          "placement": "languages/go/adapter/protocol_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.ab40ffc69252": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.ab40ffc69252.unit",
+          "level": "unit",
+          "rationale": "Parser logic in process; pins the start lines core's scanner never reported.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.bcf23f3ece9e": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.bcf23f3ece9e.unit",
+          "level": "unit",
+          "rationale": "The binding rule is pure over lines and comments; pins the window core's scanner counts differently.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.c052403411bc": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.c052403411bc.unit",
+          "level": "unit",
+          "rationale": "Pure over the bytes given as content; a CRLF fixture file could be normalized by Git, a string cannot.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.c91ebd3f97d4": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.c91ebd3f97d4.unit",
+          "level": "unit",
+          "rationale": "The parser decides in process what is a comment.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.ca3b8b88d3ac": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.ca3b8b88d3ac.unit",
+          "level": "unit",
+          "rationale": "Parser errors and file reads in process over a temporary root.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.e1dcd2a10330": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.e1dcd2a10330.unit",
+          "level": "unit",
+          "rationale": "Byte comparison of two in-process answers; the conformance run repeats it on the executable.",
+          "placement": "languages/go/adapter/protocol_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.e5c32d0fc039": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.e5c32d0fc039.unit",
+          "level": "unit",
+          "rationale": "Resolution and inputs over temporary projects on disk.",
+          "placement": "languages/go/adapter/dependencies_test.go"
+        }
+      ]
+    },
+    "scn.goadapter.ea8e60213013": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.ea8e60213013.unit",
+          "level": "unit",
+          "rationale": "Pure over file names and contents given in the request.",
+          "placement": "languages/go/adapter/analyze_test.go"
+        }
+      ]
+    }
+  }
+}
