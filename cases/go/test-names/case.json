@@ -1,0 +1,11 @@
+{
+  "description": "A test's parameter is the T of the testing package under the name the file imports it as: an alias or a dot import, never another package; functions with results are not tests",
+  "language": "go",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": ["verifies"],
+    "files": [{ "path": "cart/aliased_test.go" }, { "path": "cart/dotted_test.go" }, { "path": "cart/other_test.go" }]
+  },
+  "expect": { "exitCode": 0 }
+}

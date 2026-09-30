@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 2,
+  "changeId": "go-adapter",
+  "scenarios": {
+    "scn.goadapter.06166cc5d4bc": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.06166cc5d4bc.unit",
+          "level": "unit",
+          "rationale": "Parser logic in process.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:39565f899764283eac07ae64614547bd9aba7cb10c5eadc173976b9e6b4418da",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.069fcd030485": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.069fcd030485.integration",
+          "level": "integration",
+          "rationale": "The risk is the contract with the real pinned Stele: its cases, its strict validation, and its determinism run over the executable `go build` produces.",
+          "placement": "languages/go/cmd/stele-language-go/conformance_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:09be22a756015697e33c77f4b1f19924ca7ec9a8b19785ac5596cb865b0fcab6",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.08648fbadd04": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.08648fbadd04.unit",
+          "level": "unit",
+          "rationale": "Resolution and inputs over a temporary project on disk.",
+          "placement": "languages/go/adapter/dependencies_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:d7e5e177a66a10eb0833dd98363cac2346090203577c773fa668e12edd5efc36",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.13f8f7484b85": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.13f8f7484b85.unit",
+          "level": "unit",
+          "rationale": "Pure over the file's imports; pins where the adapter departs from core's scanner.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:3291713403e09824378bdf16686572ed29be88eca82b2bd20ef3fb9414d8732d",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.2077fd6dcb9b": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.2077fd6dcb9b.unit",
+          "level": "unit",
+          "rationale": "A temporary root with one file on disk and content in the request.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:545647db4165ac35cecd13763e77af21f03b551461845fbe27a72236e0a2280d",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.466934497f1f": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.466934497f1f.unit",
+          "level": "unit",
+          "rationale": "Pure over the request.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:7692aef9dff260e8bad735536afa260b3d0f7066e1fc21758985b15ce62c3c30",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.4dc634708a47": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.4dc634708a47.unit",
+          "level": "unit",
+          "rationale": "`Answer` is pure over the request bytes; the conformance run covers the executable.",
+          "placement": "languages/go/adapter/protocol_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:f8a470e8a96795c3af28536d806f9f19c46b46da9b6244fbbc2cbbb1a1981360",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.4fad5ab84840": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.4fad5ab84840.unit",
+          "level": "unit",
+          "rationale": "Request reading is pure; the risk is the order of checks, which a direct call shows.",
+          "placement": "languages/go/adapter/protocol_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:7cd99367d32d5ee3b10cc906857f33b65def36d77c391f3e3eacb09e3672dc44",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.7a2bb6d9666a": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.7a2bb6d9666a.unit",
+          "level": "unit",
+          "rationale": "The rule is pure over the parse tree; no `go test` run is needed to read a test file.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:a684fad42c4ce96e4a5feea548fbd7ad34d843abb87ad422dd4c2bfb1b04e2b3",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.a742b5785afb": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.a742b5785afb.unit",
+          "level": "unit",
+          "rationale": "A temporary root with a file beside it proves nothing outside is read.",
+          "placement": "languages/go/adapter/protocol_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:7cf6c5f27f7cb3c5ed5b9536ab0378e320a5d0cd3e6e5f8c23ab0dcfbd6f2ca3",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.ab40ffc69252": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.ab40ffc69252.unit",
+          "level": "unit",
+          "rationale": "Parser logic in process; pins the start lines core's scanner never reported.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:b6454587c79923da358de6304753da158443e6fdd4a2f7b2e8f06530c68a9bb0",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.bcf23f3ece9e": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.bcf23f3ece9e.unit",
+          "level": "unit",
+          "rationale": "The binding rule is pure over lines and comments; pins the window core's scanner counts differently.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:45be5de739d190c233c1d37227d3cb7552605e615fad8b69d7ac57747722c67b",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.c052403411bc": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.c052403411bc.unit",
+          "level": "unit",
+          "rationale": "Pure over the bytes given as content; a CRLF fixture file could be normalized by Git, a string cannot.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:14768e79dd01b021cbfff8379cbb7eac02f15aee1f80ac0226db1c5205889e14",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.c91ebd3f97d4": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.c91ebd3f97d4.unit",
+          "level": "unit",
+          "rationale": "The parser decides in process what is a comment.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:b5b6cc3527276630bd8db7aee0a7379d992983cca89e665c1732e09becaea5b2",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.ca3b8b88d3ac": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.ca3b8b88d3ac.unit",
+          "level": "unit",
+          "rationale": "Parser errors and file reads in process over a temporary root.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:300b26d71269af306715e0221739b63f5bb9fe62ccba94fd89c2ed44a87955f6",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.e1dcd2a10330": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.e1dcd2a10330.unit",
+          "level": "unit",
+          "rationale": "Byte comparison of two in-process answers; the conformance run repeats it on the executable.",
+          "placement": "languages/go/adapter/protocol_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:7b8f0d181f1853cfb8fb28ca71dbce703fd6ce3cf43a9292169b968bc76178ab",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.e5c32d0fc039": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.e5c32d0fc039.unit",
+          "level": "unit",
+          "rationale": "Resolution and inputs over temporary projects on disk.",
+          "placement": "languages/go/adapter/dependencies_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:b18b33bc901905f9381effa8199d3edf3841cfe6bc5b6fef3521f56d9ed117a1",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    },
+    "scn.goadapter.ea8e60213013": {
+      "evidence": [
+        {
+          "id": "scn.goadapter.ea8e60213013.unit",
+          "level": "unit",
+          "rationale": "Pure over file names and contents given in the request.",
+          "placement": "languages/go/adapter/analyze_test.go",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-09-30",
+            "digest": "sha256:76573f8f35863b1175cdb59f2b78983ff21bb9759a03e66ec0ac5f7e8c5b8c04",
+            "via": "agent-confirmed",
+            "revision": "23b90c4ce761cd73bff098b6ece5ad36a4aeb75c"
+          }
+        }
+      ]
+    }
+  }
+}

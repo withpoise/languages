@@ -5,7 +5,7 @@ Language adapters for [Stele](https://github.com/jensvansteen/stele): how code i
 | Adapter | Languages | Status |
 |---|---|---|
 | [`languages/typescript`](languages/typescript) | TypeScript, JavaScript | parser-based, passes the canonical cases |
-| `languages/go` | Go | planned: the reference adapter, moved out of core |
+| [`languages/go`](languages/go) | Go | the reference adapter, moved out of core: `go/parser`-based, standard library only, passes the canonical cases |
 | `languages/ruby` | Ruby | planned |
 | `languages/swift` | Swift | planned |
 

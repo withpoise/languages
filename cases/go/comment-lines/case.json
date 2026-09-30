@@ -1,0 +1,11 @@
+{
+  "description": "The binding skips comment-only lines whatever their number, and a line with code after a comment is the binding line",
+  "language": "go",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": ["implements"],
+    "files": [{ "path": "order/order.go" }]
+  },
+  "expect": { "exitCode": 0 }
+}

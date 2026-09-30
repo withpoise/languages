@@ -21,7 +21,8 @@ Stele's language adapters: how code is understood. Each adapter is an executable
 
 ## Working here
 
-- Node 24 and pnpm; each language adds its toolchain (Go, Ruby 3.3+ with Prism, Swift 6).
+- Node 24 and pnpm; each language adds its toolchain (Go 1.24, Ruby 3.3+ with Prism, Swift 6). A Go adapter is a workspace package whose `package.json` runs `go test ./...` as `test` and `go vet ./...` as `typecheck`, and stays free of module requirements.
+- Never put a `.go` fixture file under `languages/`: the pinned Stele scans it for anchors, so a fixture's annotations would dangle and a file that does not parse would fail the scan. Write sources as strings in the tests, or add a case under `cases/go/`.
 - `pnpm stele:install -- --checkout <stele checkout>` during core development, `-- --source` in CI until a release carries the protocol, and `-- --release` afterwards.
 - `pnpm test` runs every package's tests; `pnpm conformance` builds every adapter and runs it against the pinned Stele.
 - `pnpm verify` runs what CI runs (the pinned Stele, typecheck, tests, conformance, and `stele check --all`); the pre-push hook runs it, so check locally before pushing: CI runs on the maintainer's Mac, and draft pull requests run nothing.

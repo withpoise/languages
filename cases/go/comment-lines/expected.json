@@ -1,0 +1,49 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "order/order.go",
+      "language": "go",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "Documented",
+          "exported": true,
+          "line": 12,
+          "endLine": 12
+        },
+        {
+          "kind": "function",
+          "name": "Inline",
+          "exported": true,
+          "line": 15,
+          "endLine": 15
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.order.1a2b3c4d5e6f Comment lines do not count as blank lines",
+          "line": 3,
+          "column": 4,
+          "binding": {
+            "declaration": 0
+          }
+        },
+        {
+          "tag": "implements",
+          "text": "req.order.2b3c4d5e6f7a A comment before code on the same line",
+          "line": 14,
+          "column": 4,
+          "binding": {
+            "declaration": 1
+          }
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "inputs": []
+}
