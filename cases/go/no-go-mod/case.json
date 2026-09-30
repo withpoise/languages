@@ -1,0 +1,11 @@
+{
+  "description": "Without a go.mod in the root no import resolves and nothing is an input",
+  "language": "go",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": ["implements"],
+    "files": [{ "path": "cart/cart.go" }]
+  },
+  "expect": { "exitCode": 0 }
+}

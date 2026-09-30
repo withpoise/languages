@@ -1,0 +1,174 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "cart/aliased_test.go",
+      "language": "go",
+      "role": "test",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "TestAliased",
+          "exported": true,
+          "line": 6,
+          "endLine": 6
+        },
+        {
+          "kind": "function",
+          "name": "TestResult",
+          "exported": true,
+          "line": 8,
+          "endLine": 8
+        },
+        {
+          "kind": "function",
+          "name": "Test_underscore",
+          "exported": true,
+          "line": 10,
+          "endLine": 10
+        }
+      ],
+      "tests": [
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "TestAliased"
+            }
+          ],
+          "line": 6,
+          "endLine": 6
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "Test_underscore"
+            }
+          ],
+          "line": 10,
+          "endLine": 10
+        }
+      ],
+      "annotations": [
+        {
+          "tag": "verifies",
+          "text": "scn.cart.1a2b3c4d5e6f.unit The testing package under an alias",
+          "line": 5,
+          "column": 4,
+          "binding": {
+            "test": 0
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "specifier": "testing",
+          "kind": "static",
+          "line": 3,
+          "resolved": null
+        }
+      ]
+    },
+    {
+      "path": "cart/dotted_test.go",
+      "language": "go",
+      "role": "test",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "TestDotted",
+          "exported": true,
+          "line": 6,
+          "endLine": 6
+        },
+        {
+          "kind": "function",
+          "name": "TestMain",
+          "exported": true,
+          "line": 8,
+          "endLine": 8
+        }
+      ],
+      "tests": [
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "TestDotted"
+            }
+          ],
+          "line": 6,
+          "endLine": 6
+        }
+      ],
+      "annotations": [
+        {
+          "tag": "verifies",
+          "text": "scn.cart.2b3c4d5e6f7a.unit A dot import",
+          "line": 5,
+          "column": 4,
+          "binding": {
+            "test": 0
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "specifier": "testing",
+          "kind": "static",
+          "line": 3,
+          "resolved": null
+        }
+      ]
+    },
+    {
+      "path": "cart/other_test.go",
+      "language": "go",
+      "role": "test",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "TestOther",
+          "exported": true,
+          "line": 10,
+          "endLine": 10
+        },
+        {
+          "kind": "function",
+          "name": "TestUnqualified",
+          "exported": true,
+          "line": 12,
+          "endLine": 12
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "verifies",
+          "text": "scn.cart.3c4d5e6f7a8b.unit Another package's T is not a test",
+          "line": 9,
+          "column": 4,
+          "binding": null
+        }
+      ],
+      "dependencies": [
+        {
+          "specifier": "testing",
+          "kind": "static",
+          "line": 4,
+          "resolved": null
+        },
+        {
+          "specifier": "example.com/shop/other",
+          "kind": "static",
+          "line": 6,
+          "resolved": null
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    "go.mod"
+  ]
+}

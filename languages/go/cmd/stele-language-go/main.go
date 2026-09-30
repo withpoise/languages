@@ -12,6 +12,9 @@ import (
 	"github.com/jensvansteen/stele-languages/languages/go/adapter"
 )
 
+// main answers one request from standard input.
+//
+// @implements req.goadapter.736468e20d0b Build one executable that speaks the protocol
 func main() {
 	input, err := io.ReadAll(os.Stdin)
 	if err != nil {

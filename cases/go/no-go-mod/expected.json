@@ -1,0 +1,22 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "cart/cart.go",
+      "language": "go",
+      "role": "code",
+      "declarations": [],
+      "tests": [],
+      "annotations": [],
+      "dependencies": [
+        {
+          "specifier": "example.com/shop/store",
+          "kind": "static",
+          "line": 3,
+          "resolved": null
+        }
+      ]
+    }
+  ],
+  "inputs": []
+}

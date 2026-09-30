@@ -1,0 +1,11 @@
+{
+  "description": "A quoted module path with a trailing comment resolves like a bare one",
+  "language": "go",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": ["implements"],
+    "files": [{ "path": "api/api.go" }]
+  },
+  "expect": { "exitCode": 0 }
+}
