@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 2,
+  "changeId": "release-artifacts",
+  "scenarios": {
+    "scn.releaseartifacts.0a339c08d744": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.0a339c08d744.unit",
+          "level": "unit",
+          "rationale": "The archive writer is pure over file contents; the test reads its headers directly.",
+          "placement": "release/tests/archive.test.ts"
+        }
+      ]
+    },
+    "scn.releaseartifacts.305c8a1780ac": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.305c8a1780ac.unit",
+          "level": "unit",
+          "rationale": "A run is only observable by pushing a tag, which only the maintainer does; the test pins the workflow's trigger, runner, permissions, caches, and step order statically.",
+          "placement": "release/tests/workflow.test.ts"
+        }
+      ]
+    },
+    "scn.releaseartifacts.5568c7f7a7c6": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.5568c7f7a7c6.integration",
+          "level": "integration",
+          "rationale": "The risk is the pinned Stele running the published bytes; only running it proves that.",
+          "placement": "release/tests/build.test.ts"
+        }
+      ]
+    },
+    "scn.releaseartifacts.613462d6be41": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.613462d6be41.integration",
+          "level": "integration",
+          "rationale": "The risk is the real toolchains, esbuild and Go cross-compilation, which only a real build exercises.",
+          "placement": "release/tests/build.test.ts"
+        }
+      ]
+    },
+    "scn.releaseartifacts.66e05dbf96a7": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.66e05dbf96a7.unit",
+          "level": "unit",
+          "rationale": "The decision is pure over the tag and the version.",
+          "placement": "release/tests/tag.test.ts"
+        }
+      ]
+    },
+    "scn.releaseartifacts.800fa6934f10": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.800fa6934f10.unit",
+          "level": "unit",
+          "rationale": "Pure over the facts Git reports; creating repositories in tests is what jensvansteen/stele#53 warns against.",
+          "placement": "release/tests/tag.test.ts"
+        }
+      ]
+    },
+    "scn.releaseartifacts.922392da7c6f": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.922392da7c6f.unit",
+          "level": "unit",
+          "rationale": "Manifest assembly is pure over describe answers and digests.",
+          "placement": "release/tests/manifest.test.ts"
+        }
+      ]
+    },
+    "scn.releaseartifacts.cadbd3cd2863": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.cadbd3cd2863.integration",
+          "level": "integration",
+          "rationale": "Needs the built adapters to answer `describe` and the real archive to unpack.",
+          "placement": "release/tests/build.test.ts"
+        }
+      ]
+    },
+    "scn.releaseartifacts.cbe132cb5f43": {
+      "evidence": [
+        {
+          "id": "scn.releaseartifacts.cbe132cb5f43.unit",
+          "level": "unit",
+          "rationale": "Pure over the same facts.",
+          "placement": "release/tests/tag.test.ts"
+        }
+      ]
+    }
+  }
+}
