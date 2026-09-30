@@ -1,7 +1,7 @@
 ## 1. Version and tag
 
-- [ ] 1.1 Add `version` to the root `package.json` and the `release/` workspace package, and verify `pnpm typecheck` and `pnpm test` include it.
-- [ ] 1.2 Decide the tag in `release/tag.ts` and gather Git's facts in `release/check-tag.ts`; verify with the tag unit tests.
+- [x] 1.1 Add `version` to the root `package.json` and the `release/` workspace package, and verify `pnpm typecheck` and `pnpm test` include it.
+- [x] 1.2 Decide the tag in `release/tag.ts` and gather Git's facts in `release/check-tag.ts`; verify with the tag unit tests.
 
 ## 2. Asset
 
