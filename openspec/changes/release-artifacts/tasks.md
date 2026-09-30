@@ -17,4 +17,4 @@
 
 ## 4. Traceability
 
-- [ ] 4.1 Anchor every requirement and planned evidence entry, add `release/**/*.test.ts` to the Node runner, and check with `pnpm stele verify --change release-artifacts`, which reports the unapproved plan until the maintainer approves it.
+- [x] 4.1 Anchor every requirement and planned evidence entry, add `release/**/*.test.ts` to the Node runner, and check with `pnpm stele verify --change release-artifacts`, which reports the unapproved plan until the maintainer approves it.
