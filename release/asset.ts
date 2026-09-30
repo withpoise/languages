@@ -66,16 +66,22 @@ export function unpackAsset(archive: Buffer, directory: string): UnpackedAsset {
   return { directory: path.join(directory, "package"), manifest };
 }
 
-/** The command that starts an unpacked adapter on this host. */
+/**
+ * The command that starts an unpacked adapter on this host, chosen by the
+ * manifest's fields, never by file names: the executable for this host's
+ * platform, or a platform-independent executable run by the adapter's Node
+ * runtime.
+ */
 export function adapterCommand(unpacked: UnpackedAsset, adapter: ManifestAdapter): string[] {
   const host = hostGoPlatform();
-  const native = adapter.files.find((file) => file.path.endsWith(`-${host}`));
+  const entry = (platform: string) => adapter.files.find((file) => file.executable && file.platform === platform);
+  const native = entry(host);
   if (native !== undefined) {
     return [path.join(unpacked.directory, ...native.path.split("/"))];
   }
-  const script = adapter.files.find((file) => /\.(?:cjs|mjs|js)$/u.test(file.path));
-  if (script !== undefined) {
-    return ["node", path.join(unpacked.directory, ...script.path.split("/"))];
+  const portable = entry("any");
+  if (portable !== undefined && adapter.runtime?.node !== undefined) {
+    return ["node", path.join(unpacked.directory, ...portable.path.split("/"))];
   }
   throw new Error(`release: ${adapter.name} has no executable for ${host}`);
 }

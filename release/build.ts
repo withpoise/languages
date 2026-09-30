@@ -10,7 +10,7 @@ import path from "node:path";
 import { gitEnvironment } from "../conformance/pin.ts";
 import { type ArchiveFile, writeArchive } from "./archive.ts";
 import { goPlatforms, hostGoPlatform } from "./asset.ts";
-import { type AdapterFile, buildManifest, type Manifest, manifestText, parseDescribe, sha256 } from "./manifest.ts";
+import { type AdapterFile, buildManifest, type Manifest, manifestText, parseDescribe, type Runtime, sha256 } from "./manifest.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 
@@ -37,23 +37,42 @@ function describe(command: string[], label: string) {
   return parseDescribe(output.toString("utf8"), label);
 }
 
-function buildTypeScript(directory: string): { files: AdapterFile[]; command: string[] } {
+interface BuiltAdapter {
+  files: AdapterFile[];
+  runtime?: Runtime;
+  /** How to start the adapter on this host, to ask it to describe itself. */
+  command: string[];
+}
+
+function buildTypeScript(directory: string): BuiltAdapter {
   // Into the scratch directory, so a concurrent test of the package never
   // reads a bundle this build is writing.
   const bundle = path.join(directory, "stele-language-typescript.cjs");
   run("node", [path.join("languages", "typescript", "scripts", "build.mts"), "--out", bundle], {
     stdio: ["ignore", "ignore", "inherit"],
   });
+  const { engines } = JSON.parse(readFileSync(path.join(root, "languages", "typescript", "package.json"), "utf8")) as {
+    engines?: Runtime;
+  };
+  if (engines?.node === undefined) {
+    throw new Error("release: languages/typescript/package.json names no Node engine");
+  }
   return {
     files: [
-      { path: "typescript/stele-language-typescript.cjs", content: readFileSync(bundle), executable: true },
-      { path: "typescript/stele-language-typescript.cjs.LEGAL.txt", content: readFileSync(`${bundle}.LEGAL.txt`), executable: false },
+      { path: "typescript/stele-language-typescript.cjs", content: readFileSync(bundle), platform: "any", executable: true },
+      {
+        path: "typescript/stele-language-typescript.cjs.LEGAL.txt",
+        content: readFileSync(`${bundle}.LEGAL.txt`),
+        platform: "any",
+        executable: false,
+      },
     ],
+    runtime: { node: engines.node },
     command: ["node", bundle],
   };
 }
 
-function buildGo(directory: string): { files: AdapterFile[]; command: string[] } {
+function buildGo(directory: string): BuiltAdapter {
   const files: AdapterFile[] = [];
   for (const [os, arch] of goPlatforms) {
     const name = `stele-language-go-${os}-${arch}`;
@@ -71,7 +90,7 @@ function buildGo(directory: string): { files: AdapterFile[]; command: string[] }
         GOTOOLCHAIN: "local",
       },
     });
-    files.push({ path: `go/${name}`, content: readFileSync(output), executable: true });
+    files.push({ path: `go/${name}`, content: readFileSync(output), platform: `${os}-${arch}`, executable: true });
   }
   // The executables link Go's standard library, whose license asks binary
   // distributions to reproduce its notice. Not every Go installation ships
@@ -79,9 +98,22 @@ function buildGo(directory: string): { files: AdapterFile[]; command: string[] }
   files.push({
     path: "go/LICENSE.golang",
     content: readFileSync(path.join(root, "release", "notices", "LICENSE.golang")),
+    platform: "any",
     executable: false,
   });
   return { files, command: [path.join(directory, `stele-language-go-${hostGoPlatform()}`)] };
+}
+
+/**
+ * The stele-spec version stele-artifact.json pins, whose conformance cases
+ * the release runs over the asset.
+ */
+function conformedTo(): string {
+  const pin = JSON.parse(readFileSync(path.join(root, "stele-artifact.json"), "utf8")) as { version?: unknown };
+  if (typeof pin.version !== "string") {
+    throw new Error("release: stele-artifact.json names no version");
+  }
+  return pin.version;
 }
 
 /**
@@ -96,11 +128,12 @@ export function buildRelease(out: string, revision?: string): Release {
   const buildRevision = revision ?? run("git", ["rev-parse", "HEAD"], { env: gitEnvironment(process.env) }).toString("utf8").trim();
   const scratch = mkdtempSync(path.join(tmpdir(), "stele-languages-release-"));
   try {
-    const adapters = [buildGo(scratch), buildTypeScript(scratch)].map(({ files, command }) => ({
+    const adapters = [buildGo(scratch), buildTypeScript(scratch)].map(({ files, runtime, command }) => ({
       describe: describe(command, command.join(" ")),
+      ...(runtime === undefined ? {} : { runtime }),
       files,
     }));
-    const manifest = buildManifest(version, buildRevision, adapters);
+    const manifest = buildManifest(version, buildRevision, conformedTo(), adapters);
     const members: ArchiveFile[] = [
       { name: "package/LICENSE", content: readFileSync(path.join(root, "LICENSE")), executable: false },
       { name: "package/manifest.json", content: Buffer.from(manifestText(manifest)), executable: false },

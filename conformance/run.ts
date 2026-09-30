@@ -49,9 +49,19 @@ if (!existsSync(stele)) {
  */
 function assetAdapters(asset: string, directory: string, adapters: AdapterEntry[]): AdapterEntry[] {
   const unpacked = unpackAsset(readFileSync(asset), directory);
-  console.log(`stele-languages: ${path.basename(asset)}, built from ${unpacked.manifest.buildRevision}`);
+  const installed = (
+    JSON.parse(readFileSync(path.join(root, ".stele", "node_modules", "stele-spec", "package.json"), "utf8")) as { version: string }
+  ).version;
+  if (unpacked.manifest.conformedTo !== installed) {
+    throw new Error(
+      `stele-languages: the asset says it conformed to stele-spec ${unpacked.manifest.conformedTo}, but ${installed} is installed`,
+    );
+  }
+  console.log(
+    `stele-languages: ${path.basename(asset)}, built from ${unpacked.manifest.buildRevision}, against stele-spec ${installed}`,
+  );
   return adapters.map((entry) => {
-    const bundled = unpacked.manifest.adapters.find((adapter) => adapter.languages.includes(entry.language));
+    const bundled = unpacked.manifest.adapters.find((adapter) => adapter.languages.some((language) => language.id === entry.language));
     if (bundled === undefined) {
       throw new Error(`stele-languages: the asset has no adapter for ${entry.language}`);
     }

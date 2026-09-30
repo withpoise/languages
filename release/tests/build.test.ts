@@ -35,23 +35,37 @@ test("builds the asset twice with identical bytes", () => {
 });
 
 // @verifies scn.releaseartifacts.cadbd3cd2863.integration
-test("names each adapter by its describe answer and lists its files' digests", () => {
+test("names each adapter by its describe answer and lists its files with their platforms and digests", () => {
   const unpacked = unpackAsset(readFileSync(first.asset), path.join(scratch, "unpacked"));
   const { manifest } = unpacked;
   assert.deepEqual(manifest, first.manifest);
   const head = spawnSync("git", ["rev-parse", "HEAD"], { cwd: root, env: gitEnvironment(process.env), encoding: "utf8" });
   assert.equal(manifest.buildRevision, head.stdout.trim());
+  const pin = JSON.parse(readFileSync(path.join(root, "stele-artifact.json"), "utf8")) as { version: string };
+  assert.equal(manifest.conformedTo, pin.version);
   assert.deepEqual(manifest.protocolVersions, [1]);
   assert.deepEqual(manifest.adapters.map((adapter) => adapter.name), ["stele-go", "stele-typescript"]);
+  const files = (name: string) =>
+    manifest.adapters
+      .find((adapter) => adapter.name === name)
+      ?.files.map((file) => `${file.path} ${file.platform} ${file.executable ? "executable" : "data"}`);
+  assert.deepEqual(files("stele-go"), [
+    "go/LICENSE.golang any data",
+    "go/stele-language-go-darwin-amd64 darwin-amd64 executable",
+    "go/stele-language-go-darwin-arm64 darwin-arm64 executable",
+    "go/stele-language-go-linux-amd64 linux-amd64 executable",
+    "go/stele-language-go-linux-arm64 linux-arm64 executable",
+  ]);
+  assert.deepEqual(files("stele-typescript"), [
+    "typescript/stele-language-typescript.cjs any executable",
+    "typescript/stele-language-typescript.cjs.LEGAL.txt any data",
+  ]);
+  const engines = JSON.parse(readFileSync(path.join(root, "languages", "typescript", "package.json"), "utf8")) as {
+    engines: { node: string };
+  };
   assert.deepEqual(
-    manifest.adapters.find((adapter) => adapter.name === "stele-go")?.files.map((file) => file.path),
-    [
-      "go/LICENSE.golang",
-      "go/stele-language-go-darwin-amd64",
-      "go/stele-language-go-darwin-arm64",
-      "go/stele-language-go-linux-amd64",
-      "go/stele-language-go-linux-arm64",
-    ],
+    manifest.adapters.map((adapter) => adapter.runtime),
+    [undefined, { node: engines.engines.node }],
   );
   for (const adapter of manifest.adapters) {
     for (const file of adapter.files) {
@@ -65,17 +79,8 @@ test("names each adapter by its describe answer and lists its files' digests", (
       languages: { id: string; extensions: string[] }[];
     };
     assert.deepEqual(
-      {
-        name: adapter.name,
-        version: adapter.version,
-        languages: adapter.languages,
-        extensions: adapter.extensions,
-      },
-      {
-        ...described.adapter,
-        languages: described.languages.map((language) => language.id).sort(),
-        extensions: described.languages.flatMap((language) => language.extensions).sort(),
-      },
+      { name: adapter.name, version: adapter.version, languages: adapter.languages },
+      { ...described.adapter, languages: described.languages },
     );
   }
 });
