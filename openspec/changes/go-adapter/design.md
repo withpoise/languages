@@ -74,7 +74,7 @@ The packages job runs `pnpm typecheck` and `pnpm test`, which now run `go vet` a
 
 ## Verification plan
 
-Proposed, awaiting approval.
+Approved by jensvansteen on 2026-09-30, confirmed in chat.
 
 | Scenario | Level | Evidence ID | Placement | Rationale |
 |---|---|---|---|---|
