@@ -32,11 +32,24 @@ test("checks, builds, and proves before publishing", () => {
 
   const check = position("node release/check-tag.ts");
   const build = position("pnpm release:build");
-  const prove = position("node conformance/run.ts --asset");
+  const prove = position("node conformance/run.ts");
   const publish = position("gh release create");
   assert.ok(check < build && build < prove && prove < publish, "the steps run out of order");
   assert.match(workflow.slice(publish), /"\$asset" "\$asset\.sha256"/u);
   assert.match(workflow.slice(publish), /--verify-tag/u);
   assert.match(workflow, /GH_TOKEN: \$\{\{ github\.token \}\}\n\s+PRERELEASE: \$\{\{ steps\.tag\.outputs\.prerelease \}\}/u);
   assert.match(workflow, /flags\+=\(--prerelease\)/u);
+});
+
+// @verifies scn.swiftadapter.0e8ea8ba994e.unit
+test("proves both assets before publishing both with their checksums", () => {
+  const build = position("pnpm release:build");
+  const prove = position("node conformance/run.ts");
+  const publish = position("gh release create");
+  assert.ok(build < prove && prove < publish, "the steps run out of order");
+  const proving = workflow.slice(prove, publish);
+  assert.match(proving, /--asset "\$RUNNER_TEMP\/release\/stele-languages-\$\{version\}\.tgz"/u);
+  assert.match(proving, /--asset "\$RUNNER_TEMP\/release\/stele-language-swift-\$\{version\}\.tgz"/u);
+  assert.match(workflow, /swift="\$RUNNER_TEMP\/release\/stele-language-swift-\$\{GITHUB_REF_NAME#languages-v\}\.tgz"/u);
+  assert.match(workflow.slice(publish), /"\$asset" "\$asset\.sha256" "\$swift" "\$swift\.sha256"/u);
 });
