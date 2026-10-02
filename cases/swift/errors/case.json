@@ -1,0 +1,25 @@
+{
+  "description": "A file that does not parse and a file that does not exist are file errors; the other files are still analyzed",
+  "language": "swift",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [
+      "implements"
+    ],
+    "files": [
+      {
+        "path": "Sources/Cart/Broken.swift"
+      },
+      {
+        "path": "Sources/Cart/Cart.swift"
+      },
+      {
+        "path": "Sources/Cart/Missing.swift"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

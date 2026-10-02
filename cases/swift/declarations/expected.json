@@ -1,0 +1,237 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "Shop/CartView.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "type",
+          "name": "CartView",
+          "exported": false,
+          "line": 4,
+          "endLine": 11
+        },
+        {
+          "kind": "property",
+          "name": "CartView.count",
+          "exported": false,
+          "line": 6,
+          "endLine": 7
+        },
+        {
+          "kind": "property",
+          "name": "CartView.body",
+          "exported": false,
+          "line": 8,
+          "endLine": 10
+        },
+        {
+          "kind": "function",
+          "name": "debugTotal",
+          "exported": false,
+          "line": 14,
+          "endLine": 14
+        },
+        {
+          "kind": "function",
+          "name": "testingTotal",
+          "exported": false,
+          "line": 16,
+          "endLine": 16
+        },
+        {
+          "kind": "function",
+          "name": "releaseTotal",
+          "exported": false,
+          "line": 18,
+          "endLine": 18
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.shop.0a1b2c3d4e5f Show the cart",
+          "line": 3,
+          "column": 4,
+          "binding": {
+            "declaration": 0
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "specifier": "SwiftUI",
+          "kind": "static",
+          "line": 1,
+          "resolved": null
+        }
+      ]
+    },
+    {
+      "path": "Sources/Cart/Cart.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "type",
+          "name": "Cart",
+          "exported": true,
+          "line": 1,
+          "endLine": 10
+        },
+        {
+          "kind": "method",
+          "name": "Cart.add",
+          "exported": true,
+          "line": 3,
+          "endLine": 3
+        },
+        {
+          "kind": "method",
+          "name": "Cart.add",
+          "exported": true,
+          "line": 5,
+          "endLine": 5
+        },
+        {
+          "kind": "property",
+          "name": "Cart.items",
+          "exported": false,
+          "line": 6,
+          "endLine": 6
+        },
+        {
+          "kind": "method",
+          "name": "Cart.init",
+          "exported": true,
+          "line": 7,
+          "endLine": 7
+        },
+        {
+          "kind": "method",
+          "name": "Cart.subscript",
+          "exported": true,
+          "line": 8,
+          "endLine": 8
+        },
+        {
+          "kind": "type",
+          "name": "Cart.Index",
+          "exported": true,
+          "line": 9,
+          "endLine": 9
+        },
+        {
+          "kind": "namespace",
+          "name": "Cart",
+          "exported": false,
+          "line": 12,
+          "endLine": 14
+        },
+        {
+          "kind": "property",
+          "name": "Cart.total",
+          "exported": false,
+          "line": 13,
+          "endLine": 13
+        },
+        {
+          "kind": "namespace",
+          "name": "Cart",
+          "exported": true,
+          "line": 16,
+          "endLine": 18
+        },
+        {
+          "kind": "method",
+          "name": "Cart.clear",
+          "exported": true,
+          "line": 17,
+          "endLine": 17
+        },
+        {
+          "kind": "interface",
+          "name": "Pricing",
+          "exported": true,
+          "line": 20,
+          "endLine": 23
+        },
+        {
+          "kind": "property",
+          "name": "Pricing.currency",
+          "exported": true,
+          "line": 21,
+          "endLine": 21
+        },
+        {
+          "kind": "method",
+          "name": "Pricing.price",
+          "exported": true,
+          "line": 22,
+          "endLine": 22
+        },
+        {
+          "kind": "class",
+          "name": "Ledger",
+          "exported": false,
+          "line": 25,
+          "endLine": 29
+        },
+        {
+          "kind": "enum",
+          "name": "Ledger.Entry",
+          "exported": false,
+          "line": 26,
+          "endLine": 28
+        },
+        {
+          "kind": "constant",
+          "name": "floor",
+          "exported": false,
+          "line": 31,
+          "endLine": 31
+        },
+        {
+          "kind": "constant",
+          "name": "limit",
+          "exported": false,
+          "line": 31,
+          "endLine": 31
+        },
+        {
+          "kind": "variable",
+          "name": "current",
+          "exported": false,
+          "line": 32,
+          "endLine": 32
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.cart.0a1b2c3d4e5f Add one item",
+          "line": 2,
+          "column": 8,
+          "binding": {
+            "declaration": 1
+          }
+        },
+        {
+          "tag": "implements",
+          "text": "req.cart.1a2b3c4d5e6f Add several items",
+          "line": 4,
+          "column": 8,
+          "binding": {
+            "declaration": 2
+          }
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "inputs": []
+}

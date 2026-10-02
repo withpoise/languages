@@ -1,0 +1,22 @@
+{
+  "description": "Types, extensions as namespaces, members named after their container, initializers, subscripts, overloads, properties with wrappers, every #if branch, start lines from attributes, and exported from effective public or open access",
+  "language": "swift",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [
+      "implements"
+    ],
+    "files": [
+      {
+        "path": "Shop/CartView.swift"
+      },
+      {
+        "path": "Sources/Cart/Cart.swift"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

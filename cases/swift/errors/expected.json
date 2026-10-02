@@ -1,0 +1,38 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "Sources/Cart/Broken.swift",
+      "error": {
+        "code": "syntax",
+        "message": "expected '}' to end function",
+        "line": 3
+      }
+    },
+    {
+      "path": "Sources/Cart/Cart.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "type",
+          "name": "Cart",
+          "exported": true,
+          "line": 1,
+          "endLine": 1
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    },
+    {
+      "path": "Sources/Cart/Missing.swift",
+      "error": {
+        "code": "unreadable",
+        "message": "the file does not exist"
+      }
+    }
+  ],
+  "inputs": []
+}

@@ -5,6 +5,11 @@
     "command": ["languages/go/dist/stele-language-go"]
   },
   {
+    "language": "swift",
+    "build": ["pnpm", "--filter", "@stele/language-swift", "build"],
+    "command": ["languages/swift/dist/stele-language-swift"]
+  },
+  {
     "language": "typescript",
     "build": ["pnpm", "--filter", "@stele/language-typescript", "build"],
     "command": ["node", "languages/typescript/dist/stele-language-typescript.cjs"]
