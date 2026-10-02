@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 2,
+  "changeId": "swift-adapter",
+  "scenarios": {
+    "scn.swiftadapter.0be271d5917d": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.0be271d5917d.e2e",
+          "level": "e2e",
+          "rationale": "Parser rule over in-request content.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.0d1ba72f4331": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.0d1ba72f4331.e2e",
+          "level": "e2e",
+          "rationale": "The binding rule over lines and comments; in-request content, built executable.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.0e8ea8ba994e": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.0e8ea8ba994e.integration",
+          "level": "integration",
+          "rationale": "Proving the unpacked Swift executable needs the real pinned Stele's conformance run over the built asset.",
+          "placement": "release/tests/build.test.ts"
+        },
+        {
+          "id": "scn.swiftadapter.0e8ea8ba994e.unit",
+          "level": "unit",
+          "rationale": "A distinct risk the integration test cannot see: that the workflow uploads both assets only after proving them. Reading the workflow file is pure.",
+          "placement": "release/tests/workflow.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.1788b35cdf91": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.1788b35cdf91.e2e",
+          "level": "e2e",
+          "rationale": "Resolution reads manifests and probes folders in a temporary project on disk, through the executable as Stele runs it.",
+          "placement": "languages/swift/tests/dependencies.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.2fe4a7087ece": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.2fe4a7087ece.e2e",
+          "level": "e2e",
+          "rationale": "Title paths are what a runner will select by; parser rule over in-request content.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.4a5d1dcab66a": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.4a5d1dcab66a.integration",
+          "level": "integration",
+          "rationale": "The risk is the contract with the real pinned Stele: its protocol cases, its strict validation, and its determinism rerun over the built executable.",
+          "placement": "languages/swift/tests/conformance.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.50a61b391188": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.50a61b391188.integration",
+          "level": "integration",
+          "rationale": "Reproducibility and per-architecture executables come from the real Swift toolchain; only two real builds compared byte for byte show them.",
+          "placement": "release/tests/build.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.533437eedc96": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.533437eedc96.e2e",
+          "level": "e2e",
+          "rationale": "Refusals are exit codes and error responses of the process itself, which only running the executable observes.",
+          "placement": "languages/swift/tests/protocol.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.5bf98103b618": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.5bf98103b618.e2e",
+          "level": "e2e",
+          "rationale": "Guards against reporting helpers or parameterized methods that XCTest never runs; parser rule over in-request content.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.6f0496b08569": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.6f0496b08569.e2e",
+          "level": "e2e",
+          "rationale": "Columns and line endings are output bytes, so they are checked on the executable's actual output.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.96d350bd9620": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.96d350bd9620.e2e",
+          "level": "e2e",
+          "rationale": "Proves the same-file limit both ways; parser rule over in-request content.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.a7d326807fbf": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.a7d326807fbf.e2e",
+          "level": "e2e",
+          "rationale": "Byte determinism is a property of the written output, so the test compares two runs of the executable byte for byte.",
+          "placement": "languages/swift/tests/protocol.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.b64cda26c2fd": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.b64cda26c2fd.e2e",
+          "level": "e2e",
+          "rationale": "Roles decide where tests may appear; the request carries the files as `content`, so the built executable is the only moving part, and it is the lowest level Stele can run.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.c9899363d09c": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.c9899363d09c.e2e",
+          "level": "e2e",
+          "rationale": "Parser diagnostics and per-file errors in one response; built executable.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.ca3b9efbe389": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.ca3b9efbe389.e2e",
+          "level": "e2e",
+          "rationale": "Needs a file on disk that the request overrides; temporary project, built executable.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.d6732da48881": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.d6732da48881.e2e",
+          "level": "e2e",
+          "rationale": "Parser rule over in-request content.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.dab51fa84500": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.dab51fa84500.e2e",
+          "level": "e2e",
+          "rationale": "Parser rules over in-request content; the lowest level Stele can run is the built executable.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.db6e8940e79e": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.db6e8940e79e.e2e",
+          "level": "e2e",
+          "rationale": "The derailing literal forms are text the parser must classify; in-request content, built executable.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.e47ea3df184e": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.e47ea3df184e.e2e",
+          "level": "e2e",
+          "rationale": "The description is what core and the release read from the executable; only the built executable answering on standard input shows it, and the pinned Stele cannot run a lower-level Swift test.",
+          "placement": "languages/swift/tests/protocol.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.eadfedba5cfd": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.eadfedba5cfd.e2e",
+          "level": "e2e",
+          "rationale": "Unread manifests must not become inputs; temporary project on disk, built executable.",
+          "placement": "languages/swift/tests/dependencies.test.ts"
+        }
+      ]
+    },
+    "scn.swiftadapter.f871f0ca2923": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.f871f0ca2923.e2e",
+          "level": "e2e",
+          "rationale": "Covers the start line through attributes and the binding above them, which an app's anchors depend on; same level as the other parser rules.",
+          "placement": "languages/swift/tests/analyze.test.ts"
+        }
+      ]
+    }
+  }
+}
