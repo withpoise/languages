@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 2,
+  "changeId": "swift-adapter",
+  "scenarios": {
+    "scn.swiftadapter.0be271d5917d": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.0be271d5917d.e2e",
+          "level": "e2e",
+          "rationale": "Parser rule over in-request content.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:5eff128479a81517f6f262a443a1dd55c350536b71eeb8c852da548e78f49d0c",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.0d1ba72f4331": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.0d1ba72f4331.e2e",
+          "level": "e2e",
+          "rationale": "The binding rule over lines and comments; in-request content, built executable.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:2f7e499623da0c1fe44a79b01b061a8de061fb49283fdb509ee7504ba90386ba",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.0e8ea8ba994e": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.0e8ea8ba994e.integration",
+          "level": "integration",
+          "rationale": "Proving the unpacked Swift executable needs the real pinned Stele's conformance run over the built asset.",
+          "placement": "release/tests/build.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:a039ba0bbe918671114566cfa46fa1cf9ad0230a15a499cd432834742d3012b3",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        },
+        {
+          "id": "scn.swiftadapter.0e8ea8ba994e.unit",
+          "level": "unit",
+          "rationale": "A distinct risk the integration test cannot see: that the workflow uploads both assets only after proving them. Reading the workflow file is pure.",
+          "placement": "release/tests/workflow.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:01d088ee03b89ffb5b922d5ffd1a7230a5590ea4839dc7864db9f5b1177da3ad",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.1788b35cdf91": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.1788b35cdf91.e2e",
+          "level": "e2e",
+          "rationale": "Resolution reads manifests and probes folders in a temporary project on disk, through the executable as Stele runs it.",
+          "placement": "languages/swift/tests/dependencies.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:2103321ca94cbe6e0cf543dc25eddd58c041afef3a4086b7d0a342aed8550e1c",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.2fe4a7087ece": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.2fe4a7087ece.e2e",
+          "level": "e2e",
+          "rationale": "Title paths are what a runner will select by; parser rule over in-request content.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:776bcc8c308023ac58b4460c38f235084d120197d4d1092e7f0daf82f64f564d",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.4a5d1dcab66a": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.4a5d1dcab66a.integration",
+          "level": "integration",
+          "rationale": "The risk is the contract with the real pinned Stele: its protocol cases, its strict validation, and its determinism rerun over the built executable.",
+          "placement": "languages/swift/tests/conformance.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:ff4f12538abc412fba5f63e24102dee2b97099291086e011b09127188fdad7ed",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.50a61b391188": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.50a61b391188.integration",
+          "level": "integration",
+          "rationale": "Reproducibility and per-architecture executables come from the real Swift toolchain; only two real builds compared byte for byte show them.",
+          "placement": "release/tests/build.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:d8285a2e580252065e2da4582c2d2387e84cb115da48bc52a46f586b8167c0a0",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.533437eedc96": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.533437eedc96.e2e",
+          "level": "e2e",
+          "rationale": "Refusals are exit codes and error responses of the process itself, which only running the executable observes.",
+          "placement": "languages/swift/tests/protocol.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:d613e206f378d221b18ed533b9fd30be083c5885a81df35bbcb6850b74dbdc43",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.5bf98103b618": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.5bf98103b618.e2e",
+          "level": "e2e",
+          "rationale": "Guards against reporting helpers or parameterized methods that XCTest never runs; parser rule over in-request content.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:c2980544042a6489a19f1bdf4f863aa50cbe5633521efba7e5c7304505ee86f4",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.6f0496b08569": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.6f0496b08569.e2e",
+          "level": "e2e",
+          "rationale": "Columns and line endings are output bytes, so they are checked on the executable's actual output.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:08dd84e04dc1efbc175f2bc0933437eca5654d2080c2518a59d6e96c64a88176",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.96d350bd9620": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.96d350bd9620.e2e",
+          "level": "e2e",
+          "rationale": "Proves the same-file limit both ways; parser rule over in-request content.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:2edb0442958edf6a5ff02613c742a0c88c84b65534c472bad5d460ace3aa6000",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.a7d326807fbf": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.a7d326807fbf.e2e",
+          "level": "e2e",
+          "rationale": "Byte determinism is a property of the written output, so the test compares two runs of the executable byte for byte.",
+          "placement": "languages/swift/tests/protocol.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:7d271678696e3e568d9aeb68dff70c9d06eee6f79db49be96c8fdeb08f1a714e",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.b64cda26c2fd": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.b64cda26c2fd.e2e",
+          "level": "e2e",
+          "rationale": "Roles decide where tests may appear; the request carries the files as `content`, so the built executable is the only moving part, and it is the lowest level Stele can run.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:0e8fc606d9540bf4bf66cfdd30d99db546082e33668864dd34a95c5aeb7a55c2",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.c9899363d09c": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.c9899363d09c.e2e",
+          "level": "e2e",
+          "rationale": "Parser diagnostics and per-file errors in one response; built executable.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:86b846570658b357e0881647bd44fc9f6aa655cf9744ee1eab184fe25ce155f8",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.ca3b9efbe389": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.ca3b9efbe389.e2e",
+          "level": "e2e",
+          "rationale": "Needs a file on disk that the request overrides; temporary project, built executable.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:f39f2def97c958834e096719ef5757e3d423340294c5ce6e0423892018b8b2a2",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.d6732da48881": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.d6732da48881.e2e",
+          "level": "e2e",
+          "rationale": "Parser rule over in-request content.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:b558c02b9fc48575129a277a897bb7f46d4d1103ab470855ed6b49b3e4dc1861",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.dab51fa84500": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.dab51fa84500.e2e",
+          "level": "e2e",
+          "rationale": "Parser rules over in-request content; the lowest level Stele can run is the built executable.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:c07afdb6a0b5bfcce6c252616295e096b1edea8be74ba882941a27f9dca44d23",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.db6e8940e79e": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.db6e8940e79e.e2e",
+          "level": "e2e",
+          "rationale": "The derailing literal forms are text the parser must classify; in-request content, built executable.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:29e1700ee280697302de31e3c90b78dd581164776ce2a9f612c1cd361ffcde6a",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.e47ea3df184e": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.e47ea3df184e.e2e",
+          "level": "e2e",
+          "rationale": "The description is what core and the release read from the executable; only the built executable answering on standard input shows it, and the pinned Stele cannot run a lower-level Swift test.",
+          "placement": "languages/swift/tests/protocol.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:78993d6d8548e1e4b263bf84dc7c4cb1fa43692b89b31c6317c24457d60695fc",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.eadfedba5cfd": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.eadfedba5cfd.e2e",
+          "level": "e2e",
+          "rationale": "Unread manifests must not become inputs; temporary project on disk, built executable.",
+          "placement": "languages/swift/tests/dependencies.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:4c88e4b3afdc7d568ee503c0715315830e0823a54364b50dd3329185b4278246",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    },
+    "scn.swiftadapter.f871f0ca2923": {
+      "evidence": [
+        {
+          "id": "scn.swiftadapter.f871f0ca2923.e2e",
+          "level": "e2e",
+          "rationale": "Covers the start line through attributes and the binding above them, which an app's anchors depend on; same level as the other parser rules.",
+          "placement": "languages/swift/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvansteen",
+            "date": "2026-10-02",
+            "digest": "sha256:16a80e4d1acba18fdede776531978ce751a39cd9fd4ae1de5b6b587d65465a16",
+            "via": "agent-confirmed",
+            "revision": "19f9381a1b26756d92e36f894eac02a678ea4160"
+          }
+        }
+      ]
+    }
+  }
+}

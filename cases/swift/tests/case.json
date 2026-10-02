@@ -1,0 +1,25 @@
+{
+  "description": "Test files by folder and name; Swift Testing suites and tests titled by name and argument labels, extensions of suites, XCTest suites through same-file subclasses and the methods XCTest runs; annotations bind only to tests",
+  "language": "swift",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [
+      "verifies"
+    ],
+    "files": [
+      {
+        "path": "ShopUITests/CheckoutTests.swift"
+      },
+      {
+        "path": "Sources/Cart/CartTesting.swift"
+      },
+      {
+        "path": "Tests/CartTests/Totals.swift"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

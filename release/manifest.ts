@@ -47,9 +47,16 @@ export interface ManifestAdapter {
   files: ManifestFile[];
 }
 
+/**
+ * The package an asset holds: every adapter core embeds, or the Swift
+ * adapter, which projects name in their configuration instead.
+ */
+export const manifestPackages = ["@stele/languages", "@stele/language-swift"] as const;
+export type ManifestPackage = (typeof manifestPackages)[number];
+
 export interface Manifest {
   schemaVersion: 1;
-  package: "@stele/languages";
+  package: ManifestPackage;
   version: string;
   buildRevision: string;
   /** The stele-spec version whose conformance cases the release ran. */
@@ -95,6 +102,7 @@ export function buildManifest(
   buildRevision: string,
   conformedTo: string,
   adapters: BundledAdapter[],
+  packageName: ManifestPackage = "@stele/languages",
 ): Manifest {
   if (!isVersion(version)) {
     throw new Error(`release: the version ${version} is not a semantic version`);
@@ -128,7 +136,7 @@ export function buildManifest(
   }
   return {
     schemaVersion: 1,
-    package: "@stele/languages",
+    package: packageName,
     version,
     buildRevision,
     conformedTo,

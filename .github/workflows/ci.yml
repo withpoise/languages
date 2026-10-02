@@ -36,7 +36,9 @@ jobs:
           node-version: 24
           # The Mac keeps its pnpm store between runs; no Actions cache.
           package-manager-cache: false
-      # pnpm typecheck and pnpm test run go vet and go test in languages/go.
+      # pnpm typecheck and pnpm test run go vet and go test in languages/go,
+      # and swift build and swift test in languages/swift, with the Swift
+      # toolchain of Xcode on the Mac.
       - uses: actions/setup-go@v7
         with:
           go-version: "1.24"
@@ -114,5 +116,9 @@ jobs:
           else
             pnpm stele:install --source
           fi
+      # stele.config.json reads this repository's Swift anchors through the
+      # built Swift adapter, so it must exist before Stele scans.
+      - name: Build the Swift adapter
+        run: pnpm --filter @stele/language-swift build
       - name: Check every specification and active change
         run: pnpm stele check --all --annotations github

@@ -3,5 +3,8 @@
   "adapter": "openspec",
   "runners": [
     { "runner": "node", "match": ["languages/**/*.test.ts", "conformance/**/*.test.ts", "release/**/*.test.ts"] }
-  ]
+  ],
+  "languages": {
+    "stele-swift": { "command": ["languages/swift/dist/stele-language-swift"] }
+  }
 }

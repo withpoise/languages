@@ -1,5 +1,6 @@
 packages:
   - languages/go
+  - languages/swift
   - languages/typescript
   - conformance
   - release

@@ -1,0 +1,161 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "Sources/Cart/Binding.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "add",
+          "exported": false,
+          "line": 5,
+          "endLine": 6
+        },
+        {
+          "kind": "function",
+          "name": "far",
+          "exported": false,
+          "line": 15,
+          "endLine": 15
+        },
+        {
+          "kind": "function",
+          "name": "both",
+          "exported": false,
+          "line": 17,
+          "endLine": 17
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.cart.1a2b3c4d5e6f Add an item",
+          "line": 1,
+          "column": 4,
+          "binding": {
+            "declaration": 0
+          }
+        },
+        {
+          "tag": "implements",
+          "text": "req.cart.2a3b4c5d6e7f Too far away",
+          "line": 7,
+          "column": 4,
+          "binding": null
+        },
+        {
+          "tag": "implements",
+          "text": "req.cart.3a4b5c6d7e8f",
+          "line": 16,
+          "column": 4,
+          "binding": {
+            "declaration": 2
+          }
+        },
+        {
+          "tag": "implements",
+          "text": "req.cart.4a5b6c7d8e9f Two on one line",
+          "line": 16,
+          "column": 38,
+          "binding": {
+            "declaration": 2
+          }
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "Sources/Cart/Crlf.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "total",
+          "exported": false,
+          "line": 3,
+          "endLine": 3
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.cart.5a6b7c8d9e0f",
+          "line": 2,
+          "column": 10,
+          "binding": {
+            "declaration": 0
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "specifier": "Cart",
+          "kind": "static",
+          "line": 1,
+          "resolved": null
+        }
+      ]
+    },
+    {
+      "path": "Sources/Cart/Literals.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "constant",
+          "name": "plain",
+          "exported": false,
+          "line": 1,
+          "endLine": 1
+        },
+        {
+          "kind": "constant",
+          "name": "multi",
+          "exported": false,
+          "line": 2,
+          "endLine": 4
+        },
+        {
+          "kind": "constant",
+          "name": "raw",
+          "exported": false,
+          "line": 5,
+          "endLine": 5
+        },
+        {
+          "kind": "constant",
+          "name": "pattern",
+          "exported": false,
+          "line": 6,
+          "endLine": 6
+        },
+        {
+          "kind": "function",
+          "name": "parseCoupon",
+          "exported": false,
+          "line": 8,
+          "endLine": 8
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.cart.0a1b2c3d4e5f Parse a coupon",
+          "line": 7,
+          "column": 5,
+          "binding": {
+            "declaration": 4
+          }
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "inputs": []
+}

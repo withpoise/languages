@@ -1,0 +1,392 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "ShopUITests/CheckoutTests.swift",
+      "language": "swift",
+      "role": "test",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CheckoutCase",
+          "exported": false,
+          "line": 3,
+          "endLine": 3
+        },
+        {
+          "kind": "class",
+          "name": "PaymentTests",
+          "exported": false,
+          "line": 5,
+          "endLine": 12
+        },
+        {
+          "kind": "method",
+          "name": "PaymentTests.testRefunds",
+          "exported": false,
+          "line": 7,
+          "endLine": 7
+        },
+        {
+          "kind": "method",
+          "name": "PaymentTests.helper",
+          "exported": false,
+          "line": 8,
+          "endLine": 8
+        },
+        {
+          "kind": "method",
+          "name": "PaymentTests.testWith",
+          "exported": false,
+          "line": 9,
+          "endLine": 9
+        },
+        {
+          "kind": "method",
+          "name": "PaymentTests.testShared",
+          "exported": false,
+          "line": 10,
+          "endLine": 10
+        },
+        {
+          "kind": "method",
+          "name": "PaymentTests.testHidden",
+          "exported": false,
+          "line": 11,
+          "endLine": 11
+        },
+        {
+          "kind": "namespace",
+          "name": "PaymentTests",
+          "exported": false,
+          "line": 14,
+          "endLine": 16
+        },
+        {
+          "kind": "method",
+          "name": "PaymentTests.testVoids",
+          "exported": false,
+          "line": 15,
+          "endLine": 15
+        },
+        {
+          "kind": "class",
+          "name": "ReceiptTests",
+          "exported": false,
+          "line": 18,
+          "endLine": 20
+        },
+        {
+          "kind": "method",
+          "name": "ReceiptTests.testPrints",
+          "exported": false,
+          "line": 19,
+          "endLine": 19
+        }
+      ],
+      "tests": [
+        {
+          "kind": "suite",
+          "titlePath": [
+            {
+              "title": "CheckoutCase"
+            }
+          ],
+          "line": 3,
+          "endLine": 3
+        },
+        {
+          "kind": "suite",
+          "titlePath": [
+            {
+              "title": "PaymentTests"
+            }
+          ],
+          "line": 5,
+          "endLine": 12
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "PaymentTests"
+            },
+            {
+              "title": "testRefunds"
+            }
+          ],
+          "line": 7,
+          "endLine": 7
+        },
+        {
+          "kind": "suite",
+          "titlePath": [
+            {
+              "title": "PaymentTests"
+            }
+          ],
+          "line": 14,
+          "endLine": 16
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "PaymentTests"
+            },
+            {
+              "title": "testVoids"
+            }
+          ],
+          "line": 15,
+          "endLine": 15
+        }
+      ],
+      "annotations": [
+        {
+          "tag": "verifies",
+          "text": "scn.shop.0a1b2c3d4e5f.e2e",
+          "line": 6,
+          "column": 8,
+          "binding": {
+            "test": 2
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "specifier": "XCTest",
+          "kind": "static",
+          "line": 1,
+          "resolved": null
+        }
+      ]
+    },
+    {
+      "path": "Sources/Cart/CartTesting.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "notATestHere",
+          "exported": false,
+          "line": 4,
+          "endLine": 4
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "verifies",
+          "text": "scn.cart.2a3b4c5d6e7f.unit",
+          "line": 3,
+          "column": 4,
+          "binding": {
+            "declaration": 0
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "specifier": "Testing",
+          "kind": "static",
+          "line": 1,
+          "resolved": null
+        }
+      ]
+    },
+    {
+      "path": "Tests/CartTests/Totals.swift",
+      "language": "swift",
+      "role": "test",
+      "declarations": [
+        {
+          "kind": "type",
+          "name": "TotalsTests",
+          "exported": false,
+          "line": 3,
+          "endLine": 10
+        },
+        {
+          "kind": "method",
+          "name": "TotalsTests.sumsPrices",
+          "exported": false,
+          "line": 5,
+          "endLine": 5
+        },
+        {
+          "kind": "method",
+          "name": "TotalsTests.adds",
+          "exported": false,
+          "line": 6,
+          "endLine": 6
+        },
+        {
+          "kind": "type",
+          "name": "TotalsTests.Discounts",
+          "exported": false,
+          "line": 7,
+          "endLine": 9
+        },
+        {
+          "kind": "method",
+          "name": "TotalsTests.Discounts.appliesCoupon",
+          "exported": false,
+          "line": 8,
+          "endLine": 8
+        },
+        {
+          "kind": "namespace",
+          "name": "TotalsTests",
+          "exported": false,
+          "line": 12,
+          "endLine": 14
+        },
+        {
+          "kind": "method",
+          "name": "TotalsTests.roundsDown",
+          "exported": false,
+          "line": 13,
+          "endLine": 13
+        },
+        {
+          "kind": "function",
+          "name": "emptyCart",
+          "exported": false,
+          "line": 17,
+          "endLine": 17
+        }
+      ],
+      "tests": [
+        {
+          "kind": "suite",
+          "titlePath": [
+            {
+              "title": "TotalsTests"
+            }
+          ],
+          "line": 3,
+          "endLine": 10
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "TotalsTests"
+            },
+            {
+              "title": "sumsPrices()"
+            }
+          ],
+          "line": 5,
+          "endLine": 5
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "TotalsTests"
+            },
+            {
+              "title": "adds(count:)"
+            }
+          ],
+          "line": 6,
+          "endLine": 6
+        },
+        {
+          "kind": "suite",
+          "titlePath": [
+            {
+              "title": "TotalsTests"
+            },
+            {
+              "title": "Discounts"
+            }
+          ],
+          "line": 7,
+          "endLine": 9
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "TotalsTests"
+            },
+            {
+              "title": "Discounts"
+            },
+            {
+              "title": "appliesCoupon(_:to:)"
+            }
+          ],
+          "line": 8,
+          "endLine": 8
+        },
+        {
+          "kind": "suite",
+          "titlePath": [
+            {
+              "title": "TotalsTests"
+            }
+          ],
+          "line": 12,
+          "endLine": 14
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "TotalsTests"
+            },
+            {
+              "title": "roundsDown()"
+            }
+          ],
+          "line": 13,
+          "endLine": 13
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "emptyCart()"
+            }
+          ],
+          "line": 17,
+          "endLine": 17
+        }
+      ],
+      "annotations": [
+        {
+          "tag": "verifies",
+          "text": "scn.cart.0a1b2c3d4e5f.unit",
+          "line": 4,
+          "column": 8,
+          "binding": {
+            "test": 1
+          }
+        },
+        {
+          "tag": "verifies",
+          "text": "scn.cart.1a2b3c4d5e6f.unit",
+          "line": 16,
+          "column": 4,
+          "binding": {
+            "test": 7
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "specifier": "Testing",
+          "kind": "static",
+          "line": 1,
+          "resolved": null
+        }
+      ]
+    }
+  ],
+  "inputs": []
+}

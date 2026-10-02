@@ -1,0 +1,90 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "Modules/Pricing/Pricing.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "price",
+          "exported": true,
+          "line": 3,
+          "endLine": 3
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": [
+        {
+          "specifier": "Cart",
+          "kind": "static",
+          "line": 1,
+          "resolved": "Sources/Cart"
+        }
+      ]
+    },
+    {
+      "path": "Sources/Cart/Cart.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "type",
+          "name": "Cart",
+          "exported": true,
+          "line": 1,
+          "endLine": 1
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    },
+    {
+      "path": "Tests/CartTests/CartTests.swift",
+      "language": "swift",
+      "role": "test",
+      "declarations": [],
+      "tests": [],
+      "annotations": [],
+      "dependencies": [
+        {
+          "specifier": "Cart",
+          "kind": "static",
+          "line": 1,
+          "resolved": "Sources/Cart"
+        },
+        {
+          "specifier": "Pricing",
+          "kind": "static",
+          "line": 2,
+          "resolved": "Modules/Pricing"
+        },
+        {
+          "specifier": "Cart.Cart",
+          "kind": "static",
+          "line": 3,
+          "resolved": "Sources/Cart"
+        },
+        {
+          "specifier": "Foundation",
+          "kind": "static",
+          "line": 4,
+          "resolved": null
+        },
+        {
+          "specifier": "Core",
+          "kind": "static",
+          "line": 6,
+          "resolved": "Packages/Core/Sources/Core"
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    "Package.swift",
+    "Packages/Core/Package.swift"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "description": "Annotations come only from comments, never from string, multi-line, raw, or regular-expression literals; they bind across comment lines and attributes but not across seven blank lines, with byte columns and CRLF line endings",
+  "language": "swift",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [
+      "implements"
+    ],
+    "files": [
+      {
+        "path": "Sources/Cart/Binding.swift"
+      },
+      {
+        "path": "Sources/Cart/Crlf.swift"
+      },
+      {
+        "path": "Sources/Cart/Literals.swift"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

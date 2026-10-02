@@ -1,0 +1,23 @@
+{
+  "description": "Imports resolve through the nearest Package.swift and the local packages it names to target folders; other imports resolve to nothing, and only the manifests read are inputs",
+  "language": "swift",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [],
+    "files": [
+      {
+        "path": "Modules/Pricing/Pricing.swift"
+      },
+      {
+        "path": "Sources/Cart/Cart.swift"
+      },
+      {
+        "path": "Tests/CartTests/CartTests.swift"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

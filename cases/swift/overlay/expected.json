@@ -1,0 +1,50 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "Sources/Cart/Cart.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "unsaved",
+          "exported": false,
+          "line": 2,
+          "endLine": 2
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.cart.1a2b3c4d5e6f",
+          "line": 1,
+          "column": 4,
+          "binding": {
+            "declaration": 0
+          }
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "Sources/Cart/Draft.swift",
+      "language": "swift",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "constant",
+          "name": "draft",
+          "exported": false,
+          "line": 1,
+          "endLine": 1
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    }
+  ],
+  "inputs": []
+}
