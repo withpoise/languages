@@ -75,15 +75,15 @@ test("resolves nothing and reads nothing without a manifest or an import", () =>
 test("uses the nearest manifest and SwiftPM's other source folders", () => {
   const root = writeProject({
     "Package.swift": 'let package = Package(name: "Root", targets: [.target(name: "Root")])\n',
-    "Packages/Billing/Package.swift": 'let package = Package(name: "Billing", targets: [.target(name: "Billing"), .target(name: "Missing")])\n',
-    "Packages/Billing/src/Billing/": "",
+    "Packages/Orders/Package.swift": 'let package = Package(name: "Orders", targets: [.target(name: "Orders"), .target(name: "Missing")])\n',
+    "Packages/Orders/src/Orders/": "",
   });
-  const { response } = analyzeFiles(root, { "Packages/Billing/src/Billing/Invoice.swift": "import Billing\nimport Missing\nimport Root\n" });
+  const { response } = analyzeFiles(root, { "Packages/Orders/src/Orders/Receipt.swift": "import Orders\nimport Missing\nimport Root\n" });
   assert.deepEqual(
     analyzed(response.files[0]).dependencies.map((dependency) => dependency.resolved),
-    ["Packages/Billing/src/Billing", null, null],
+    ["Packages/Orders/src/Orders", null, null],
   );
-  assert.deepEqual(response.inputs, ["Packages/Billing/Package.swift"]);
+  assert.deepEqual(response.inputs, ["Packages/Orders/Package.swift"]);
 });
 
 test("never lists a requested manifest as an input, and reads its unsaved content", () => {

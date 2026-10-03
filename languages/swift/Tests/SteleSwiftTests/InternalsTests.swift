@@ -40,7 +40,7 @@ import Testing
     }
 
     @Test func cleansJoinedPathsInsideTheRoot() {
-        #expect(cleanPath("Packages/Core/../Billing") == "Packages/Billing")
+        #expect(cleanPath("Packages/Core/../Orders") == "Packages/Orders")
         #expect(cleanPath("./Sources") == "Sources")
         #expect(cleanPath("..") == nil)
         #expect(cleanPath("a/../..") == nil)
