@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 2,
+  "changeId": "kotlin-adapter",
+  "scenarios": {
+    "scn.kotlinadapter.0149be398c8f": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.0149be398c8f.unit",
+          "level": "unit",
+          "rationale": "Covers start lines through @Composable and the binding above them, which Android anchors depend on; parser rule over in-request content.",
+          "placement": "languages/kotlin/tests/declarations.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.18db31a7e980": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.18db31a7e980.integration",
+          "level": "integration",
+          "rationale": "Reproducibility and the self-describing manifest come from the real bundler and the built executable; only two real builds compared byte for byte show them.",
+          "placement": "release/tests/build.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.22aaec84bacb": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.22aaec84bacb.unit",
+          "level": "unit",
+          "rationale": "Roles decide where tests may appear and must match the gradle runner's contract (src/test, src/androidTest); a path rule over in-request content, so in-process analysis proves it.",
+          "placement": "languages/kotlin/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.2670c9f7ae87": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.2670c9f7ae87.unit",
+          "level": "unit",
+          "rationale": "The refusal order and exit code come from the request reader and the answer function, which run in process without files.",
+          "placement": "languages/kotlin/tests/protocol.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.32c63414a72a": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.32c63414a72a.unit",
+          "level": "unit",
+          "rationale": "The literal forms that derail text scanners must be classified by the parser; in-request content, in process.",
+          "placement": "languages/kotlin/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.33dbbfd1e723": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.33dbbfd1e723.unit",
+          "level": "unit",
+          "rationale": "An unneeded settings file must not become an input; temporary project on disk, in process.",
+          "placement": "languages/kotlin/tests/dependencies.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.38fa0bf7ae68": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.38fa0bf7ae68.unit",
+          "level": "unit",
+          "rationale": "Grammar error nodes, the automatic-semicolon exception, and per-file errors in one response; in process with the real grammar.",
+          "placement": "languages/kotlin/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.7029bfaf2501": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.7029bfaf2501.unit",
+          "level": "unit",
+          "rationale": "Guards the $ binary names and package-less classes that the gradle selector relies on; parser rule over in-request content.",
+          "placement": "languages/kotlin/tests/tests.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.804e1653ead0": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.804e1653ead0.unit",
+          "level": "unit",
+          "rationale": "The protocol's binding rule over lines and comments; in-request content, in process.",
+          "placement": "languages/kotlin/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.8db56a41d18e": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.8db56a41d18e.integration",
+          "level": "integration",
+          "rationale": "Proving the unpacked bundle needs the real pinned Stele's conformance run over the built asset.",
+          "placement": "release/tests/build.test.ts"
+        },
+        {
+          "id": "scn.kotlinadapter.8db56a41d18e.unit",
+          "level": "unit",
+          "rationale": "A distinct risk the integration test cannot see: that the workflow uploads the Kotlin asset only after proving every asset. Reading the workflow file is pure.",
+          "placement": "release/tests/workflow.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.910bd0a82b64": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.910bd0a82b64.unit",
+          "level": "unit",
+          "rationale": "The same-package rule that keeps Android test executions scoped; temporary project on disk, in process.",
+          "placement": "languages/kotlin/tests/dependencies.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.9490f244a9de": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.9490f244a9de.unit",
+          "level": "unit",
+          "rationale": "The title path [fqcn, method] is the contract with core's gradle runner; parser rule over in-request content.",
+          "placement": "languages/kotlin/tests/tests.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.9edd54fa04e1": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.9edd54fa04e1.unit",
+          "level": "unit",
+          "rationale": "Needs a file on disk that the request overrides; temporary project, in process.",
+          "placement": "languages/kotlin/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.9f9877aa0ce3": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.9f9877aa0ce3.unit",
+          "level": "unit",
+          "rationale": "Resolution reads settings.gradle.kts and probes folders; a temporary project on disk with in-process analysis covers it without any outside tool.",
+          "placement": "languages/kotlin/tests/dependencies.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.a32ecc9225fe": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.a32ecc9225fe.unit",
+          "level": "unit",
+          "rationale": "Columns and line endings are computed by the adapter's line table over the parsed comments; in process over in-request content.",
+          "placement": "languages/kotlin/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.c6987c34b12d": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.c6987c34b12d.unit",
+          "level": "unit",
+          "rationale": "The description is what core and the release read; describe is pure, so calling it in process is the lowest convincing level. That the bundle answers the same is covered by the conformance entry.",
+          "placement": "languages/kotlin/tests/protocol.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.d6288d93f497": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.d6288d93f497.unit",
+          "level": "unit",
+          "rationale": "Parser rules over in-request content; the real grammar runs in process, so a unit test exercises exactly what ships.",
+          "placement": "languages/kotlin/tests/declarations.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.e19b3c6b8db9": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.e19b3c6b8db9.unit",
+          "level": "unit",
+          "rationale": "Determinism is a property of the serialized answer; the test serializes two answers exactly as the entry point writes them and compares the bytes. The conformance entry reruns it over the bundle.",
+          "placement": "languages/kotlin/tests/protocol.test.ts"
+        }
+      ]
+    },
+    "scn.kotlinadapter.e690d8b1e5e0": {
+      "evidence": [
+        {
+          "id": "scn.kotlinadapter.e690d8b1e5e0.integration",
+          "level": "integration",
+          "rationale": "The risk is the contract with the real pinned Stele and the shipped bundle: its embedded WebAssembly, strict validation, and the reverse-order rerun.",
+          "placement": "languages/kotlin/tests/conformance.test.ts"
+        }
+      ]
+    }
+  }
+}
