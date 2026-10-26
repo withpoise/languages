@@ -1,7 +1,8 @@
 name: Release
 
 # Publishes stele-languages-<version>.tgz, the asset Stele core pins and
-# embeds, and stele-language-swift-<version>.tgz, the Swift adapter that
+# embeds, and stele-language-kotlin-<version>.tgz and
+# stele-language-swift-<version>.tgz, the Kotlin and Swift adapters that
 # projects name in their configuration, for an annotated tag
 # languages-v<version> on a commit of main whose root package.json has that
 # version. See "Releases" in README.md.
@@ -63,6 +64,7 @@ jobs:
           version="${GITHUB_REF_NAME#languages-v}"
           node conformance/run.ts \
             --asset "$RUNNER_TEMP/release/stele-languages-${version}.tgz" \
+            --asset "$RUNNER_TEMP/release/stele-language-kotlin-${version}.tgz" \
             --asset "$RUNNER_TEMP/release/stele-language-swift-${version}.tgz"
       - name: Publish the release
         env:
@@ -70,12 +72,13 @@ jobs:
           PRERELEASE: ${{ steps.tag.outputs.prerelease }}
         run: |
           asset="$RUNNER_TEMP/release/stele-languages-${GITHUB_REF_NAME#languages-v}.tgz"
+          kotlin="$RUNNER_TEMP/release/stele-language-kotlin-${GITHUB_REF_NAME#languages-v}.tgz"
           swift="$RUNNER_TEMP/release/stele-language-swift-${GITHUB_REF_NAME#languages-v}.tgz"
           flags=()
           if [ "$PRERELEASE" = "true" ]; then
             flags+=(--prerelease)
           fi
-          gh release create "$GITHUB_REF_NAME" "$asset" "$asset.sha256" "$swift" "$swift.sha256" \
+          gh release create "$GITHUB_REF_NAME" "$asset" "$asset.sha256" "$kotlin" "$kotlin.sha256" "$swift" "$swift.sha256" \
             --verify-tag --title "$GITHUB_REF_NAME" \
-            --notes "Language adapters built from ${GITHUB_SHA}. Verify with: shasum -a 256 -c $(basename "$asset").sha256 $(basename "$swift").sha256" \
+            --notes "Language adapters built from ${GITHUB_SHA}. Verify with: shasum -a 256 -c $(basename "$asset").sha256 $(basename "$kotlin").sha256 $(basename "$swift").sha256" \
             "${flags[@]}"

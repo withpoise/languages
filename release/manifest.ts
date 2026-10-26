@@ -48,10 +48,10 @@ export interface ManifestAdapter {
 }
 
 /**
- * The package an asset holds: every adapter core embeds, or the Swift
- * adapter, which projects name in their configuration instead.
+ * The package an asset holds: every adapter core embeds, or the Swift or
+ * Kotlin adapter, which projects name in their configuration instead.
  */
-export const manifestPackages = ["@stele/languages", "@stele/language-swift"] as const;
+export const manifestPackages = ["@stele/languages", "@stele/language-kotlin", "@stele/language-swift"] as const;
 export type ManifestPackage = (typeof manifestPackages)[number];
 
 export interface Manifest {

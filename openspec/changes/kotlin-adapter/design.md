@@ -48,17 +48,20 @@ Two reviewers proposed different approaches. They were weighed as follows:
 
 Its cost is that tree-sitter-kotlin is a community grammar, not the compiler. The Swift adapter rejected tree-sitter-swift for that reason. Two checks make the difference here:
 
-- **The grammar has caught up.** A probe of current Kotlin parsed the following cleanly: `when` guards, `$$` multi-dollar strings, data objects, value classes, `..<`, `expect` and `actual`, annotation use-site targets, enum entries with bodies, nested block comments, scripts, and one-line class bodies. Only context parameters failed.
+- **The grammar has caught up.** A probe of current Kotlin parsed the following cleanly: `when` guards, `$$` multi-dollar strings, data objects, value classes, `..<`, `expect` and `actual`, annotation use-site targets, enum entries with bodies, nested block comments, scripts, and one-line class bodies. Only context parameters failed. Implementation found three more one-line forms the grammar mishandles: a one-line top-level object (fixed by the patch in Decision 2), and an enum entry with a one-line body followed by `;`, or a companion object inside a one-line class, which are `syntax` errors, never silent misses.
 - **Kotlin has no compiler-quality parser that runs outside the JVM.** Swift had SwiftSyntax as a native option.
 
 ### 2. The grammar: a pinned commit, built once, committed with its provenance
 
 The grammar's last npm release that ships WebAssembly (`@tree-sitter-grammars/tree-sitter-kotlin` 1.1.0, January 2025) fails on enum entries with bodies, `when` guards, and multi-dollar strings. The maintained grammar, `fwcd/tree-sitter-kotlin`, has had no release since 0.3.8 (August 2024), but its main branch fixes all three. So the adapter pins a commit, currently `1852ea17b7f60fb3f9d84e0b1555d56b46b39fb1` (2026-08-01).
 
-`tree-sitter build --wasm` with tree-sitter CLI `0.27.0` builds it into `languages/kotlin/grammar/tree-sitter-kotlin.wasm`, about 5.8 MB. The build is committed with:
+`tree-sitter build --wasm` with tree-sitter CLI `0.27.0` builds it into `languages/kotlin/grammar/tree-sitter-kotlin.wasm`, about 5.7 MB. The build is committed with:
 
-- `grammar/grammar.json`, which records the repository, commit, CLI version, and the SHA-256 of the file;
+- `grammar/grammar.json`, which records the repository, commit, patches, CLI version, and the SHA-256 of the file;
+- `grammar/patches/object-literal.patch`, the one patch applied before the build (below);
 - `grammar/LICENSE`, the grammar's MIT license.
+
+**The patch.** Implementation found that the pinned grammar parses a top-level one-line `object Prices { val base = 1 }`, and the same with `data`, as an infix call: a bare `object` expression, the name, and a lambda. The parse has no error, so the object and its members would be silently missing. A bare `object` without `: Supertype` is not valid Kotlin as an expression, so the patch makes the delegation specifiers of a body-less object literal required and drops the conflict that only that alternative needed. The grammar's own corpus of 368 tests still passes with it, and the same object inside a class body, a multi-line object, and `object : Runnable { … }` parse as before. The patch is a candidate to send upstream to `fwcd/tree-sitter-kotlin`.
 
 Two builds of the same commit were not byte-identical, so the committed bytes are the pin. The bundle and the release copy them, which keeps the release reproducible. `scripts/grammar.mts` rebuilds the file from the recorded commit and updates the record. It needs network access and downloads the WASI SDK, so it runs only when the pin changes. A test checks that the committed file matches the recorded SHA-256 and the ABI that the pinned `web-tree-sitter` accepts.
 
@@ -114,7 +117,7 @@ Kotlin fixture code is written as strings in tests, or as cases under `cases/kot
 The release builds a third asset, `stele-language-kotlin-<version>.tgz`. It uses the same `writeArchive` and manifest code as the others, with `package` `@stele/language-kotlin`, the runtime `{ "node": ">=24.0.0" }` from the package's `engines`, and these files:
 
 - `kotlin/stele-language-kotlin.cjs`, executable, for platform `any`;
-- `kotlin/stele-language-kotlin.cjs.LEGAL.txt`, esbuild's legal comments;
+- `kotlin/stele-language-kotlin.cjs.LEGAL.txt`, esbuild's legal comments, only when the bundle has any (the pinned dependencies have none);
 - `kotlin/LICENSE.tree-sitter-kotlin`;
 - `kotlin/LICENSE.web-tree-sitter`.
 
@@ -147,8 +150,9 @@ These changes are core's, and the parallel `gradle` runner change is where they 
 
 ## Risks / Trade-offs
 
-- **[A community grammar lags Kotlin]** Valid Kotlin the grammar cannot parse becomes a `syntax` file error, and Stele exits with code `2` for the whole command. Context parameters are the known case. → A syntax error is never a silent miss, the same policy as Swift. The grammar is a deliberate pin that `scripts/grammar.mts` moves forward, and `cases/kotlin` plus the unit tests run a corpus of current Kotlin on every change. If gaps prove costly, the PSI adapter of Decision 1 can replace the parser behind the same specification and cases.
-- **[A committed binary]** The repository gains 5.8 MB, and every grammar bump adds another copy to its history. → The bumps are rare and recorded with their provenance, and a test pins the file's SHA-256.
+- **[A community grammar lags Kotlin]** Valid Kotlin the grammar cannot parse becomes a `syntax` file error, and Stele exits with code `2` for the whole command. Context parameters and the one-line forms in Decision 1 are the known cases. → A syntax error is never a silent miss, the same policy as Swift. The grammar is a deliberate pin that `scripts/grammar.mts` moves forward, and `cases/kotlin` plus the unit tests run a corpus of current Kotlin on every change. If gaps prove costly, the PSI adapter of Decision 1 can replace the parser behind the same specification and cases.
+- **[A patched grammar]** The pin is a commit plus a patch, so moving the pin can conflict with the patch. → The patch is 23 lines and recorded in `grammar.json`; `scripts/grammar.mts` applies it and runs the grammar's corpus before it builds, and the patch can be dropped once upstream fixes the rule.
+- **[A committed binary]** The repository gains 5.7 MB, and every grammar bump adds another copy to its history. → The bumps are rare and recorded with their provenance, and a test pins the file's SHA-256.
 - **[Bundle size]** The single file is about 8 MB. → It needs no install step or second file, and its digest covers the grammar. A cold start costs about 0.2 seconds.
 - **[Convention-based resolution]** A project that breaks package-equals-directory, or that sets its own source folders, resolves fewer imports. → What stays unresolved widens an execution, which is safe. The rule is stated and tested, and the agreed app conventions follow it.
 - **[Package folders over-reach]** A dependency on `com/coloc/shop` takes in its subpackages. → Over-reach only makes evidence stale sooner. It never misses a change.

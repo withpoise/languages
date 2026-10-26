@@ -90,7 +90,10 @@ test(
   "passes conformance from the unpacked asset",
   { skip: existsSync(stele) ? false : "the pinned Stele is not installed; run pnpm stele:install" },
   () => {
-    const assets = first.swift === undefined ? ["--asset", first.asset] : ["--asset", first.asset, "--asset", first.swift.asset];
+    const assets = ["--asset", first.asset, "--asset", first.kotlin.asset];
+    if (first.swift !== undefined) {
+      assets.push("--asset", first.swift.asset);
+    }
     const run = spawnSync("node", ["conformance/run.ts", ...assets], {
       cwd: root,
       encoding: "utf8",
@@ -100,6 +103,73 @@ test(
     assert.match(run.stdout, /# typescript\n/);
     assert.match(run.stdout, /stele-go 0\.1\.0/);
     assert.match(run.stdout, /✓ local\/test-names/);
+    assert.doesNotMatch(run.stdout, /✗/);
+  },
+);
+
+// @verifies scn.kotlinadapter.18db31a7e980.integration
+test("builds the Kotlin asset beside the main asset, twice with identical bytes", () => {
+  const version = (JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")) as { version: string }).version;
+  assert.equal(path.basename(first.kotlin.asset), `stele-language-kotlin-${version}.tgz`);
+  const bytes = readFileSync(first.kotlin.asset);
+  assert.ok(bytes.equals(readFileSync(second.kotlin.asset)), "the two Kotlin builds differ");
+  assert.equal(readFileSync(first.kotlin.checksum, "utf8"), `${sha256(bytes)}  stele-language-kotlin-${version}.tgz\n`);
+  assert.equal(readFileSync(second.kotlin.checksum, "utf8"), readFileSync(first.kotlin.checksum, "utf8"));
+  assert.deepEqual(first.manifest.adapters.map((adapter) => adapter.name), ["stele-go", "stele-typescript"]);
+
+  const unpacked = unpackAsset(bytes, path.join(scratch, "unpacked-kotlin"));
+  const { manifest } = unpacked;
+  assert.deepEqual(manifest, first.kotlin.manifest);
+  assert.equal(manifest.package, "@stele/language-kotlin");
+  assert.equal(manifest.version, version);
+  assert.equal(manifest.buildRevision, first.manifest.buildRevision);
+  assert.equal(manifest.conformedTo, first.manifest.conformedTo);
+  assert.deepEqual(manifest.adapters.map((adapter) => adapter.name), ["stele-kotlin"]);
+  const [kotlin] = manifest.adapters;
+  assert.ok(kotlin !== undefined);
+  const engines = JSON.parse(readFileSync(path.join(root, "languages", "kotlin", "package.json"), "utf8")) as {
+    engines: { node: string };
+  };
+  assert.deepEqual(kotlin.runtime, { node: engines.engines.node });
+  assert.deepEqual(
+    kotlin.files.map((file) => `${file.path} ${file.platform} ${file.executable ? "executable" : "data"}`),
+    [
+      "kotlin/LICENSE.tree-sitter-kotlin any data",
+      "kotlin/LICENSE.web-tree-sitter any data",
+      "kotlin/stele-language-kotlin.cjs any executable",
+    ],
+  );
+  for (const file of kotlin.files) {
+    assert.equal(sha256(readFileSync(path.join(unpacked.directory, file.path))), file.sha256, file.path);
+  }
+  const [program = "", ...args] = adapterCommand(unpacked, kotlin);
+  assert.equal(program, "node");
+  const answer = spawnSync(program, args, { input: '{"protocolVersion":1,"operation":"describe"}', encoding: "utf8" });
+  assert.equal(answer.status, 0, answer.stderr);
+  const described = JSON.parse(answer.stdout) as {
+    adapter: { name: string; version: string };
+    languages: { id: string; extensions: string[] }[];
+  };
+  assert.deepEqual(
+    { name: kotlin.name, version: kotlin.version, languages: kotlin.languages },
+    { ...described.adapter, languages: described.languages },
+  );
+});
+
+// @verifies scn.kotlinadapter.8db56a41d18e.integration
+test(
+  "proves the Kotlin asset with the main asset",
+  { skip: existsSync(stele) ? false : "the pinned Stele is not installed; run pnpm stele:install" },
+  () => {
+    const run = spawnSync("node", ["conformance/run.ts", "--language", "kotlin", "--asset", first.asset, "--asset", first.kotlin.asset], {
+      cwd: root,
+      encoding: "utf8",
+    });
+    assert.equal(run.status, 0, run.stdout + run.stderr);
+    assert.match(run.stdout, /stele-language-kotlin-[^,]+\.tgz, built from/);
+    assert.match(run.stdout, /# kotlin\n/);
+    assert.match(run.stdout, /stele-kotlin 0\.1\.0/);
+    assert.match(run.stdout, /✓ local\/tests/);
     assert.doesNotMatch(run.stdout, /✗/);
   },
 );

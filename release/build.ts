@@ -1,11 +1,13 @@
 // Builds the release assets: every adapter core embeds, described by itself,
-// in one reproducible stele-languages-<version>.tgz with its manifest, and,
-// on macOS, the Swift adapter in its own stele-language-swift-<version>.tgz,
+// in one reproducible stele-languages-<version>.tgz with its manifest; the
+// Kotlin adapter in its own stele-language-kotlin-<version>.tgz; and, on
+// macOS, the Swift adapter in its own stele-language-swift-<version>.tgz,
 // each with a .sha256 file beside it.
 //
 //   node release/build.ts --out <directory> [--revision <commit>]
 import { spawnSync, type SpawnSyncOptions } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { gitEnvironment } from "../conformance/pin.ts";
@@ -31,8 +33,9 @@ export interface Asset {
   manifest: Manifest;
 }
 
-/** The main asset, which core pins and embeds, and the Swift adapter's own. */
+/** The main asset, which core pins and embeds, and the Kotlin and Swift adapters' own. */
 export interface Release extends Asset {
+  kotlin: Asset;
   swift: Asset | undefined;
 }
 
@@ -67,12 +70,6 @@ function buildTypeScript(directory: string): BuiltAdapter {
   run("node", [path.join("languages", "typescript", "scripts", "build.mts"), "--out", bundle], {
     stdio: ["ignore", "ignore", "inherit"],
   });
-  const { engines } = JSON.parse(readFileSync(path.join(root, "languages", "typescript", "package.json"), "utf8")) as {
-    engines?: Runtime;
-  };
-  if (engines?.node === undefined) {
-    throw new Error("release: languages/typescript/package.json names no Node engine");
-  }
   return {
     files: [
       { path: "typescript/stele-language-typescript.cjs", content: readFileSync(bundle), platform: "any", executable: true },
@@ -83,9 +80,50 @@ function buildTypeScript(directory: string): BuiltAdapter {
         executable: false,
       },
     ],
-    runtime: { node: engines.node },
+    runtime: nodeRuntime("typescript"),
     command: ["node", bundle],
   };
+}
+
+/** The Node engine a workspace package names, which becomes its adapter's runtime. */
+function nodeRuntime(language: string): Runtime {
+  const { engines } = JSON.parse(readFileSync(path.join(root, "languages", language, "package.json"), "utf8")) as {
+    engines?: Runtime;
+  };
+  if (engines?.node === undefined) {
+    throw new Error(`release: languages/${language}/package.json names no Node engine`);
+  }
+  return { node: engines.node };
+}
+
+function buildKotlin(directory: string): BuiltAdapter {
+  const bundle = path.join(directory, "stele-language-kotlin.cjs");
+  run("node", [path.join("languages", "kotlin", "scripts", "build.mts"), "--out", bundle], {
+    stdio: ["ignore", "ignore", "inherit"],
+  });
+  // The bundle embeds the grammar and the parser runtime, both MIT
+  // licensed; their licenses travel beside it.
+  const requireFromKotlin = createRequire(path.join(root, "languages", "kotlin", "package.json"));
+  const runtimeLicense = path.join(path.dirname(requireFromKotlin.resolve("web-tree-sitter/web-tree-sitter.wasm")), "LICENSE");
+  const files: AdapterFile[] = [
+    { path: "kotlin/stele-language-kotlin.cjs", content: readFileSync(bundle), platform: "any", executable: true },
+    {
+      path: "kotlin/LICENSE.tree-sitter-kotlin",
+      content: readFileSync(path.join(root, "languages", "kotlin", "grammar", "LICENSE")),
+      platform: "any",
+      executable: false,
+    },
+    { path: "kotlin/LICENSE.web-tree-sitter", content: readFileSync(runtimeLicense), platform: "any", executable: false },
+  ];
+  if (existsSync(`${bundle}.LEGAL.txt`)) {
+    files.push({
+      path: "kotlin/stele-language-kotlin.cjs.LEGAL.txt",
+      content: readFileSync(`${bundle}.LEGAL.txt`),
+      platform: "any",
+      executable: false,
+    });
+  }
+  return { files, runtime: nodeRuntime("kotlin"), command: ["node", bundle] };
 }
 
 function buildGo(directory: string): BuiltAdapter {
@@ -183,12 +221,14 @@ function writeAsset(out: string, name: string, manifest: Manifest, adapters: Bun
 
 /**
  * Builds the release assets into a directory and returns their paths and
- * manifests: the main asset, and the Swift adapter's own asset when `swift`
- * is true, which needs a macOS host with Swift 6.
+ * manifests: the main asset, the Kotlin adapter's own asset, and the Swift
+ * adapter's own asset when `swift` is true, which needs a macOS host with
+ * Swift 6.
  *
  * @implements req.releaseartifacts.b422e7af9d5f Build one asset and its checksum
  * @implements req.releaseartifacts.24d0e4baaa42 Take every adapter's identity from its describe answer
  * @implements req.swiftadapter.cd9297c64dd7 Build the Swift adapter's own asset beside the main one
+ * @implements req.kotlinadapter.4aace69cf11c Build the Kotlin adapter's own asset beside the main one, on any host
  */
 export function buildRelease(out: string, revision?: string, swift = process.platform === "darwin"): Release {
   const { version } = JSON.parse(readFileSync(path.join(root, "package.json"), "utf8")) as { version: string };
@@ -199,6 +239,13 @@ export function buildRelease(out: string, revision?: string, swift = process.pla
   try {
     const adapters = [buildGo(scratch), buildTypeScript(scratch)].map(bundle);
     const main = writeAsset(out, `stele-languages-${version}.tgz`, manifest(adapters, "@stele/languages"), adapters);
+    const kotlinAdapters = [bundle(buildKotlin(scratch))];
+    const kotlin = writeAsset(
+      out,
+      `stele-language-kotlin-${version}.tgz`,
+      manifest(kotlinAdapters, "@stele/language-kotlin"),
+      kotlinAdapters,
+    );
     let swiftAsset: Asset | undefined;
     if (swift) {
       const swiftAdapters = [bundle(buildSwift(scratch))];
@@ -209,7 +256,7 @@ export function buildRelease(out: string, revision?: string, swift = process.pla
         swiftAdapters,
       );
     }
-    return { ...main, swift: swiftAsset };
+    return { ...main, kotlin, swift: swiftAsset };
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }
@@ -228,6 +275,8 @@ if (process.argv[1] !== undefined && path.resolve(process.argv[1]) === import.me
   const release = buildRelease(path.resolve(out), option("--revision"));
   console.log(release.asset);
   console.log(release.checksum);
+  console.log(release.kotlin.asset);
+  console.log(release.kotlin.checksum);
   if (release.swift === undefined) {
     console.error("release: the Swift adapter is built only on macOS; this build has no Swift asset");
   } else {
