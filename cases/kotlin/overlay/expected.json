@@ -1,0 +1,50 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Cart.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "unsaved",
+          "exported": true,
+          "line": 4,
+          "endLine": 4
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.cart.1a2b3c4d5e6f",
+          "line": 3,
+          "column": 4,
+          "binding": {
+            "declaration": 0
+          }
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Draft.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "constant",
+          "name": "draft",
+          "exported": true,
+          "line": 1,
+          "endLine": 1
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    }
+  ],
+  "inputs": []
+}

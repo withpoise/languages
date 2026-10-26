@@ -1,0 +1,29 @@
+{
+  "description": "JUnit test classes are suites titled by their binary names, and their non-private @Test, @ParameterizedTest, and @RepeatedTest methods are tests, only in test source sets",
+  "language": "kotlin",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [
+      "implements",
+      "verifies"
+    ],
+    "files": [
+      {
+        "path": "app/src/androidTest/kotlin/SmokeTest.kt"
+      },
+      {
+        "path": "app/src/main/kotlin/com/example/shop/Checkout.kt"
+      },
+      {
+        "path": "app/src/test/kotlin/com/example/shop/CartTest.kt"
+      },
+      {
+        "path": "app/src/testFixtures/kotlin/com/example/shop/FakeCart.kt"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

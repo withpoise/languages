@@ -1,0 +1,152 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Binding.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "add",
+          "exported": true,
+          "line": 6,
+          "endLine": 7
+        },
+        {
+          "kind": "function",
+          "name": "remove",
+          "exported": true,
+          "line": 17,
+          "endLine": 17
+        },
+        {
+          "kind": "class",
+          "name": "Shelf",
+          "exported": true,
+          "line": 19,
+          "endLine": 23
+        },
+        {
+          "kind": "property",
+          "name": "Shelf.count",
+          "exported": true,
+          "line": 21,
+          "endLine": 22
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.cart.2b3c4d5e6f7a Add an item",
+          "line": 3,
+          "column": 4,
+          "binding": {
+            "declaration": 0
+          }
+        },
+        {
+          "tag": "implements",
+          "text": "req.cart.3c4d5e6f7a8b Too far away",
+          "line": 9,
+          "column": 4,
+          "binding": null
+        },
+        {
+          "tag": "implements",
+          "text": "req.cart.4d5e6f7a8b9c Count the books",
+          "line": 20,
+          "column": 8,
+          "binding": {
+            "declaration": 3
+          }
+        },
+        {
+          "tag": "implements",
+          "text": "req.cart.5e6f7a8b9c0d Trailing",
+          "line": 22,
+          "column": 22,
+          "binding": null
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Crlf.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "pay",
+          "exported": true,
+          "line": 4,
+          "endLine": 4
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.cart.6f7a8b9c0d1e",
+          "line": 3,
+          "column": 22,
+          "binding": {
+            "declaration": 0
+          }
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Literals.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "constant",
+          "name": "plain",
+          "exported": true,
+          "line": 3,
+          "endLine": 3
+        },
+        {
+          "kind": "constant",
+          "name": "raw",
+          "exported": true,
+          "line": 4,
+          "endLine": 6
+        },
+        {
+          "kind": "constant",
+          "name": "template",
+          "exported": true,
+          "line": 7,
+          "endLine": 7
+        },
+        {
+          "kind": "function",
+          "name": "total",
+          "exported": true,
+          "line": 14,
+          "endLine": 14
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.cart.1a2b3c4d5e6f Total the cart",
+          "line": 12,
+          "column": 4,
+          "binding": {
+            "declaration": 3
+          }
+        }
+      ],
+      "dependencies": []
+    }
+  ],
+  "inputs": []
+}

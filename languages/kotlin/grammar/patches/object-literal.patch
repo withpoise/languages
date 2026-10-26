@@ -1,0 +1,23 @@
+diff --git a/grammar.js b/grammar.js
+index 58d607a..5bb5d47 100644
+--- a/grammar.js
++++ b/grammar.js
+@@ -137,7 +137,6 @@ module.exports = grammar({
+     [$.object_literal, $.class_modifier],
+     [$.object_literal, $.class_modifier, $.simple_identifier],
+     [$.object_literal, $.simple_identifier],
+-    [$.object_literal, $.object_declaration],
+ 
+     // ambiguity between use of suspend in type and delegation specifiers
+     [$.delegation_specifier, $._type_modifier],
+@@ -1017,9 +1016,8 @@ module.exports = grammar({
+         $.class_body,
+       )),
+       seq(
+-        optional("data"),
+         "object",
+-        optional(seq(":", $._delegation_specifiers)),
++        seq(":", $._delegation_specifiers),
+       ),
+     ),
+ 

@@ -1,2 +1,5 @@
 # The CRLF conformance case must keep its line endings on every checkout.
 cases/swift/annotations/project/Sources/Cart/Crlf.swift -text
+cases/kotlin/annotations/project/app/src/main/kotlin/com/example/shop/Crlf.kt -text
+# The Kotlin grammar is a committed build; see languages/kotlin/grammar/grammar.json.
+*.wasm binary

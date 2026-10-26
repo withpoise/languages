@@ -1,0 +1,317 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "app/src/androidTest/kotlin/SmokeTest.kt",
+      "language": "kotlin",
+      "role": "test",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "SmokeTest",
+          "exported": true,
+          "line": 1,
+          "endLine": 4
+        },
+        {
+          "kind": "method",
+          "name": "SmokeTest.starts",
+          "exported": true,
+          "line": 2,
+          "endLine": 3
+        }
+      ],
+      "tests": [
+        {
+          "kind": "suite",
+          "titlePath": [
+            {
+              "title": "SmokeTest"
+            }
+          ],
+          "line": 1,
+          "endLine": 4
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "SmokeTest"
+            },
+            {
+              "title": "starts"
+            }
+          ],
+          "line": 2,
+          "endLine": 3
+        }
+      ],
+      "annotations": [],
+      "dependencies": []
+    },
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Checkout.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "Checkout",
+          "exported": true,
+          "line": 4,
+          "endLine": 7
+        },
+        {
+          "kind": "method",
+          "name": "Checkout.notATest",
+          "exported": true,
+          "line": 5,
+          "endLine": 6
+        }
+      ],
+      "tests": [],
+      "annotations": [
+        {
+          "tag": "implements",
+          "text": "req.cart.3c4d5e6f7a8b Check out",
+          "line": 3,
+          "column": 4,
+          "binding": {
+            "declaration": 0
+          }
+        }
+      ],
+      "dependencies": []
+    },
+    {
+      "path": "app/src/test/kotlin/com/example/shop/CartTest.kt",
+      "language": "kotlin",
+      "role": "test",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CartTest",
+          "exported": true,
+          "line": 5,
+          "endLine": 34
+        },
+        {
+          "kind": "method",
+          "name": "CartTest.addsBook",
+          "exported": true,
+          "line": 7,
+          "endLine": 8
+        },
+        {
+          "kind": "method",
+          "name": "CartTest.rejectsNegative",
+          "exported": true,
+          "line": 10,
+          "endLine": 11
+        },
+        {
+          "kind": "method",
+          "name": "CartTest.addsCount",
+          "exported": true,
+          "line": 13,
+          "endLine": 14
+        },
+        {
+          "kind": "method",
+          "name": "CartTest.pays by card",
+          "exported": true,
+          "line": 16,
+          "endLine": 17
+        },
+        {
+          "kind": "method",
+          "name": "CartTest.hidden",
+          "exported": false,
+          "line": 19,
+          "endLine": 20
+        },
+        {
+          "kind": "method",
+          "name": "CartTest.helper",
+          "exported": true,
+          "line": 22,
+          "endLine": 22
+        },
+        {
+          "kind": "class",
+          "name": "CartTest.Refunds",
+          "exported": true,
+          "line": 24,
+          "endLine": 28
+        },
+        {
+          "kind": "method",
+          "name": "CartTest.Refunds.refundsCard",
+          "exported": true,
+          "line": 26,
+          "endLine": 27
+        },
+        {
+          "kind": "class",
+          "name": "CartTest.Companion",
+          "exported": true,
+          "line": 30,
+          "endLine": 33
+        },
+        {
+          "kind": "method",
+          "name": "CartTest.Companion.shared",
+          "exported": true,
+          "line": 31,
+          "endLine": 32
+        }
+      ],
+      "tests": [
+        {
+          "kind": "suite",
+          "titlePath": [
+            {
+              "title": "com.example.shop.CartTest"
+            }
+          ],
+          "line": 5,
+          "endLine": 34
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "com.example.shop.CartTest"
+            },
+            {
+              "title": "addsBook"
+            }
+          ],
+          "line": 7,
+          "endLine": 8
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "com.example.shop.CartTest"
+            },
+            {
+              "title": "rejectsNegative"
+            }
+          ],
+          "line": 10,
+          "endLine": 11
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "com.example.shop.CartTest"
+            },
+            {
+              "title": "addsCount"
+            }
+          ],
+          "line": 13,
+          "endLine": 14
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "com.example.shop.CartTest"
+            },
+            {
+              "title": "pays by card"
+            }
+          ],
+          "line": 16,
+          "endLine": 17
+        },
+        {
+          "kind": "suite",
+          "titlePath": [
+            {
+              "title": "com.example.shop.CartTest$Refunds"
+            }
+          ],
+          "line": 24,
+          "endLine": 28
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "com.example.shop.CartTest$Refunds"
+            },
+            {
+              "title": "refundsCard"
+            }
+          ],
+          "line": 26,
+          "endLine": 27
+        }
+      ],
+      "annotations": [
+        {
+          "tag": "verifies",
+          "text": "scn.cart.1a2b3c4d5e6f.unit",
+          "line": 6,
+          "column": 8,
+          "binding": {
+            "test": 1
+          }
+        },
+        {
+          "tag": "verifies",
+          "text": "scn.cart.2b3c4d5e6f7a.unit",
+          "line": 25,
+          "column": 12,
+          "binding": {
+            "test": 6
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "specifier": "com.example.shop",
+          "kind": "static",
+          "line": 1,
+          "resolved": "app/src/main/kotlin/com/example/shop"
+        },
+        {
+          "specifier": "org.junit.Test",
+          "kind": "static",
+          "line": 3,
+          "resolved": null
+        }
+      ]
+    },
+    {
+      "path": "app/src/testFixtures/kotlin/com/example/shop/FakeCart.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "FakeCart",
+          "exported": true,
+          "line": 3,
+          "endLine": 6
+        },
+        {
+          "kind": "method",
+          "name": "FakeCart.notATest",
+          "exported": true,
+          "line": 4,
+          "endLine": 5
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    }
+  ],
+  "inputs": []
+}

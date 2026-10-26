@@ -1,0 +1,246 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "app/build.gradle.kts",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "versionCode",
+          "exported": true,
+          "line": 5,
+          "endLine": 5
+        },
+        {
+          "kind": "constant",
+          "name": "generate",
+          "exported": true,
+          "line": 7,
+          "endLine": 9
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    },
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Cart.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "Cart",
+          "exported": true,
+          "line": 3,
+          "endLine": 28
+        },
+        {
+          "kind": "property",
+          "name": "Cart.id",
+          "exported": true,
+          "line": 3,
+          "endLine": 3
+        },
+        {
+          "kind": "property",
+          "name": "Cart.owner",
+          "exported": false,
+          "line": 3,
+          "endLine": 3
+        },
+        {
+          "kind": "method",
+          "name": "Cart.add",
+          "exported": true,
+          "line": 4,
+          "endLine": 4
+        },
+        {
+          "kind": "method",
+          "name": "Cart.add",
+          "exported": true,
+          "line": 6,
+          "endLine": 6
+        },
+        {
+          "kind": "property",
+          "name": "Cart.total",
+          "exported": false,
+          "line": 8,
+          "endLine": 8
+        },
+        {
+          "kind": "property",
+          "name": "Cart.size",
+          "exported": true,
+          "line": 10,
+          "endLine": 11
+        },
+        {
+          "kind": "class",
+          "name": "Cart.Companion",
+          "exported": true,
+          "line": 19,
+          "endLine": 23
+        },
+        {
+          "kind": "property",
+          "name": "Cart.Companion.LIMIT",
+          "exported": true,
+          "line": 20,
+          "endLine": 20
+        },
+        {
+          "kind": "method",
+          "name": "Cart.Companion.empty",
+          "exported": true,
+          "line": 22,
+          "endLine": 22
+        },
+        {
+          "kind": "class",
+          "name": "Cart.Ledger",
+          "exported": false,
+          "line": 25,
+          "endLine": 27
+        },
+        {
+          "kind": "method",
+          "name": "Cart.Ledger.post",
+          "exported": false,
+          "line": 26,
+          "endLine": 26
+        },
+        {
+          "kind": "enum",
+          "name": "Format",
+          "exported": true,
+          "line": 30,
+          "endLine": 37
+        },
+        {
+          "kind": "method",
+          "name": "Format.label",
+          "exported": true,
+          "line": 36,
+          "endLine": 36
+        },
+        {
+          "kind": "interface",
+          "name": "CartState",
+          "exported": true,
+          "line": 39,
+          "endLine": 42
+        },
+        {
+          "kind": "class",
+          "name": "CartState.Loading",
+          "exported": true,
+          "line": 40,
+          "endLine": 40
+        },
+        {
+          "kind": "class",
+          "name": "CartState.Ready",
+          "exported": true,
+          "line": 41,
+          "endLine": 41
+        },
+        {
+          "kind": "property",
+          "name": "CartState.Ready.total",
+          "exported": true,
+          "line": 41,
+          "endLine": 41
+        },
+        {
+          "kind": "class",
+          "name": "Prices",
+          "exported": true,
+          "line": 44,
+          "endLine": 44
+        },
+        {
+          "kind": "property",
+          "name": "Prices.base",
+          "exported": true,
+          "line": 44,
+          "endLine": 44
+        },
+        {
+          "kind": "type",
+          "name": "Books",
+          "exported": true,
+          "line": 46,
+          "endLine": 46
+        },
+        {
+          "kind": "class",
+          "name": "Isbn",
+          "exported": true,
+          "line": 48,
+          "endLine": 49
+        },
+        {
+          "kind": "property",
+          "name": "Isbn.value",
+          "exported": true,
+          "line": 49,
+          "endLine": 49
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    },
+    {
+      "path": "app/src/main/kotlin/com/example/shop/CartScreen.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "CartScreen",
+          "exported": true,
+          "line": 3,
+          "endLine": 7
+        },
+        {
+          "kind": "function",
+          "name": "shout",
+          "exported": false,
+          "line": 9,
+          "endLine": 9
+        },
+        {
+          "kind": "constant",
+          "name": "TAG",
+          "exported": false,
+          "line": 11,
+          "endLine": 11
+        },
+        {
+          "kind": "variable",
+          "name": "visits",
+          "exported": true,
+          "line": 12,
+          "endLine": 12
+        },
+        {
+          "kind": "constant",
+          "name": "subtitle",
+          "exported": true,
+          "line": 14,
+          "endLine": 15
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    }
+  ],
+  "inputs": []
+}
