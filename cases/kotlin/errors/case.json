@@ -1,0 +1,25 @@
+{
+  "description": "A file that does not parse and a file that does not exist are file errors; a valid one-line object body parses, and the other files are still analyzed",
+  "language": "kotlin",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [
+      "implements"
+    ],
+    "files": [
+      {
+        "path": "app/src/main/kotlin/com/example/shop/Broken.kt"
+      },
+      {
+        "path": "app/src/main/kotlin/com/example/shop/Cart.kt"
+      },
+      {
+        "path": "app/src/main/kotlin/com/example/shop/Missing.kt"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

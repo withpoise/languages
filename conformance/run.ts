@@ -48,6 +48,7 @@ if (!existsSync(stele)) {
  *
  * @implements req.releaseartifacts.42205354a05f Run every adapter of a release asset
  * @implements req.swiftadapter.cd9297c64dd7 Prove the Swift asset with the main asset
+ * @implements req.kotlinadapter.4aace69cf11c Prove the Kotlin asset with the main asset
  */
 function assetAdapters(assets: string[], directory: string, adapters: AdapterEntry[]): AdapterEntry[] {
   const installed = (

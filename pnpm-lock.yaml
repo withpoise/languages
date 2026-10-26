@@ -19,6 +19,22 @@ importers:
 
   languages/go: {}
 
+  languages/kotlin:
+    dependencies:
+      web-tree-sitter:
+        specifier: 0.27.0
+        version: 0.27.0
+    devDependencies:
+      '@types/node':
+        specifier: 24.13.6
+        version: 24.13.6
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+
   languages/swift:
     devDependencies:
       '@types/node':
@@ -224,6 +240,9 @@ packages:
   undici-types@7.18.2:
     resolution: {integrity: sha512-AsuCzffGHJybSaRrmr5eHr81mwJU3kjw6M+uprWvCXiNeN9SOGwQ3Jn8jb8m3Z6izVgknn1R0FTCEAP2QrLY/w==}
 
+  web-tree-sitter@0.27.0:
+    resolution: {integrity: sha512-XK08gj6RwTMQatAG7uVRP8MunqotL/XC19vHgkSPKmELgbGPBj4ECvB8haHOUnyj6ls2B8t42UTro14zxGgAHg==}
+
 snapshots:
 
   '@esbuild/aix-ppc64@0.28.2':
@@ -340,3 +359,5 @@ snapshots:
   typescript@5.9.3: {}
 
   undici-types@7.18.2: {}
+
+  web-tree-sitter@0.27.0: {}

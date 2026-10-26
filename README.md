@@ -7,6 +7,7 @@ Language adapters for [Stele](https://github.com/jensvansteen/stele): how code i
 | [`languages/typescript`](languages/typescript) | TypeScript, JavaScript | parser-based, passes the canonical cases |
 | [`languages/go`](languages/go) | Go | the reference adapter, moved out of core: `go/parser`-based, standard library only, passes the canonical cases |
 | [`languages/swift`](languages/swift) | Swift | SwiftSyntax-based, passes the protocol cases and its own Swift cases; distributed separately, not embedded in core |
+| [`languages/kotlin`](languages/kotlin) | Kotlin | tree-sitter-based (WebAssembly, one Node file), passes the protocol cases and its own Kotlin cases; distributed separately, not embedded in core |
 | `languages/ruby` | Ruby | planned |
 
 ## Conformance
@@ -23,9 +24,9 @@ pnpm conformance
 
 ## Releases
 
-Adapters that need no extra toolchain to build (TypeScript, Go) are pinned and embedded into Stele releases, the way the review renderer is. Adapters that need a language toolchain to build (Swift, and later Ruby) are distributed separately and named in a project's `stele.config.json`.
+Adapters that need no extra toolchain to build (TypeScript, Go) are pinned and embedded into Stele releases, the way the review renderer is. Adapters that need a language toolchain to build (Swift, and later Ruby), and adapters still proving themselves (Kotlin), are distributed separately and named in a project's `stele.config.json`.
 
-A release has two private GitHub release assets. `stele-languages-<version>.tgz` is the asset that Stele core pins by its SHA-256 and embeds. It holds only regular files below `package/`:
+A release has three private GitHub release assets. `stele-languages-<version>.tgz` is the asset that Stele core pins by its SHA-256 and embeds. It holds only regular files below `package/`:
 
 | File | What it is |
 |---|---|
@@ -49,7 +50,29 @@ A project opts in by naming the executable in its `stele.config.json`, from `PAT
 { "languages": { "stele-swift": { "command": ["stele-language-swift"] } } }
 ```
 
-The build is reproducible: the same commit, Node, lockfile, Go, and Swift produce the same bytes. The Swift asset is built only on macOS. A consumer picks the file to run by `platform`, `executable`, and `runtime`, never by its name. `pnpm release:build --out <directory>` writes the assets and their `.sha256` files, and `node conformance/run.ts --asset <tgz> --asset <tgz>` runs every adapter of the assets against the pinned Stele.
+`stele-language-kotlin-<version>.tgz` holds the Kotlin adapter, which core never embeds either. It has the same format, with `package` `@stele/language-kotlin` and the `runtime` `{"node": …}` from the Kotlin package's `engines`, and it holds these files:
+
+| File | What it is |
+|---|---|
+| `manifest.json` | The manifest, listing only `stele-kotlin` |
+| `kotlin/stele-language-kotlin.cjs` | The Kotlin adapter for any platform, run with Node 24. It embeds the tree-sitter parser runtime and the Kotlin grammar as WebAssembly and reads no other file |
+| `kotlin/LICENSE.tree-sitter-kotlin`, `kotlin/LICENSE.web-tree-sitter` | The licenses of the grammar and the parser runtime it embeds |
+| `LICENSE` | This repository's license |
+
+A project unpacks the file into its repository, names it in its `stele.config.json`, and puts its Kotlin folders in a target's `paths`, since `src/main/kotlin` is not one of Stele's conventional folders. `extensions` keeps `build.gradle.kts` scripts out when the project does not anchor them:
+
+```json
+{
+  "languages": {
+    "stele-kotlin": { "command": ["node", "tools/stele/stele-language-kotlin.cjs"], "extensions": [".kt"] }
+  },
+  "targets": [{ "name": "android", "paths": ["android/**"] }]
+}
+```
+
+The adapter treats files below `src/test/`, `src/androidTest/`, their variants (`src/testDebug/`), and Kotlin Multiplatform `src/<x>Test/` as test files. It titles a JUnit test `[<fully qualified class>, <method>]`, and resolves imports to package folders in the source roots of the modules `settings.gradle(.kts)` includes. See `openspec/changes/kotlin-adapter` for the rules and for what core's `gradle` runner needs. Its grammar is a committed WebAssembly build of a pinned `fwcd/tree-sitter-kotlin` commit with one patch, recorded in `languages/kotlin/grammar/grammar.json`; `pnpm --filter @stele/language-kotlin grammar` rebuilds it.
+
+The build is reproducible: the same commit, Node, lockfile, Go, and Swift produce the same bytes. The Kotlin asset is built on every host; the Swift asset is built only on macOS. A consumer picks the file to run by `platform`, `executable`, and `runtime`, never by its name. `pnpm release:build --out <directory>` writes the assets and their `.sha256` files, and `node conformance/run.ts --asset <tgz> --asset <tgz>` runs every adapter of the assets against the pinned Stele.
 
 To cut a release:
 

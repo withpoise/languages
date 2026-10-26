@@ -51,5 +51,18 @@ test("proves both assets before publishing both with their checksums", () => {
   assert.match(proving, /--asset "\$RUNNER_TEMP\/release\/stele-languages-\$\{version\}\.tgz"/u);
   assert.match(proving, /--asset "\$RUNNER_TEMP\/release\/stele-language-swift-\$\{version\}\.tgz"/u);
   assert.match(workflow, /swift="\$RUNNER_TEMP\/release\/stele-language-swift-\$\{GITHUB_REF_NAME#languages-v\}\.tgz"/u);
-  assert.match(workflow.slice(publish), /"\$asset" "\$asset\.sha256" "\$swift" "\$swift\.sha256"/u);
+  assert.match(workflow.slice(publish), /"\$asset" "\$asset\.sha256" "\$kotlin" "\$kotlin\.sha256" "\$swift" "\$swift\.sha256"/u);
+});
+
+// @verifies scn.kotlinadapter.8db56a41d18e.unit
+test("proves the Kotlin asset before publishing it with its checksum", () => {
+  const build = position("pnpm release:build");
+  const prove = position("node conformance/run.ts");
+  const publish = position("gh release create");
+  assert.ok(build < prove && prove < publish, "the steps run out of order");
+  const proving = workflow.slice(prove, publish);
+  assert.match(proving, /--asset "\$RUNNER_TEMP\/release\/stele-language-kotlin-\$\{version\}\.tgz"/u);
+  assert.match(workflow, /kotlin="\$RUNNER_TEMP\/release\/stele-language-kotlin-\$\{GITHUB_REF_NAME#languages-v\}\.tgz"/u);
+  assert.match(workflow.slice(publish), /"\$kotlin" "\$kotlin\.sha256"/u);
+  assert.match(workflow.slice(publish), /shasum -a 256 -c .*\$\(basename "\$kotlin"\)\.sha256/u);
 });

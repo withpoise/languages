@@ -1,0 +1,45 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Broken.kt",
+      "error": {
+        "code": "syntax",
+        "message": "unexpected \"fun total() {\"",
+        "line": 3
+      }
+    },
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Cart.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "Prices",
+          "exported": true,
+          "line": 3,
+          "endLine": 3
+        },
+        {
+          "kind": "property",
+          "name": "Prices.base",
+          "exported": true,
+          "line": 3,
+          "endLine": 3
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    },
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Missing.kt",
+      "error": {
+        "code": "unreadable",
+        "message": "the file does not exist"
+      }
+    }
+  ],
+  "inputs": []
+}

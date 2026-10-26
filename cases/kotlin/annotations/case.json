@@ -1,0 +1,26 @@
+{
+  "description": "Annotations come only from comments, never from strings, raw strings, or templates; they bind across comments and accessors but not across seven blank lines, with UTF-8 byte columns in CRLF files and nested block comments",
+  "language": "kotlin",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [
+      "implements",
+      "verifies"
+    ],
+    "files": [
+      {
+        "path": "app/src/main/kotlin/com/example/shop/Binding.kt"
+      },
+      {
+        "path": "app/src/main/kotlin/com/example/shop/Crlf.kt"
+      },
+      {
+        "path": "app/src/main/kotlin/com/example/shop/Literals.kt"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

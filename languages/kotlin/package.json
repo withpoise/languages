@@ -1,0 +1,30 @@
+{
+  "name": "@stele/language-kotlin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stele language adapter for Kotlin, built on the tree-sitter Kotlin grammar",
+  "license": "MIT",
+  "author": "Jens Van Steen <jensvansteen@icloud.com>",
+  "type": "module",
+  "bin": {
+    "stele-language-kotlin": "dist/stele-language-kotlin.cjs"
+  },
+  "files": ["dist/"],
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mts",
+    "grammar": "node scripts/grammar.mts",
+    "test": "node --test --test-reporter=spec \"tests/*.test.ts\"",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "web-tree-sitter": "0.27.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.6",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}

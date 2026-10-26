@@ -1,0 +1,25 @@
+{
+  "description": "Classes, interfaces, objects, companions, enums, type aliases, functions, properties, and constructor properties, named after their containers, starting at their annotations, with Kotlin's visibility; nothing inside bodies, and the top level of a script",
+  "language": "kotlin",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [
+      "implements"
+    ],
+    "files": [
+      {
+        "path": "app/build.gradle.kts"
+      },
+      {
+        "path": "app/src/main/kotlin/com/example/shop/Cart.kt"
+      },
+      {
+        "path": "app/src/main/kotlin/com/example/shop/CartScreen.kt"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

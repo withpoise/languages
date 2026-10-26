@@ -1,0 +1,29 @@
+{
+  "description": "Imports resolve to package folders in the source roots of the modules settings.gradle.kts includes, main first; a test's package resolves to the code it tests; anything else resolves to nothing, and only the settings file read is an input",
+  "language": "kotlin",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [],
+    "files": [
+      {
+        "path": "app/src/main/kotlin/com/example/shop/Cart.kt"
+      },
+      {
+        "path": "app/src/main/kotlin/com/example/shop/CartScreen.kt"
+      },
+      {
+        "path": "app/src/test/kotlin/com/example/shop/CartTest.kt"
+      },
+      {
+        "path": "app/src/test/kotlin/com/example/testing/FakeCatalog.kt"
+      },
+      {
+        "path": "core/data/src/main/kotlin/com/example/data/Catalog.kt"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

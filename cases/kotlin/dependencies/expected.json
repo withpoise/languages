@@ -1,0 +1,194 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "app/src/main/kotlin/com/example/shop/Cart.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "Cart",
+          "exported": true,
+          "line": 5,
+          "endLine": 5
+        },
+        {
+          "kind": "property",
+          "name": "Cart.catalog",
+          "exported": false,
+          "line": 5,
+          "endLine": 5
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": [
+        {
+          "specifier": "com.example.data.Catalog",
+          "kind": "static",
+          "line": 3,
+          "resolved": "core/data/src/main/kotlin/com/example/data"
+        }
+      ]
+    },
+    {
+      "path": "app/src/main/kotlin/com/example/shop/CartScreen.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "CartScreen",
+          "exported": true,
+          "line": 10,
+          "endLine": 11
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": [
+        {
+          "specifier": "androidx.compose.runtime.Composable",
+          "kind": "static",
+          "line": 3,
+          "resolved": null
+        },
+        {
+          "specifier": "com.example.data.*",
+          "kind": "static",
+          "line": 4,
+          "resolved": "core/data/src/main/kotlin/com/example/data"
+        },
+        {
+          "specifier": "com.example.sdk.Client",
+          "kind": "static",
+          "line": 5,
+          "resolved": null
+        },
+        {
+          "specifier": "com.example.shop.Cart.Companion.empty",
+          "kind": "static",
+          "line": 6,
+          "resolved": "app/src/main/kotlin/com/example/shop"
+        },
+        {
+          "specifier": "kotlinx.coroutines.flow.Flow",
+          "kind": "static",
+          "line": 7,
+          "resolved": null
+        },
+        {
+          "specifier": "org.junit.Test",
+          "kind": "static",
+          "line": 8,
+          "resolved": null
+        }
+      ]
+    },
+    {
+      "path": "app/src/test/kotlin/com/example/shop/CartTest.kt",
+      "language": "kotlin",
+      "role": "test",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "CartTest",
+          "exported": true,
+          "line": 6,
+          "endLine": 9
+        },
+        {
+          "kind": "method",
+          "name": "CartTest.startsEmpty",
+          "exported": true,
+          "line": 7,
+          "endLine": 8
+        }
+      ],
+      "tests": [
+        {
+          "kind": "suite",
+          "titlePath": [
+            {
+              "title": "com.example.shop.CartTest"
+            }
+          ],
+          "line": 6,
+          "endLine": 9
+        },
+        {
+          "kind": "test",
+          "titlePath": [
+            {
+              "title": "com.example.shop.CartTest"
+            },
+            {
+              "title": "startsEmpty"
+            }
+          ],
+          "line": 7,
+          "endLine": 8
+        }
+      ],
+      "annotations": [],
+      "dependencies": [
+        {
+          "specifier": "com.example.shop",
+          "kind": "static",
+          "line": 1,
+          "resolved": "app/src/main/kotlin/com/example/shop"
+        },
+        {
+          "specifier": "com.example.testing.FakeCatalog",
+          "kind": "static",
+          "line": 3,
+          "resolved": "app/src/test/kotlin/com/example/testing"
+        },
+        {
+          "specifier": "org.junit.Test",
+          "kind": "static",
+          "line": 4,
+          "resolved": null
+        }
+      ]
+    },
+    {
+      "path": "app/src/test/kotlin/com/example/testing/FakeCatalog.kt",
+      "language": "kotlin",
+      "role": "test",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "FakeCatalog",
+          "exported": true,
+          "line": 3,
+          "endLine": 3
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    },
+    {
+      "path": "core/data/src/main/kotlin/com/example/data/Catalog.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "Catalog",
+          "exported": true,
+          "line": 3,
+          "endLine": 3
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": []
+    }
+  ],
+  "inputs": [
+    "settings.gradle.kts"
+  ]
+}
