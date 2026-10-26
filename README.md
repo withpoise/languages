@@ -85,7 +85,7 @@ To cut a release:
    git push origin languages-v0.1.0-rc.1
    ```
 
-3. The release workflow checks the tag, builds both assets, runs conformance over them, and publishes them and their `.sha256` files on the maintainer's Mac; a version with a prerelease part, such as `-rc.1`, becomes a prerelease. A tag that is lightweight, off `main`, or names another version is refused and publishes nothing. To retry, fix the cause and re-run the workflow; to replace a tag, delete the tag and any release it made first.
+3. The release workflow checks the tag, builds the assets, runs conformance over them, and publishes them and their `.sha256` files on the maintainer's Mac; a version with a prerelease part, such as `-rc.1`, becomes a prerelease. A tag that is lightweight, off `main`, or names another version is refused and publishes nothing. To retry, fix the cause and re-run the workflow; to replace a tag, delete the tag and any release it made first.
 4. Pin the new release in core: its tag, asset name, `assetSha256`, and manifest. Core pins only `stele-languages-<version>.tgz`.
 
 ## License
