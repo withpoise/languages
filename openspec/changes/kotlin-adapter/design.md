@@ -156,7 +156,7 @@ These changes are core's, and the parallel `gradle` runner change is where they 
 
 ## Verification plan
 
-Proposed, awaiting approval.
+Approved by jensvansteen on 2026-10-26, confirmed in chat.
 
 | Scenario | Level | Evidence ID | Placement | Rationale |
 |---|---|---|---|---|
