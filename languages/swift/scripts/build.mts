@@ -44,6 +44,10 @@ export function buildSwiftAdapter(out: string, triple?: string): void {
     "stele-language-swift",
     "--scratch-path",
     scratch,
+    // Prebuilt swift-syntax libraries serve only macros, which the adapter
+    // has none of. Without them SwiftPM never writes its shared prebuilt
+    // cache, where two builds at once on one machine collide.
+    "--disable-experimental-prebuilts",
     "-Xswiftc",
     "-file-prefix-map",
     "-Xswiftc",
