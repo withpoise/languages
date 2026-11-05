@@ -6,8 +6,8 @@
 
 ## 2. Verification and landing
 
-- [ ] 2.1 Run full repository verification with the required Go toolchain, including all tests and conformance, and Stele validation for this change; verify every approved evidence entry passes.
-- [ ] 2.2 Push the fix branch, open a PR, wait for green CI, and merge by the established method; verify the merge commit is on main.
+- [x] 2.1 Run full repository verification with the required Go toolchain, including all tests and conformance, and Stele validation for this change; verify every approved evidence entry passes.
+- [x] 2.2 Push the fix branch, open a PR, wait for green CI, and merge by the established method; verify the merge commit is on main.
 
 ## 3. Release
 
