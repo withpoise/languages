@@ -2,9 +2,10 @@
   "repository": "https://github.com/fwcd/tree-sitter-kotlin",
   "commit": "1852ea17b7f60fb3f9d84e0b1555d56b46b39fb1",
   "patches": [
-    "patches/object-literal.patch"
+    "patches/object-literal.patch",
+    "patches/annotated-function-type.patch"
   ],
   "treeSitterCli": "0.27.0",
   "file": "tree-sitter-kotlin.wasm",
-  "sha256": "4dd6af83b82c526641334d335b65e44f81ea93b92bbd604d67ad713b0f68c81d"
+  "sha256": "0f699bfcb2a8634c6ea00f7c5075078ffedbfa38994408a3cc842f2cb2516674"
 }

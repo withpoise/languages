@@ -31,7 +31,8 @@ if (!/^[0-9a-f]{40}$/u.test(commit)) {
 }
 
 function run(program: string, args: string[], options: SpawnSyncOptions = {}): void {
-  const result = spawnSync(program, args, { stdio: "inherit", ...options });
+  const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith("GIT_")));
+  const result = spawnSync(program, args, { stdio: "inherit", ...options, env });
   if (result.status !== 0) {
     throw new Error(`grammar: ${program} ${args.join(" ")} exited with code ${String(result.status)}`);
   }
@@ -40,8 +41,10 @@ function run(program: string, args: string[], options: SpawnSyncOptions = {}): v
 const scratch = mkdtempSync(path.join(tmpdir(), "stele-kotlin-grammar-"));
 try {
   const checkout = path.join(scratch, "tree-sitter-kotlin");
-  run("git", ["clone", "--quiet", record.repository, checkout]);
-  run("git", ["checkout", "--quiet", commit], { cwd: checkout });
+  // Fetch only the pinned commit, without downloading the grammar's history.
+  run("git", ["init", "--quiet", checkout]);
+  run("git", ["fetch", "--quiet", "--depth=1", record.repository, commit], { cwd: checkout });
+  run("git", ["checkout", "--quiet", "FETCH_HEAD"], { cwd: checkout });
   for (const patch of record.patches) {
     run("git", ["apply", path.join(grammar, patch)], { cwd: checkout });
   }

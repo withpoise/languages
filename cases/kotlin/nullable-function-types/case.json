@@ -1,0 +1,17 @@
+{
+  "description": "Nullable annotated Compose callbacks derived from the supplied Coloc PR #286 repro, with AppBar and ListRow signature variants",
+  "language": "kotlin",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [],
+    "files": [
+      {
+        "path": "nullable-compose.kt"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

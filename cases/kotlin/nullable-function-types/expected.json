@@ -1,0 +1,44 @@
+{
+  "protocolVersion": 1,
+  "files": [
+    {
+      "path": "nullable-compose.kt",
+      "language": "kotlin",
+      "role": "code",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "content",
+          "exported": true,
+          "line": 3,
+          "endLine": 3
+        },
+        {
+          "kind": "function",
+          "name": "AppBar",
+          "exported": true,
+          "line": 4,
+          "endLine": 4
+        },
+        {
+          "kind": "function",
+          "name": "ListRow",
+          "exported": true,
+          "line": 5,
+          "endLine": 5
+        }
+      ],
+      "tests": [],
+      "annotations": [],
+      "dependencies": [
+        {
+          "kind": "static",
+          "specifier": "androidx.compose.runtime.Composable",
+          "line": 2,
+          "resolved": null
+        }
+      ]
+    }
+  ],
+  "inputs": []
+}

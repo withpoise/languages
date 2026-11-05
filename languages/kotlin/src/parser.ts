@@ -12,7 +12,8 @@ async function load(): Promise<Parser> {
   return created;
 }
 
-/** Parses Kotlin source text. */
+/** Parses Kotlin source text, including annotated function types via the recorded grammar patches. */
+// @implements req.kotlinfunctiontypes.bef600505467
 export async function parse(text: string): Promise<Tree> {
   parser ??= load();
   const tree = (await parser).parse(text);
@@ -38,6 +39,12 @@ export function firstSyntaxError(root: Node): Node | undefined {
     }
     if (!node.hasError) {
       return undefined;
+    }
+    // A missing hidden token (such as _alpha_identifier after a function-type
+    // arrow) is not exposed as a child by web-tree-sitter. Its empty visible
+    // leaf still carries hasError, and must not silently become a valid file.
+    if (node.childCount === 0 && node.startIndex === node.endIndex) {
+      return node;
     }
     for (const child of node.children) {
       const found = visit(child);

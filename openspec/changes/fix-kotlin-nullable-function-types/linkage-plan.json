@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 2,
+  "changeId": "fix-kotlin-nullable-function-types",
+  "scenarios": {
+    "scn.kotlinfunctiontypes.4f8bd345b7d9": {
+      "evidence": [
+        {
+          "id": "scn.kotlinfunctiontypes.4f8bd345b7d9.unit",
+          "level": "unit",
+          "rationale": "The real grammar and declaration analysis run in process; source-string matrices prove type composition, positions and bindings without an outside tool.",
+          "placement": "languages/kotlin/tests/analyze.test.ts and grammar.test.ts",
+          "approval": {
+            "approver": "jensvs",
+            "date": "2026-11-05",
+            "digest": "sha256:17fb303a9bbca26cdbb7926a77646e282dd2b5ad5e54c8cd5f64b59b2073aab2",
+            "via": "agent-confirmed",
+            "revision": "6e0cb4b9c0ad9ac5b63cbeecbc19fc0c5b1fa6df"
+          }
+        }
+      ]
+    },
+    "scn.kotlinfunctiontypes.8a2edbf511ab": {
+      "evidence": [
+        {
+          "id": "scn.kotlinfunctiontypes.8a2edbf511ab.unit",
+          "level": "unit",
+          "rationale": "In-process analysis of sanitized repro content proves the declaration and import response without reading the original project.",
+          "placement": "languages/kotlin/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvs",
+            "date": "2026-11-05",
+            "digest": "sha256:333c6be98d967c211e49991d3fd5f239d8439a6822bd45b31660dbb13cd1bd9d",
+            "via": "agent-confirmed",
+            "revision": "6e0cb4b9c0ad9ac5b63cbeecbc19fc0c5b1fa6df"
+          }
+        },
+        {
+          "id": "scn.kotlinfunctiontypes.8a2edbf511ab.integration",
+          "level": "integration",
+          "rationale": "The real pinned Stele conformance tool proves the bundled adapter with embedded WASM and deterministic protocol output; this catches packaging risks absent from in-process analysis.",
+          "placement": "languages/kotlin/tests/conformance.test.ts and cases/kotlin/nullable-function-types",
+          "approval": {
+            "approver": "jensvs",
+            "date": "2026-11-05",
+            "digest": "sha256:c305bc46158e16f226bc00919ac28154279b67cae8c9b0673d90c4f58f3f1715",
+            "via": "agent-confirmed",
+            "revision": "6e0cb4b9c0ad9ac5b63cbeecbc19fc0c5b1fa6df"
+          }
+        }
+      ]
+    },
+    "scn.kotlinfunctiontypes.dc437e75ccad": {
+      "evidence": [
+        {
+          "id": "scn.kotlinfunctiontypes.dc437e75ccad.unit",
+          "level": "unit",
+          "rationale": "In-process multi-file analysis with malformed type strings proves syntax errors remain visible and valid files still succeed.",
+          "placement": "languages/kotlin/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvs",
+            "date": "2026-11-05",
+            "digest": "sha256:1eab24e88ee8e4ad5c53084ea2971c64e3d76eeb386611001234fb3cedc06b84",
+            "via": "agent-confirmed",
+            "revision": "6e0cb4b9c0ad9ac5b63cbeecbc19fc0c5b1fa6df"
+          }
+        }
+      ]
+    }
+  }
+}
