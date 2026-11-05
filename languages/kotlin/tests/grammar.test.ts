@@ -35,3 +35,19 @@ test("the grammar parses current Kotlin", async () => {
     tree.delete();
   }
 });
+
+test("keeps annotation arguments when followed by a parenthesized expression or function type", async () => {
+  for (const source of [
+    'fun cast(value: Any) { @Suppress("UNCHECKED_CAST") (value as String) }',
+    "typealias Callback = (@A() () -> Unit)?",
+    "typealias Callback = (@A(1) () -> Unit)?",
+  ]) {
+    const tree = await parse(source);
+    try {
+      assert.equal(firstSyntaxError(tree.rootNode)?.text, undefined, source);
+      assert.equal(tree.rootNode.descendantsOfType("constructor_invocation").length, 1, source);
+    } finally {
+      tree.delete();
+    }
+  }
+});

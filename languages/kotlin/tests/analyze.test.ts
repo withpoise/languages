@@ -138,3 +138,73 @@ test("reads a test file's tests only from its own source set", async () => {
   const file = await analyzeOne("app/src/androidTest/kotlin/shop/LaunchTest.kt", testClass.replace("Subject", "LaunchTest"));
   assert.deepEqual(testList(file), ["suite shop.LaunchTest", "test shop.LaunchTest|works"]);
 });
+
+// @verifies scn.kotlinfunctiontypes.4f8bd345b7d9.unit
+test("analyzes composed function types without changing declarations or bindings", async () => {
+  const types = [
+    "() -> Unit",
+    "@Composable () -> Unit",
+    "(@Composable () -> Unit)",
+    "(@Composable () -> Unit)?",
+    "((@Composable () -> Unit))?",
+    "(suspend () -> Unit)?",
+    "(@Composable suspend () -> Unit)?",
+    "(@Composable String.() -> Unit)?",
+    "(@Composable suspend String.(Int) -> Unit)?",
+    "(@A(1) () -> Unit)?",
+    "(@A() () -> Unit)?",
+    "(@A @B () -> Unit)?",
+    "(@A (@B () -> Unit) -> (@C () -> Unit))?",
+    "(@A (callback: (@B () -> Unit)?) -> Unit)?",
+    "(((@A () -> Unit)?) -> (@B () -> Unit)?)?",
+    "List<(@Composable () -> Unit)?>",
+  ];
+  for (const type of types) {
+    const source = [
+      "// @implements req.example.callback",
+      `typealias Callback = ${type}`,
+      "// @implements req.example.callback",
+      `fun accept(callback: ${type}) {}`,
+      "// @implements req.example.callback",
+      `val callback: ${type} = TODO()`,
+      "// @implements req.example.callback",
+      `fun produce(): ${type} = TODO()`,
+    ].join("\n");
+    const file = await analyzeOne("Types.kt", source);
+    assert.deepEqual(declarationList(file), ["type Callback true", "function accept true", "constant callback true", "function produce true"], type);
+    assert.deepEqual(file.declarations.map(({ line, endLine }) => [line, endLine]), [[2, 2], [4, 4], [6, 6], [8, 8]], type);
+    assert.deepEqual(file.annotations.map(({ binding }) => binding), [0, 1, 2, 3].map((declaration) => ({ declaration })), type);
+  }
+  const defaults = await analyzeOne("Defaults.kt", [
+    "fun nullable(callback: (@Composable () -> Unit)? = null) {}",
+    "fun lambda(callback: @Composable () -> Unit = {}) {}",
+    "fun receiver(callback: (@Composable String.() -> Unit)? = {}) {}",
+    "fun suspended(callback: (@Composable suspend () -> Unit)? = null) {}",
+    "fun nested(callback: ((@Composable () -> Unit) -> Unit)? = { _ -> }) {}",
+    "@A() fun annotated(callback: (@Composable () -> Unit)? = null) {}",
+  ].join("\n"));
+  assert.deepEqual(defaults.declarations.map(({ name }) => name), ["nullable", "lambda", "receiver", "suspended", "nested", "annotated"]);
+});
+
+// @verifies scn.kotlinfunctiontypes.8a2edbf511ab.unit
+test("analyzes the nullable Compose callback repro as unsaved content", async () => {
+  const file = await analyzeOne("nullable-compose.kt", [
+    "package example",
+    "import androidx.compose.runtime.Composable",
+    "fun content(leading: (@Composable () -> Unit)? = null) {}",
+    "",
+  ].join("\n"), []);
+  assert.deepEqual(declarationList(file), ["function content true"]);
+  assert.deepEqual(file.declarations.map(({ line, endLine }) => [line, endLine]), [[3, 3]]);
+  assert.deepEqual(file.dependencies, [{ kind: "static", specifier: "androidx.compose.runtime.Composable", line: 2, resolved: null }]);
+});
+
+// @verifies scn.kotlinfunctiontypes.dc437e75ccad.unit
+test("rejects malformed function types and still analyzes other files", async () => {
+  for (const type of ["((Int) Unit)?", "(@Composable () ->)?", "(@Composable () -> Unit", "(@A(1) () ->)?"]) {
+    const response = await analyzeText({ "Broken.kt": `fun broken(callback: ${type}) {}`, "Valid.kt": "fun valid() {}" });
+    assert.ok(response.files[0] !== undefined && "error" in response.files[0], type);
+    assert.equal(response.files[0].error.code, "syntax", type);
+    assert.deepEqual(declarationList(analyzed(response.files[1])), ["function valid true"]);
+  }
+});

@@ -58,7 +58,7 @@ async function analyzeFile(request: AnalyzeRequest, file: AnalyzeRequest["files"
     const lines = new LineMap(text);
     const error = firstSyntaxError(tree.rootNode);
     if (error !== undefined) {
-      const message = error.isMissing ? `expected ${error.type}` : `unexpected ${JSON.stringify(error.text.slice(0, 40))}`;
+      const message = error.isMissing || error.text.length === 0 ? `expected ${error.type}` : `unexpected ${JSON.stringify(error.text.slice(0, 40))}`;
       return { path: file.path, error: { code: "syntax", message, line: lines.line(error.startIndex) } };
     }
     const role = isTestFile(file.path) ? "test" : "code";
