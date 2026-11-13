@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import type { LineMap } from "./lines.ts";
@@ -59,6 +59,86 @@ function isRelative(specifier: string): boolean {
   return specifier === "." || specifier === ".." || specifier.startsWith("./") || specifier.startsWith("../");
 }
 
+const invalidTarget = Symbol("invalid imports target");
+const invalidConfiguration = Symbol("invalid imports configuration");
+type ImportsTarget = string | null | undefined | typeof invalidTarget | typeof invalidConfiguration;
+
+/** Selects a target before filesystem lookup; a missing selected file never selects another branch. */
+function importsTarget(target: unknown, captured: string | undefined): ImportsTarget {
+  if (typeof target === "string") {
+    if (!target.startsWith("./")) {
+      // Bare packages and alias chains are selected but unsupported, never array fallbacks.
+      return target.startsWith(".") || target.startsWith("/") || target.includes(":")
+        ? invalidTarget : target;
+    }
+    const substituted = captured === undefined ? target : target.replaceAll("*", () => captured);
+    // Validate the capture independently too: a target prefix must not hide a forbidden segment.
+    // Encoded names are deliberately unsupported.
+    if ([target.slice(2), captured ?? "", substituted.slice(2)].some((value) =>
+      /[\\%?#]/u.test(value) || value.split("/").some((segment) =>
+        segment === "." || segment === ".." || segment.toLowerCase() === "node_modules"))) {
+      return invalidTarget;
+    }
+    return substituted;
+  }
+  if (target === null) {
+    return null;
+  }
+  if (Array.isArray(target)) {
+    let last: ImportsTarget = null;
+    for (const entry of target) {
+      const selected = importsTarget(entry, captured);
+      if (typeof selected === "string" || selected === invalidConfiguration) {
+        return selected;
+      }
+      if (selected !== undefined) {
+        last = selected;
+      }
+    }
+    return last;
+  }
+  if (typeof target === "object" && target !== null) {
+    const entries = Object.entries(target);
+    if (entries.some(([key]) => {
+      const index = Number(key);
+      return String(index) === key && index >= 0 && index < 0xffff_ffff;
+    })) {
+      return invalidConfiguration;
+    }
+    for (const [condition, value] of entries) {
+      if (condition === "import" || condition === "node" || condition === "default") {
+        const selected = importsTarget(value, captured);
+        if (selected !== undefined) {
+          return selected;
+        }
+      }
+    }
+    return undefined;
+  }
+  return invalidTarget;
+}
+
+/** Exact keys win; patterns use longest prefix, then longest suffix, with a nonempty capture. */
+function matchImports(imports: Record<string, unknown>, specifier: string): ImportsTarget {
+  if (Object.hasOwn(imports, specifier) && !specifier.includes("*")) {
+    return importsTarget(imports[specifier], undefined);
+  }
+  let best: { key: string; star: number; capture: string } | undefined;
+  for (const key of Object.keys(imports)) {
+    const star = key.indexOf("*");
+    const suffix = key.slice(star + 1);
+    if (!key.startsWith("#") || star === -1 || star !== key.lastIndexOf("*") ||
+        specifier.length < key.length || !specifier.startsWith(key.slice(0, star)) ||
+        !specifier.endsWith(suffix)) {
+      continue;
+    }
+    if (best === undefined || star > best.star || (star === best.star && key.length > best.key.length)) {
+      best = { key, star, capture: specifier.slice(star, specifier.length - suffix.length) };
+    }
+  }
+  return best === undefined ? undefined : importsTarget(imports[best.key], best.capture);
+}
+
 /**
  * Resolves specifiers inside one project root, reading its configuration
  * files at most once and remembering which it read.
@@ -67,6 +147,8 @@ export class Resolver {
   readonly root: string;
   readonly inputs = new Set<string>();
   private readonly cache = new Map<string, unknown>();
+  private readonly packageScopes = new Map<string, string | undefined>();
+  private readonly configurationSources = new Map<string, string | undefined>();
 
   constructor(root: string) {
     this.root = root;
@@ -92,15 +174,27 @@ export class Resolver {
     }
   }
 
+  /** Shares the bytes between workspace configuration and strict imports parsing. */
+  private configurationSource(relative: string): string | undefined {
+    if (!this.configurationSources.has(relative)) {
+      this.configurationSources.set(relative, undefined);
+      if (this.isFile(relative)) {
+        this.inputs.add(relative);
+        this.configurationSources.set(relative, readFileSync(this.absolute(relative), "utf8"));
+      }
+    }
+    return this.configurationSources.get(relative);
+  }
+
   /** Reads a JSON configuration file, which may have comments, and records it as an input. */
   private readConfig(relative: string): Record<string, unknown> | undefined {
     if (this.cache.has(relative)) {
       return this.cache.get(relative) as Record<string, unknown> | undefined;
     }
     let value: Record<string, unknown> | undefined;
-    if (this.isFile(relative)) {
-      this.inputs.add(relative);
-      const parsed = ts.parseConfigFileTextToJson(relative, readFileSync(this.absolute(relative), "utf8"));
+    const source = this.configurationSource(relative);
+    if (source !== undefined) {
+      const parsed = ts.parseConfigFileTextToJson(relative, source);
       if (typeof parsed.config === "object" && parsed.config !== null) {
         value = parsed.config as Record<string, unknown>;
       }
@@ -239,7 +333,82 @@ export class Resolver {
     if (specifier.startsWith("/")) {
       return null;
     }
-    return this.resolveConfigured(directory, specifier) ?? this.resolveWorkspace(specifier) ?? null;
+    const configured = this.resolveConfigured(directory, specifier);
+    if (configured !== undefined) {
+      return configured;
+    }
+    // A package imports failure must not fall through to workspace or broader imports mappings.
+    return specifier.startsWith("#")
+      ? this.resolveImports(directory, specifier)
+      : this.resolveWorkspace(specifier) ?? null;
+  }
+
+  /** The nearest package scope, including a manifest without an imports map. */
+  private nearestPackage(directory: string): string | undefined {
+    if (this.packageScopes.has(directory)) {
+      return this.packageScopes.get(directory);
+    }
+    const candidate = directory === "." ? "package.json" : `${directory}/package.json`;
+    const found = this.isFile(candidate) ? candidate
+      : directory === "." ? undefined : this.nearestPackage(path.posix.dirname(directory));
+    this.packageScopes.set(directory, found);
+    return found;
+  }
+
+  /** Package manifests are strict JSON, unlike tsconfig; malformed scopes never inherit. */
+  private readPackage(relative: string): Record<string, unknown> | undefined {
+    const key = `\0package:${relative}`;
+    if (!this.cache.has(key)) {
+      let manifest: unknown;
+      try {
+        const source = this.configurationSource(relative);
+        manifest = source === undefined ? undefined : JSON.parse(source);
+      } catch {
+        manifest = undefined;
+      }
+      this.cache.set(key, typeof manifest === "object" && manifest !== null && !Array.isArray(manifest)
+        ? manifest : undefined);
+    }
+    return this.cache.get(key) as Record<string, unknown> | undefined;
+  }
+
+  /**
+   * Resolves local package imports with the documented import/node/default conditions.
+   * `#/` is a compatibility extension for bundler projects, not native Node syntax.
+   * @implements req.typescriptadapter.174a00000001
+   */
+  private resolveImports(directory: string, specifier: string): string | null {
+    const manifestPath = this.nearestPackage(directory);
+    if (manifestPath === undefined) {
+      return null;
+    }
+    const imports = this.readPackage(manifestPath)?.["imports"];
+    if (specifier === "#" || specifier.endsWith("/") || specifier.includes("*") ||
+        typeof imports !== "object" || imports === null || Array.isArray(imports)) {
+      return null;
+    }
+    const target = matchImports(imports as Record<string, unknown>, specifier);
+    if (typeof target !== "string" || !target.startsWith("./")) {
+      return null;
+    }
+    const packageDirectory = path.posix.dirname(manifestPath);
+    const resolved = this.resolvePath(this.join(packageDirectory, target));
+    if (resolved === undefined) {
+      return null;
+    }
+    // File lookup follows symlinks; do not report a path whose contents escape either boundary.
+    try {
+      const actual = realpathSync(this.absolute(resolved));
+      for (const boundary of [this.root, this.absolute(packageDirectory)]) {
+        const relative = path.relative(realpathSync(boundary), actual);
+        if (relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+          return null;
+        }
+      }
+      return resolved;
+    } catch {
+      return null;
+    }
   }
 
   private resolveConfigured(directory: string, specifier: string): string | undefined {

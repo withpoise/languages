@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 2,
+  "changeId": "resolve-package-subpath-imports",
+  "scenarios": {
+    "scn.typescriptadapter.174a00000001": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.174a00000001.unit",
+          "level": "unit",
+          "rationale": "Exercises parser-based analysis against temporary on-disk package scopes.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.174a00000002": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.174a00000002.unit",
+          "level": "unit",
+          "rationale": "Exercises parser-based analysis against temporary on-disk package scopes.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.174a00000003": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.174a00000003.unit",
+          "level": "unit",
+          "rationale": "Exercises parser-based analysis against temporary on-disk package scopes.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.174a00000004": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.174a00000004.unit",
+          "level": "unit",
+          "rationale": "Exercises parser-based analysis against temporary on-disk package scopes.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    },
+    "scn.typescriptadapter.174a00000005": {
+      "evidence": [
+        {
+          "id": "scn.typescriptadapter.174a00000005.unit",
+          "level": "unit",
+          "rationale": "Exercises parser-based analysis against temporary on-disk package scopes.",
+          "placement": "languages/typescript/tests/analyze.test.ts"
+        }
+      ]
+    }
+  }
+}
