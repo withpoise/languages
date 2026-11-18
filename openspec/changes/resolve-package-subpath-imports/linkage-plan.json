@@ -8,7 +8,14 @@
           "id": "scn.typescriptadapter.174a00000001.unit",
           "level": "unit",
           "rationale": "Exercises parser-based analysis against temporary on-disk package scopes.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvs",
+            "date": "2026-11-18",
+            "digest": "sha256:ca3bc92348947b7a7d235325aa27ce61d28ca9cd6868cb3d60c7c232ee829bc4",
+            "via": "agent-confirmed",
+            "revision": "be2bfaf602c12c26cbeb43fa7b510c235c4925c9"
+          }
         }
       ]
     },
@@ -18,7 +25,14 @@
           "id": "scn.typescriptadapter.174a00000002.unit",
           "level": "unit",
           "rationale": "Exercises parser-based analysis against temporary on-disk package scopes.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvs",
+            "date": "2026-11-18",
+            "digest": "sha256:2c5142d28639e8f451760c92ca970478e0551bd0378d9b9416043f0c5cc1dcb2",
+            "via": "agent-confirmed",
+            "revision": "be2bfaf602c12c26cbeb43fa7b510c235c4925c9"
+          }
         }
       ]
     },
@@ -28,7 +42,14 @@
           "id": "scn.typescriptadapter.174a00000003.unit",
           "level": "unit",
           "rationale": "Exercises parser-based analysis against temporary on-disk package scopes.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvs",
+            "date": "2026-11-18",
+            "digest": "sha256:b6a9682a955ddf8dddc9a510ac93a74ff3b9ecbf4eed18949ae82bb5dea67a3c",
+            "via": "agent-confirmed",
+            "revision": "be2bfaf602c12c26cbeb43fa7b510c235c4925c9"
+          }
         }
       ]
     },
@@ -38,7 +59,14 @@
           "id": "scn.typescriptadapter.174a00000004.unit",
           "level": "unit",
           "rationale": "Exercises parser-based analysis against temporary on-disk package scopes.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvs",
+            "date": "2026-11-18",
+            "digest": "sha256:6814fc5ff3175d0988ecd65ef867c59f53a142efe5a538fdaaae1d64fe3423df",
+            "via": "agent-confirmed",
+            "revision": "be2bfaf602c12c26cbeb43fa7b510c235c4925c9"
+          }
         }
       ]
     },
@@ -48,7 +76,14 @@
           "id": "scn.typescriptadapter.174a00000005.unit",
           "level": "unit",
           "rationale": "Exercises parser-based analysis against temporary on-disk package scopes.",
-          "placement": "languages/typescript/tests/analyze.test.ts"
+          "placement": "languages/typescript/tests/analyze.test.ts",
+          "approval": {
+            "approver": "jensvs",
+            "date": "2026-11-18",
+            "digest": "sha256:c7d9b72f23ad986914ec6283a1edaafeb906a872d2b20a9bfec4fd015f8b0567",
+            "via": "agent-confirmed",
+            "revision": "be2bfaf602c12c26cbeb43fa7b510c235c4925c9"
+          }
         }
       ]
     }

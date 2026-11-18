@@ -11,7 +11,7 @@
 
 ## Maintainer integration
 
-- [ ] Review and approve linkage evidence.
+- [x] Review and approve the five adapter linkage entries (jensvs explicitly confirmed in chat on 2026-11-18; core approval remains separate).
 - [ ] Release reviewed adapter through maintainer workflow.
 - [ ] Promote core languages.pin.json from that real release and rerun all gates.
 - [ ] Validate and archive coordinated changes after completion.
@@ -31,3 +31,7 @@ Adapter workspace typechecking, Go, Swift, harness and TypeScript tests passed. 
 ## 2026-11-13 branch preparation
 
 Moved only this fix from the old main checkout into `worktrees/stele-languages-subpath-imports-174`, based on fetched `origin/main` (`100b70b`). Main's unrelated AGENTS.md, README.md and backup modifications were preserved byte-for-byte. Installs, workspace typechecks, Go/harness/Kotlin tests and all 23 TypeScript tests passed. Full verification was stopped during Swift/release builds after the parallel core hook reported host ENOSPC. Focused TypeScript typechecking/tests passed again after recovery. Full host verification and the five new maintainer evidence approvals remain pending; no approval was recorded. See HOST-VALIDATION.md for exact commands and logs.
+
+## 2026-11-18 approval and push preparation
+
+jensvs approved push/PR creation and then explicitly confirmed the five adapter evidence approvals in chat. The pinned Stele CLI recorded only those five entries with agent-confirmed provenance, and proposal verification passes 5/5. All language tests, 16 release tests, harness self-test and language conformance passed in the normal push hook; the full final hook will be rerun after this metadata commit. Core is still paused pending a real adapter release and pin promotion. No merge, release or core approval has been performed.
