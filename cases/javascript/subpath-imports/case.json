@@ -1,0 +1,20 @@
+{
+  "description": "Nearest package imports resolve exact keys, patterns and conditions; unsupported or blocked targets remain unresolved",
+  "language": "javascript",
+  "request": {
+    "protocolVersion": 1,
+    "operation": "analyze",
+    "tags": [],
+    "files": [
+      {
+        "path": "src/main.js"
+      },
+      {
+        "path": "nested/main.js"
+      }
+    ]
+  },
+  "expect": {
+    "exitCode": 0
+  }
+}

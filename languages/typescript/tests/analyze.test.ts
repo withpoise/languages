@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { symlinkSync } from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
 import { analyze, describe } from "../src/analyze.ts";
 import { analyzeOne, analyzeText, writeProject } from "./helpers.ts";
@@ -291,4 +293,151 @@ test("resolves tsconfig paths and workspace packages and lists what it read", ()
     ],
   );
   assert.deepEqual(response.inputs, ["package.json", "packages/ui/package.json", "tsconfig.json"]);
+});
+
+// @verifies scn.typescriptadapter.174a00000001.unit
+test("resolves package imports with exact and specific patterns in TypeScript and JavaScript", () => {
+  const root = writeProject({
+    "package.json": JSON.stringify({ imports: {
+      "#/*": "./src/*", "#/format": "./exact.ts", "#/*.js": "./specific/*.ts",
+      "#/lib/*": "./preferred/*.ts", "#repeat/*": "./copies/*/*.ts", "#dir": "./src/lib", "#source": "./src/format.js",
+    } }),
+    "src/format.ts": "export const format = 1;", "exact.ts": "export {};",
+    "specific/format.ts": "export {};", "copies/a/a.ts": "export {};", "src/lib/index.ts": "export {};",
+    "preferred/format.ts": "export {};", "src/other.ts": "export {};", "copies/$&/$&.ts": "export {};",
+  });
+  for (const file of ["main.ts", "main.js"]) {
+    const response = analyze({ root, tags: [], files: [{ path: file, content: [
+      'import "#/format";', 'export * from "#/format.js";', 'require("#repeat/a");',
+      'import("#dir");', 'import "#source";', 'import "#/missing";',
+      'import "#/lib/format";', 'import "#/other";', 'import "#repeat/$&";',
+    ].join("\n") }] }) as { files: { dependencies: { resolved: string | null }[] }[]; inputs: string[] };
+    assert.deepEqual(response.files[0]?.dependencies.map((entry) => entry.resolved),
+      ["exact.ts", "specific/format.ts", "copies/a/a.ts", "src/lib/index.ts", "src/format.ts", null,
+        "preferred/format.ts", "src/other.ts", "copies/$&/$&.ts"]);
+    assert.deepEqual(response.inputs, ["package.json"]);
+  }
+});
+
+// @verifies scn.typescriptadapter.174a00000002.unit
+test("uses nearest package scope and preserves configured resolution precedence", () => {
+  const root = writeProject({
+    "package.json": '{"imports":{"#value":"./outer.ts"}}', "outer.ts": "export {};",
+    "apps/a/package.json": '{"imports":{"#value":"./local.ts"}}', "apps/a/local.ts": "export {};",
+    "apps/b/package.json": '{}', "apps/c/package.json": '{ invalid',
+    "apps/d/package.json": '{"imports":{"#value":"./local.ts"}}', "apps/d/local.ts": "export {};",
+    "apps/d/tsconfig.json": '{"compilerOptions":{"paths":{"#value":["./configured.ts"]}}}',
+    "apps/d/configured.ts": "export {};",
+    "apps/e/package.json": '{"imports":{"#value":"./local.ts"}}', "apps/e/local.ts": "export {};",
+    "apps/e/tsconfig.json": '{"compilerOptions":{"baseUrl":"."}}', "apps/e/#value.ts": "export {};",
+  });
+  const paths = ["apps/a/main.ts", "apps/b/main.ts", "apps/c/main.ts", "apps/d/main.ts", "apps/e/main.ts"];
+  const request = { root, tags: [], files: paths.map((path) => ({ path, content: 'import "#value";' })) };
+  const response = analyze(request) as { files: { dependencies: { resolved: string | null }[] }[]; inputs: string[] };
+  assert.deepEqual(response.files.map((file) => file.dependencies[0]?.resolved),
+    ["apps/a/local.ts", null, null, "apps/d/configured.ts", "apps/e/#value.ts"]);
+  assert.ok(response.inputs.includes("apps/a/package.json"));
+  assert.ok(response.inputs.includes("apps/b/package.json"));
+  assert.ok(response.inputs.includes("apps/c/package.json"));
+  assert.equal(JSON.stringify(analyze({ ...request, files: [...request.files].reverse() })), JSON.stringify(response));
+});
+
+// @verifies scn.typescriptadapter.174a00000003.unit
+test("selects conditional and array targets before looking for files", () => {
+  const imports = {
+    "#ordered": { default: "./first.ts", import: "./second.ts" },
+    "#nested": { browser: "./second.ts", node: { custom: "./second.ts", import: "./first.ts" } },
+    "#continue": { import: { custom: "./second.ts" }, default: "./first.ts" },
+    "#array": [42, null, { custom: "./second.ts" }, "./first.ts"],
+    "#missing": ["./absent.ts", "./first.ts"],
+    "#condition-missing": { import: "./absent.ts", default: "./first.ts" },
+    "#blocked": null, "#blocked*": "./first.ts",
+    "#condition-blocked": { import: null, default: "./first.ts" },
+    "#unknown": { browser: "./first.ts" }, "#empty": [],
+    "#external": ["some-package", "./first.ts"], "#chain": ["#ordered", "./first.ts"],
+    "#numeric": { "0": "./first.ts", default: "./first.ts" },
+    "#numeric-array": [{ "0": "./first.ts" }, "./first.ts"],
+    "#large-key": { "4294967295": "./second.ts", default: "./first.ts" },
+    "#invalid": [false, 12], "#undefined": [{ browser: "./first.ts" }],
+  };
+  const root = writeProject({ "package.json": JSON.stringify({ imports }),
+    "first.ts": "export {};", "second.ts": "export {};" });
+  const response = analyze({ root, tags: [], files: [{ path: "main.ts",
+    content: Object.keys(imports).filter((key) => !key.includes("*")).map((key) => `import "${key}";`).join("\n"),
+  }] }) as { files: { dependencies: { resolved: string | null }[] }[] };
+  assert.deepEqual(response.files[0]?.dependencies.map((entry) => entry.resolved),
+    ["first.ts", "first.ts", "first.ts", "first.ts", null, null, null, null, null, null, null, null, null, null, "first.ts", null, null]);
+});
+
+// @verifies scn.typescriptadapter.174a00000004.unit
+test("rejects unsafe imports targets and malformed maps without widening the adapter request", () => {
+  for (const imports of [null, [], "./target.ts", {
+    "#escape": "./../target.ts", "#root": "/target.ts", "#parent": "../target.ts",
+    "#encoded": "./%2e%2e/target.ts", "#separator": "./src%2ftarget.ts",
+    "#backslash": "./src\\target.ts", "#modules": "./node_modules/target.ts",
+    "#capture/*": "./src/*", "#joined/*": "./src/prefix*", "#multi**": "./target.ts", "#": "./target.ts",
+  }]) {
+    const root = writeProject({ "package.json": JSON.stringify({ imports }), "target.ts": "export {};",
+      "src/prefix../target.ts": "export {};", "src/prefixnode_modules/target.ts": "export {};",
+    });
+    const specifiers = ["#escape", "#root", "#parent", "#encoded", "#separator", "#backslash", "#modules",
+      "#capture/../../target", "#capture/%2e%2e/target", "#multiX", "#", "#capture/", "#capture/*",
+      "#joined/../target", "#joined/node_modules/target"];
+    const response = analyze({ root, tags: [], files: [{ path: "main.ts",
+      content: specifiers.map((key) => `import "${key}";`).join("\n"),
+    }] }) as { files: { dependencies: { resolved: string | null }[] }[] };
+    assert.deepEqual(response.files[0]?.dependencies.map((entry) => entry.resolved), specifiers.map(() => null));
+  }
+});
+
+// @verifies scn.typescriptadapter.174a00000005.unit
+test("collects package imports in static, require, dynamic and type syntax and reports the manifest once", () => {
+  const root = writeProject({
+    "package.json": JSON.stringify({ imports: { "#value": {
+      require: "./wrong.ts", types: "./wrong.ts", import: "./value.ts", default: "./wrong.ts",
+    } } }),
+    "value.ts": "export {};", "wrong.ts": "export {};",
+  });
+  const response = analyze({ root, tags: [], files: [{ path: "main.ts", content: [
+    'import type { Value } from "#value";', 'export type { Value } from "#value";',
+    'import value = require("#value");', 'const a = require("#value");',
+    'const b = import("#value");', 'type C = import("#value").Value;',
+  ].join("\n") }, { path: "package.json" }] }) as {
+    files: { path: string; dependencies?: { resolved: string | null; kind: string; line: number }[] }[]; inputs: string[];
+  };
+  assert.deepEqual(response.files[0]?.dependencies?.map(({ resolved, kind, line }) => [resolved, kind, line]), [
+    ["value.ts", "type", 1], ["value.ts", "type", 2], ["value.ts", "static", 3],
+    ["value.ts", "static", 4], ["value.ts", "dynamic", 5], ["value.ts", "type", 6],
+  ]);
+  assert.deepEqual(response.inputs, []);
+});
+
+// @verifies scn.typescriptadapter.174a00000004.unit
+test("does not follow imports symlinks out of the package or analysis root", () => {
+  const outside = writeProject({ "outside.ts": "export {};" });
+  const root = writeProject({
+    "package.json": '{"imports":{"#outside":"./link.ts"}}',
+    "nested/package.json": '{"imports":{"#outside":"./link.ts"}}',
+    "outer.ts": "export {};",
+  });
+  symlinkSync(path.join(outside, "outside.ts"), path.join(root, "link.ts"));
+  symlinkSync(path.join(root, "outer.ts"), path.join(root, "nested/link.ts"));
+  const response = analyze({ root, tags: [], files: [
+    { path: "main.ts", content: 'import "#outside";' },
+    { path: "nested/main.ts", content: 'import "#outside";' },
+  ] }) as { files: { dependencies: { resolved: string | null }[] }[] };
+  assert.deepEqual(response.files.map((file) => file.dependencies[0]?.resolved), [null, null]);
+});
+
+// @verifies scn.typescriptadapter.174a00000002.unit
+test("does not consult a manifest above the analysis root", () => {
+  const outer = writeProject({
+    "package.json": '{"imports":{"#value":"./project/value.ts"}}',
+    "project/value.ts": "export {};",
+  });
+  const response = analyze({ root: path.join(outer, "project"), tags: [], files: [
+    { path: "main.ts", content: 'import "#value";' },
+  ] }) as { files: { dependencies: { resolved: string | null }[] }[]; inputs: string[] };
+  assert.equal(response.files[0]?.dependencies[0]?.resolved, null);
+  assert.deepEqual(response.inputs, []);
 });

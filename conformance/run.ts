@@ -105,7 +105,9 @@ if (process.argv.includes("--self-test")) {
     for (const adapter of adapters) {
       console.log(`\n# ${adapter.language}`);
       const built = adapter.build === undefined ? 0 : run(adapter.build, `build ${adapter.language}`);
-      const code = built === 0 ? run(conformance(adapter.command, `cases/${adapter.language}`), adapter.language) : built;
+      // The TypeScript executable also owns JavaScript; core filters cases by described language.
+      const cases = adapter.language === "typescript" ? "cases" : `cases/${adapter.language}`;
+      const code = built === 0 ? run(conformance(adapter.command, cases), adapter.language) : built;
       failed = Math.max(failed, code);
     }
   } finally {

@@ -1,0 +1,15 @@
+{
+  "imports": {
+    "#/*": "./src/*",
+    "#exact": "./src/exact.ts",
+    "#conditional": {
+      "browser": "./missing",
+      "node": {
+        "import": "./src/exact.ts"
+      },
+      "default": "./missing"
+    },
+    "#blocked": null,
+    "#external": "some-package"
+  }
+}
