@@ -28,10 +28,10 @@
           "placement": "release/tests/workflow.test.ts",
           "approval": {
             "approver": "jensvansteen",
-            "date": "2026-09-30",
-            "digest": "sha256:ea5f717c8276f8344e49b45f16846bfc184f068abe059042748647f5207c73d2",
+            "date": "2026-12-20",
+            "digest": "sha256:a8eef70876238623854216cefa24d59926c30a121a640802eac01a663180de33",
             "via": "agent-confirmed",
-            "revision": "208c92d3d8721a80e53dad36f240e6fb29996da9"
+            "revision": "ff7bec05eb763a08e4a8b5b547940dd0b0af5253"
           }
         }
       ]

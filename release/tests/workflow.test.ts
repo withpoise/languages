@@ -15,7 +15,7 @@ function position(text: string): number {
 test("checks, builds, and proves before publishing", () => {
   assert.match(workflow, /^on:\n {2}push:\n {4}tags: \["languages-v\*"\]\n\n/mu);
   assert.match(workflow, /^permissions:\n {2}contents: write\n\n/mu);
-  assert.equal(workflow.match(/^\s*runs-on:.*$/gmu)?.join(), "    runs-on: [self-hosted, stele-mac]");
+  assert.equal(workflow.match(/^\s*runs-on:.*$/gmu)?.join(), "    runs-on: macos-26");
   for (const action of ["actions/checkout@v7", "pnpm/action-setup@v6", "actions/setup-node@v7", "actions/setup-go@v7"]) {
     position(`uses: ${action}`);
   }

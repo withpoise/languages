@@ -206,7 +206,13 @@ test("builds the Swift asset beside the main asset, twice with identical bytes",
     ],
   );
   for (const file of swift.files) {
-    assert.equal(sha256(readFileSync(path.join(unpacked.directory, file.path))), file.sha256, file.path);
+    const target = path.join(unpacked.directory, file.path);
+    assert.equal(sha256(readFileSync(target)), file.sha256, file.path);
+    if (file.executable) {
+      const arch = spawnSync("lipo", ["-archs", target], { encoding: "utf8" });
+      assert.equal(arch.status, 0, arch.stderr);
+      assert.equal(arch.stdout.trim(), file.platform === "darwin-amd64" ? "x86_64" : "arm64", file.path);
+    }
   }
   const [program = "", ...args] = adapterCommand(unpacked, swift);
   const answer = spawnSync(program, args, { input: '{"protocolVersion":1,"operation":"describe"}', encoding: "utf8" });

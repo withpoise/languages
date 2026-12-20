@@ -73,13 +73,13 @@ Verification-ID: scn.releaseartifacts.5568c7f7a7c6
 - **WHEN** the conformance runner is given the built asset
 - **THEN** it runs `stele-go` and `stele-typescript` from the unpacked files, every case passes, and it exits with code `0`
 
-### Requirement: Publish the release from the maintainer's Mac
+### Requirement: Publish the release from GitHub-hosted macOS 26
 Verification-ID: req.releaseartifacts.d3aa2ea4140b
 
-A release workflow SHALL run on a pushed `languages-v*` tag on the maintainer's self-hosted Mac without Actions caches, check the tag, build the asset, run conformance over it, and only then publish the asset and its `.sha256` file as a GitHub release of the tag with the repository's own token, as a prerelease for a prerelease version.
+A release workflow SHALL run on a pushed `languages-v*` tag on GitHub-hosted macOS 26 without Actions caches, check the tag, build the asset, run conformance over it, and only then publish the asset and its `.sha256` file as a GitHub release of the tag with the repository's own token, as a prerelease for a prerelease version.
 
 #### Scenario: Check, build, and prove before publishing
 Verification-ID: scn.releaseartifacts.305c8a1780ac
 
 - **WHEN** the release workflow is read
-- **THEN** it runs for `languages-v*` tags on `[self-hosted, stele-mac]` with only `contents: write`, disables every cache, and runs the tag check, the build, and conformance over the asset before `gh release create` uploads the asset and its `.sha256` file
+- **THEN** it runs for `languages-v*` tags on `macos-26` with only `contents: write`, disables every cache, and runs the tag check, the build, and conformance over the asset before `gh release create` uploads the asset and its `.sha256` file

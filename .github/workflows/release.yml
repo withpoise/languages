@@ -20,9 +20,7 @@ concurrency:
 jobs:
   release:
     name: Release ${{ github.ref_name }}
-    # The maintainer's Mac, without Actions caches: every release is built
-    # from a clean install.
-    runs-on: [self-hosted, stele-mac]
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
         with:
@@ -30,8 +28,6 @@ jobs:
           fetch-depth: 0
       - uses: pnpm/action-setup@v6
         with:
-          # Its default, ~/setup-pnpm, is shared by every runner on the Mac,
-          # so two repositories' jobs at once would replace each other's pnpm.
           dest: ${{ runner.temp }}/setup-pnpm
       - uses: actions/setup-node@v7
         with:

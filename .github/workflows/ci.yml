@@ -10,11 +10,8 @@ on:
 permissions:
   contents: read
 
-# Every job runs on the maintainer's Mac (the self-hosted runner labelled
-# stele-mac), which costs no Actions minutes; no job runs on Linux. Draft
-# pull requests run nothing, a new push cancels the run it supersedes, and a
-# forked pull request never runs on the Mac. Push runs `pnpm verify` locally
-# first.
+# Use fresh GitHub-hosted runners. Keep checks that require private dependencies
+# restricted to trusted branches and pull requests from this repository.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -23,26 +20,22 @@ jobs:
   packages:
     name: Packages (mac)
     if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft)
-    runs-on: [self-hosted, stele-mac]
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
         with:
-          # Its default, ~/setup-pnpm, is shared by every runner on the Mac,
-          # so two repositories' jobs at once would replace each other's pnpm.
           dest: ${{ runner.temp }}/setup-pnpm
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          # The Mac keeps its pnpm store between runs; no Actions cache.
           package-manager-cache: false
       # pnpm typecheck and pnpm test run go vet and go test in languages/go,
       # and swift build and swift test in languages/swift, with the Swift
-      # toolchain of Xcode on the Mac.
+      # toolchain of Xcode on hosted macOS.
       - uses: actions/setup-go@v7
         with:
           go-version: "1.24"
-          # The Mac already holds its modules; restoring a cache would write into its home.
           cache: false
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
@@ -51,27 +44,23 @@ jobs:
   # The canonical cases and the conformance runner come from the Stele that
   # stele-artifact.json pins. Until a private release carries the protocol,
   # the pin is a commit, built from source; that needs a token with
-  # read-only Contents access to jensvansteen/stele in STELE_RELEASE_TOKEN.
+  # read-only Contents access to withpoise/stele in STELE_RELEASE_TOKEN.
   conformance:
     name: Conformance (mac)
     if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft)
-    runs-on: [self-hosted, stele-mac]
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
         with:
-          # Its default, ~/setup-pnpm, is shared by every runner on the Mac,
-          # so two repositories' jobs at once would replace each other's pnpm.
           dest: ${{ runner.temp }}/setup-pnpm
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-          # The Mac keeps its pnpm store between runs; no Actions cache.
           package-manager-cache: false
       - uses: actions/setup-go@v7
         with:
           go-version: "1.24"
-          # The Mac already holds its modules; restoring a cache would write into its home.
           cache: false
       - run: pnpm install --frozen-lockfile
       - name: Install the pinned Stele
@@ -89,13 +78,11 @@ jobs:
   self-verify:
     name: Verify with the pinned Stele
     if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft)
-    runs-on: [self-hosted, stele-mac]
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
         with:
-          # Its default, ~/setup-pnpm, is shared by every runner on the Mac,
-          # so two repositories' jobs at once would replace each other's pnpm.
           dest: ${{ runner.temp }}/setup-pnpm
       - uses: actions/setup-node@v7
         with:
@@ -104,7 +91,6 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version: "1.24"
-          # The Mac already holds its modules; restoring a cache would write into its home.
           cache: false
       - run: pnpm install --frozen-lockfile
       - name: Install the pinned Stele
