@@ -1,6 +1,6 @@
 ## Why
 
-The rc.3 Kotlin adapter rejects valid nullable annotated callbacks with `unexpected "->"`. The supplied Coloc PR #286 repro prevents analysis of Compose component signatures accepted by Kotlin.
+The rc.3 Kotlin adapter rejects valid nullable annotated callbacks with `unexpected "->"`. This prevents analysis of Compose component signatures accepted by Kotlin.
 
 ## What Changes
 

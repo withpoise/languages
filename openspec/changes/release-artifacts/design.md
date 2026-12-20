@@ -82,7 +82,7 @@ Every file entry has its `platform`, `darwin-amd64`, `darwin-arm64`, `linux-amd6
 
 ### 8. The workflow
 
-`.github/workflows/release.yml` runs on `push` of `languages-v*` tags on `[self-hosted, stele-mac]` with `permissions: contents: write` and no Actions caches (`package-manager-cache: false`, `cache: false`, pnpm in `${{ runner.temp }}/setup-pnpm`), using checkout@v7 with full history, pnpm/action-setup@v6, setup-node@v7, and setup-go@v7. Steps: install, re-fetch and check the tag, install the pinned Stele with `STELE_RELEASE_TOKEN` (as CI does), `pnpm release:build --out "$RUNNER_TEMP/release"`, `node conformance/run.ts --asset …`, then `gh release create <tag> <asset> <asset>.sha256 --verify-tag --title <tag>` with `GH_TOKEN: ${{ github.token }}` and `--prerelease` for a prerelease version. A failure at any step publishes nothing, and nothing is cached or reused between runs.
+`.github/workflows/release.yml` runs on `push` of `languages-v*` tags on `macos-26` with `permissions: contents: write` and no Actions caches (`package-manager-cache: false`, `cache: false`, pnpm in `${{ runner.temp }}/setup-pnpm`), using checkout@v7 with full history, pnpm/action-setup@v6, setup-node@v7, and setup-go@v7. Steps: install, re-fetch and check the tag, install the pinned Stele with `STELE_RELEASE_TOKEN` (as CI does), `pnpm release:build --out "$RUNNER_TEMP/release"`, `node conformance/run.ts --asset …`, then `gh release create <tag> <asset> <asset>.sha256 --verify-tag --title <tag>` with `GH_TOKEN: ${{ github.token }}` and `--prerelease` for a prerelease version. A failure at any step publishes nothing, and nothing is cached or reused between runs.
 
 ### 9. The release package
 
@@ -91,7 +91,7 @@ Every file entry has its `platform`, `darwin-amd64`, `darwin-arm64`, `linux-amd6
 ## Risks / Trade-offs
 
 - [A Go or Node patch release changes the bytes] → Reproducibility is promised for the same toolchains; the workflow runs the same setup as CI, and core pins the asset's digest, not a rebuild.
-- [The release depends on the maintainer's Mac being online] → Nothing is published until a run succeeds; re-running the workflow for the same tag rebuilds the same bytes.
+- [The release depends on hosted macOS availability] → Nothing is published until a run succeeds; re-running the workflow for the same tag rebuilds the same bytes.
 - [`GITHUB_TOKEN` can create releases for any tag] → The tag check runs first and refuses anything but an annotated tag on `main` naming the version.
 - [Running the whole build in `pnpm test` is slow] → Go's build cache and one shared build per test file keep it to seconds after the first run.
 

@@ -11,7 +11,6 @@ import { copyFileSync, chmodSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
 const packageDirectory = path.resolve(import.meta.dirname, "..");
-const scratch = path.join(packageDirectory, "dist", "build");
 
 function option(name: string): string | undefined {
   const index = process.argv.indexOf(name);
@@ -36,6 +35,11 @@ function run(program: string, args: string[]): string {
 
 /** Builds the adapter for a triple, or the host, and copies it to `out`. */
 export function buildSwiftAdapter(out: string, triple?: string): void {
+  // SwiftPM can reuse out/Products/Release across architectures. Keep a
+  // separate output per target so a concurrent build cannot replace the
+  // binary between compilation, --show-bin-path and the copy below.
+  const buildDir = triple === undefined ? "build" : `build-${encodeURIComponent(triple)}`;
+  const scratch = path.join(packageDirectory, "dist", buildDir);
   const args = [
     "build",
     "--configuration",

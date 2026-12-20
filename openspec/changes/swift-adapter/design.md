@@ -84,6 +84,8 @@ The specification states the rules. These are the reasons for them:
 
 The scratch path sits below `dist`, which core skips, so the pinned Stele never scans SwiftSyntax's thousands of checked-out sources. A `.build` folder would be scanned. Fixture Swift code is written as string literals in tests, or as cases under `cases/swift/`, never as `.swift` files below `languages/`.
 
+Host builds keep `dist/build`. Release builds use a separate `dist/build-<triple>` per target so an overlapping build cannot overwrite the executable before packaging. The release test checks each packaged executable’s architecture with `lipo -archs`.
+
 For releases, `release/build.ts` builds each architecture with `--triple arm64-apple-macosx13.0` and `--triple x86_64-apple-macosx13.0`. It passes `-Xswiftc -file-prefix-map=<package>=.` and strips the executables, so no host path ends up in them. SwiftSyntax is linked statically. The Swift runtime is part of macOS 13 and later, so the executable needs nothing else.
 
 ### 7. Its own release asset, never embedded
