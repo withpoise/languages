@@ -44,7 +44,7 @@ jobs:
   # The canonical cases and the conformance runner come from the Stele that
   # stele-artifact.json pins. Until a private release carries the protocol,
   # the pin is a commit, built from source; that needs a token with
-  # read-only Contents access to withpoise/stele in STELE_RELEASE_TOKEN.
+  # read-only Contents access to withpoise/poise in STELE_RELEASE_TOKEN.
   conformance:
     name: Conformance (mac)
     if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft)
