@@ -1,6 +1,6 @@
-# stele-languages
+# Poise language adapters
 
-Language adapters for [Stele](https://github.com/withpoise/stele): how code is understood. An adapter tells Stele, for a set of files, which declaration each `@implements` names, which test each `@verifies` selects and by which title path, which declarations could carry an anchor, and which files a file depends on. It speaks the versioned **language-adapter protocol** that Stele core defines, and proves it with the conformance cases core ships.
+Language adapters for [Stele](https://github.com/withpoise/poise): how code is understood. An adapter tells Stele, for a set of files, which declaration each `@implements` names, which test each `@verifies` selects and by which title path, which declarations could carry an anchor, and which files a file depends on. It speaks the versioned **language-adapter protocol** that Stele core defines, and proves it with the conformance cases core ships.
 
 | Adapter | Languages | Status |
 |---|---|---|
@@ -16,17 +16,17 @@ Every adapter must pass core's canonical cases for its languages, byte-determini
 
 ```bash
 pnpm install
-pnpm stele:install -- --checkout ../stele   # a Stele checkout at the pinned commit
+pnpm stele:install --release   # download the pinned CLI from withpoise/poise
 pnpm conformance
 ```
 
-`stele-artifact.json` pins the Stele that defines the protocol: a commit now, a private release once one carries the protocol. The installer builds or downloads exactly that artifact into `.stele/` and refuses anything else. `pnpm conformance:self-test` checks the harness and the pinned Stele with an adapter that handles no language.
+`stele-artifact.json` pins the Stele that defines the protocol: a release and its source commit. The installer builds or downloads exactly that artifact into `.stele/` and refuses anything else. `pnpm conformance:self-test` checks the harness and the pinned Stele with an adapter that handles no language.
 
 ## Releases
 
 Adapters that need no extra toolchain to build (TypeScript, Go) are pinned and embedded into Stele releases, the way the review renderer is. Adapters that need a language toolchain to build (Swift, and later Ruby), and adapters still proving themselves (Kotlin), are distributed separately and named in a project's `stele.config.json`.
 
-A release has three private GitHub release assets. `stele-languages-<version>.tgz` is the asset that Stele core pins by its SHA-256 and embeds. It holds only regular files below `package/`:
+A release has three GitHub release assets. `stele-languages-<version>.tgz` is the asset that Stele core pins by its SHA-256 and embeds. It holds only regular files below `package/`:
 
 | File | What it is |
 |---|---|

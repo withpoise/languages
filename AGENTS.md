@@ -29,5 +29,5 @@ Stele's language adapters: how code is understood. Each adapter is an executable
 - `pnpm test` runs every package's tests; `pnpm conformance` builds every adapter and runs it against the pinned Stele.
 - `pnpm verify` runs what CI runs (the pinned Stele, typecheck, tests, conformance, and `stele check --all`); the pre-push hook runs it, so check locally before pushing: CI runs on GitHub-hosted macOS 26, and draft pull requests run nothing.
 - Plan each change with OpenSpec under `openspec/changes/<change>` and check it with the pinned Stele (`pnpm stele verify --stage proposal --change <change>`, then `pnpm stele check --change <change>`). Plan approvals (`stele approve`) are the maintainer's; an agent never records one.
-- Git commands in scripts and tests run without inherited `GIT_` variables (jensvansteen/stele#53).
+- Git commands in scripts and tests run without inherited `GIT_` variables (withpoise/poise#53).
 - The release version is the root `package.json` `version`; a release is an annotated tag `languages-v<version>` on `main`, pushed by the maintainer, which `.github/workflows/release.yml` checks, builds, proves, and publishes (README, "Releases"). An agent never creates tags or releases. Keep the asset reproducible: no timestamps, host paths, or unordered listings in anything `release/build.ts` writes.

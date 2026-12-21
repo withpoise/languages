@@ -131,7 +131,7 @@ export function installedProblem(pin: SteleArtifactPin, version: string, receipt
 
 /**
  * The environment of a Git command, without the GIT_ variables a Git hook
- * exports (jensvansteen/stele#53).
+ * exports (withpoise/poise#53).
  *
  * @implements req.conformanceharness.d5d4b834d164 Run Git without inherited GIT_ variables
  */
